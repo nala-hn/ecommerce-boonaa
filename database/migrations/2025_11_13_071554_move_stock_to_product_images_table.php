@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('product_images', function (Blueprint $table) {
-            $table->integer('stock')->default(0)->after('color');
+            $table->integer('stock')->default(0); // Removed after('color')
         });
 
         Schema::table('products', function (Blueprint $table) {
@@ -26,11 +26,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->integer('stock')->default(0)->after('price');
+            $table->integer('stock')->default(0)->after('price'); // Re-add stock to products table
         });
 
         Schema::table('product_images', function (Blueprint $table) {
-            $table->dropColumn('stock');
+            $table->dropColumn('stock'); // Drop stock from product_images table
         });
     }
 };
