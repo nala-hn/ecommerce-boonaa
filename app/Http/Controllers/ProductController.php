@@ -84,9 +84,9 @@ class ProductController extends Controller
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
             'stock' => ['required', 'integer', 'min:0'],
-            'images' => ['nullable', 'array'], // Allow multiple images
-            'images.*.file' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'images.*.color' => ['nullable', 'string', 'max:255'],
+            'new_images' => ['nullable', 'array'],
+            'new_images.*.file' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'new_images.*.color' => ['nullable', 'string', 'max:255'],
         ]);
 
         $product = Product::create([
@@ -97,10 +97,10 @@ class ProductController extends Controller
             'stock' => $validated['stock'],
         ]);
 
-        if ($request->has('images')) {
-            foreach ($request->input('images') as $index => $image) {
-                if ($request->hasFile("images.{$index}.file")) {
-                    $imageFile = $request->file("images.{$index}.file");
+        if ($request->has('new_images')) {
+            foreach ($request->input('new_images') as $index => $image) {
+                if ($request->hasFile("new_images.{$index}.file")) {
+                    $imageFile = $request->file("new_images.{$index}.file");
                     $path = $imageFile->store('products', 'public');
                     ProductImage::create([
                         'product_id' => $product->id,
@@ -124,7 +124,7 @@ class ProductController extends Controller
         $recommendations = ProductRecommendation::where('product_id', $product->id)
             ->with('recommendedProduct')
             ->orderByDesc('similarity_score')
-            ->limit(5) // Limit to top 5 recommendations
+            ->limit(5)
             ->get();
 
         return response()->json([
