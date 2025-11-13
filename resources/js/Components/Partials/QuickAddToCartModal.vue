@@ -1,7 +1,6 @@
 <template>
     <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
         <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-auto p-6 relative">
-            <!-- Close Button -->
             <button @click="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -11,7 +10,7 @@
             <h3 class="text-xl font-semibold mb-4">Tambah Ke Keranjang</h3>
 
             <div v-if="product" class="flex items-center mb-4">
-                <img :src="product.image" :alt="product.name" class="w-20 h-20 object-cover rounded-md mr-4">
+                <img :src="selectedVariant ? selectedVariant.path : (product.images && product.images.length > 0 ? product.images[0].path : 'https://via.placeholder.com/300')" :alt="product.name" class="w-20 h-20 object-cover rounded-md mr-4">
                 <div>
                     <p class="font-semibold text-lg">{{ product.name }}</p>
                     <p class="text-gray-600 text-sm">{{ product.description }}</p>
@@ -19,18 +18,20 @@
                 </div>
             </div>
 
-            <!-- Varian Produk (Placeholder for now) -->
-            <div class="mb-4">
+            <div v-if="product && product.images && product.images.length > 1" class="mb-4">
                 <p class="font-semibold mb-2">Warna</p>
                 <div class="flex space-x-2">
-                    <!-- Dummy color options -->
-                    <button class="w-8 h-8 rounded-full border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" style="background-color: #E0BBE4;"></button>
-                    <button class="w-8 h-8 rounded-full border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" style="background-color: #957DAD;"></button>
-                    <button class="w-8 h-8 rounded-full border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" style="background-color: #D291BC;"></button>
+                    <button
+                        v-for="image in product.images"
+                        :key="image.id"
+                        @click="selectVariant(image)"
+                        :class="['w-8 h-8 rounded-full border-2', selectedVariant && selectedVariant.id === image.id ? 'border-indigo-500 ring-2 ring-indigo-500' : 'border-gray-300', 'focus:outline-none']"
+                        :style="{ backgroundColor: getHexColor(image.color) }"
+                        :title="image.color"
+                    ></button>
                 </div>
             </div>
 
-            <!-- Quantity Control -->
             <div class="flex items-center justify-center mb-6">
                 <button @click="decrementQuantity" class="px-3 py-1 border rounded-l-md hover:bg-gray-100">-</button>
                 <input type="text" :value="quantity" class="w-12 text-center border-t border-b outline-none" readonly>
@@ -45,7 +46,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 
 const props = defineProps({
     show: {
@@ -61,10 +62,42 @@ const props = defineProps({
 const emit = defineEmits(['close', 'add-to-cart']);
 
 const quantity = ref(1);
+const selectedVariant = ref(null);
+const selectVariant = (image) => {
+    selectedVariant.value = image;
+};
+
+const colorMap = {
+    'biru': '#3490dc',
+    'putih': '#ffffff',
+    'hitam': '#000000',
+    'merah': '#e3342f',
+    'hijau': '#38c172',
+    'kuning': '#ffed4a',
+    'abu-abu': '#ced4da',
+    'ungu': '#9561e2',
+    'coklat': '#6f42c1',
+};
+
+const getHexColor = (colorName) => {
+    return colorMap[colorName.toLowerCase()] || colorName;
+};
+
+const availableColors = computed(() => {
+    if (props.product && props.product.images) {
+        return props.product.images.map(image => image.color);
+    }
+    return [];
+});
 
 watch(() => props.show, (newVal) => {
     if (newVal) {
-        quantity.value = 1; // Reset quantity when modal opens
+        quantity.value = 1;
+        if (props.product && props.product.images && props.product.images.length > 0) {
+            selectedVariant.value = props.product.images[0];
+        } else {
+            selectedVariant.value = null;
+        }
     }
 });
 
@@ -87,7 +120,7 @@ const addToCart = () => {
         emit('add-to-cart', {
             product: props.product,
             quantity: quantity.value,
-            // selectedVariant: selectedVariant.value // Will be added when variant logic is implemented
+            selectedVariant: selectedVariant.value,
         });
     }
     closeModal();
@@ -95,5 +128,4 @@ const addToCart = () => {
 </script>
 
 <style scoped>
-/* Add any specific styles for the modal here */
 </style>
