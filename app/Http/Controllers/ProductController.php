@@ -83,10 +83,10 @@ class ProductController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'stock' => ['required', 'integer', 'min:0'],
             'new_images' => ['nullable', 'array'],
             'new_images.*.file' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'new_images.*.color' => ['nullable', 'string', 'max:255'],
+            'new_images.*.stock' => ['required', 'integer', 'min:0'],
         ]);
 
         $product = Product::create([
@@ -94,7 +94,6 @@ class ProductController extends Controller
             'name' => $validated['name'],
             'description' => $validated['description'],
             'price' => $validated['price'],
-            'stock' => $validated['stock'],
         ]);
 
         if ($request->has('new_images')) {
@@ -106,6 +105,7 @@ class ProductController extends Controller
                         'product_id' => $product->id,
                         'path' => Storage::url($path),
                         'color' => $image['color'] ?? null,
+                        'stock' => $image['stock'] ?? 0,
                     ]);
                 }
             }
@@ -147,13 +147,14 @@ class ProductController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'stock' => ['required', 'integer', 'min:0'],
             'new_images' => ['nullable', 'array'],
             'new_images.*.file' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
             'new_images.*.color' => ['nullable', 'string', 'max:255'],
+            'new_images.*.stock' => ['required', 'integer', 'min:0'],
             'existing_images' => ['nullable', 'array'],
             'existing_images.*.id' => ['required', 'exists:product_images,id'],
             'existing_images.*.color' => ['nullable', 'string', 'max:255'],
+            'existing_images.*.stock' => ['required', 'integer', 'min:0'],
             'existing_images.*._destroy' => ['boolean'],
         ]);
 
@@ -162,7 +163,6 @@ class ProductController extends Controller
             'name' => $validated['name'],
             'description' => $validated['description'],
             'price' => $validated['price'],
-            'stock' => $validated['stock'],
         ]);
 
         // Handle existing images
@@ -174,7 +174,10 @@ class ProductController extends Controller
                         Storage::delete(str_replace('/storage', 'public', $image->path));
                         $image->delete();
                     } else {
-                        $image->update(['color' => $existingImage['color'] ?? null]);
+                        $image->update([
+                            'color' => $existingImage['color'] ?? null,
+                            'stock' => $existingImage['stock'] ?? 0,
+                        ]);
                     }
                 }
             }
@@ -190,6 +193,7 @@ class ProductController extends Controller
                         'product_id' => $product->id,
                         'path' => Storage::url($path),
                         'color' => $newImage['color'] ?? null,
+                        'stock' => $newImage['stock'] ?? 0,
                     ]);
                 }
             }

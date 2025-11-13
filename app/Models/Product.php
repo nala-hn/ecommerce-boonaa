@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = ['category_id', 'name', 'description', 'price', 'stock'];
+    protected $fillable = ['category_id', 'name', 'description', 'price'];
+
+    protected $appends = ['total_stock'];
 
     public function category()
     {
@@ -36,5 +38,9 @@ class Product extends Model
     public function images()
     {
         return $this->hasMany(ProductImage::class);
+    }
+    public function getTotalStockAttribute()
+    {
+        return $this->images->sum('stock');
     }
 }

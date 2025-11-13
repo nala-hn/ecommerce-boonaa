@@ -25,19 +25,27 @@ const form = useForm({
     name: props.product ? props.product.name : '',
     description: props.product ? props.product.description : '',
     price: props.product ? props.product.price : '',
-    stock: props.product ? props.product.stock : '',
     category_id: props.product ? props.product.category_id : '',
-    new_images: [], // For new image uploads
+    new_images: [],
     existing_images: props.product && props.product.images ? props.product.images.map(img => ({ ...img, _destroy: false })) : [], // For existing images
 });
 
 const newImageFiles = ref([]);
 
+const updateNewImageStock = (index, stock) => {
+    newImageFiles.value[index].stock = stock;
+    form.new_images[index].stock = stock;
+};
+
+const updateExistingImageStock = (index, stock) => {
+    form.existing_images[index].stock = stock;
+};
+
 const handleNewImageUpload = (event) => {
     for (const file of event.target.files) {
-        newImageFiles.value.push({ file: file, color: '' });
+        newImageFiles.value.push({ file: file, color: '', stock: 0 });
     }
-    form.new_images = newImageFiles.value.map(img => ({ file: img.file, color: img.color }));
+    form.new_images = newImageFiles.value.map(img => ({ file: img.file, color: img.color, stock: img.stock }));
 };
 
 const removeNewImage = (index) => {
@@ -124,17 +132,6 @@ const createImagePreviewUrl = (file) => {
             <InputError class="mt-2" :message="form.errors.price" />
         </div>
 
-        <div class="mb-4">
-            <InputLabel for="stock" value="Stok" />
-            <TextInput
-                id="stock"
-                type="number"
-                class="mt-1 block w-full"
-                v-model="form.stock"
-                required
-            />
-            <InputError class="mt-2" :message="form.errors.stock" />
-        </div>
 
         <div class="mb-4">
             <InputLabel for="category_id" value="Kategori" />
@@ -176,6 +173,13 @@ const createImagePreviewUrl = (file) => {
                     class="w-1/3"
                     @input="form.new_images[index].color = image.color"
                 />
+                <TextInput
+                    type="number"
+                    v-model="image.stock"
+                    placeholder="Stok"
+                    class="w-1/4"
+                    @input="updateNewImageStock(index, $event.target.value)"
+                />
                 <button type="button" @click="removeNewImage(index)" class="text-red-600 hover:text-red-900">Hapus</button>
             </div>
         </div>
@@ -190,6 +194,13 @@ const createImagePreviewUrl = (file) => {
                     @input="event => updateExistingImageColor(index, event.target.value)"
                     placeholder="Warna (opsional)"
                     class="w-1/3"
+                />
+                <TextInput
+                    type="number"
+                    :value="image.stock"
+                    @input="event => updateExistingImageStock(index, event.target.value)"
+                    placeholder="Stok"
+                    class="w-1/4"
                 />
                 <button type="button" @click="removeExistingImage(index)" class="text-red-600 hover:text-red-900">Hapus</button>
             </div>
