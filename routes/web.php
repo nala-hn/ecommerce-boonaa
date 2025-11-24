@@ -11,7 +11,7 @@ use App\Http\Controllers\UserPreferenceController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-use App\Http\Controllers\ImageMigrationController; // Add this line
+use App\Http\Controllers\ImageMigrationController;
 use App\Models\Category;
 
 Route::get('/', function () {
@@ -21,8 +21,7 @@ Route::get('/', function () {
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
-
-});
+})->name('landing');
 
 Route::get('/migrate-images', [ImageMigrationController::class, 'migrate'])->name('migrate.images');
 

@@ -211,7 +211,20 @@ const formatCurrency = (value) => {
 
 const submitOrder = () => {
     const orderData = {
-        ...form,
+        guest_name: form.guest_name,
+        guest_email: form.guest_email,
+        phone_number: form.phone_number,
+        shipping_receiver_name: form.shipping_receiver_name,
+        shipping_receiver_phone: form.shipping_receiver_phone || null,
+        shipping_address: form.shipping_address,
+        shipping_province: form.shipping_province,
+        shipping_city: form.shipping_city,
+        shipping_district: form.shipping_district,
+        shipping_postal_code: form.shipping_postal_code,
+        shipping_notes: form.shipping_notes || null,
+        shipping_method: form.shipping_method,
+        payment_method: form.payment_method,
+        notes: form.notes || null,
         products: cartStore.items.map(item => ({
             product_id: item.product.id,
             quantity: item.quantity,

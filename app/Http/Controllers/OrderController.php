@@ -86,7 +86,8 @@ class OrderController extends Controller
         $validated['user_id'] = auth()->id();
         $validated['status'] = 'pending'; // Default status
 
-        $order = Order::create($validated);
+        $orderData = collect($validated)->except('products')->toArray();
+        $order = Order::create($orderData);
 
         foreach ($validated['products'] as $productData) {
             $order->products()->attach($productData['product_id'], [
