@@ -10,36 +10,43 @@
             <h3 class="text-xl font-semibold mb-4">Tambah Ke Keranjang</h3>
 
             <div v-if="product" class="flex items-center mb-4">
-                <img :src="selectedVariant ? selectedVariant.path : (product.images && product.images.length > 0 ? product.images[0].path : 'https://via.placeholder.com/300')" :alt="product.name" class="w-20 h-20 object-cover rounded-md mr-4">
+                <img :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'" :alt="product.name" class="w-20 h-20 object-cover rounded-md mr-4">
                 <div>
                     <p class="font-semibold text-lg">{{ product.name }}</p>
                     <p class="text-gray-600 text-sm">{{ product.description }}</p>
                     <p class="font-bold text-gray-900 mt-1">{{ product.price }}</p>
+                    <p v-if="selectedVariant" class="text-sm text-gray-600 mt-1">Stok: {{ selectedVariant.stock }}</p>
                 </div>
             </div>
 
             <div v-if="product && product.images && product.images.length > 1" class="mb-4">
                 <p class="font-semibold mb-2">Warna</p>
-                <div class="flex space-x-2">
-                    <button
-                        v-for="image in product.images"
-                        :key="image.id"
-                        @click="selectVariant(image)"
-                        :class="['w-8 h-8 rounded-full border-2', selectedVariant && selectedVariant.id === image.id ? 'border-indigo-500 ring-2 ring-indigo-500' : 'border-gray-300', 'focus:outline-none']"
-                        :style="{ backgroundColor: getHexColor(image.color) }"
-                        :title="image.color"
-                    ></button>
+                <div class="flex flex-wrap gap-2">
+                    <div v-for="image in product.images" :key="image.id" class="text-center">
+                        <button
+                            @click="selectVariant(image)"
+                            :disabled="image.stock === 0"
+                            :class="[
+                                'w-8 h-8 rounded-full border-2',
+                                selectedVariant && selectedVariant.id === image.id ? 'border-indigo-500 ring-2 ring-indigo-500' : 'border-gray-300',
+                                image.stock === 0 ? 'opacity-50 cursor-not-allowed' : '',
+                                'focus:outline-none'
+                            ]"
+                            :style="{ backgroundColor: getHexColor(image.color) }"
+                            :title="`${image.color} - Stok: ${image.stock}`"
+                        ></button>
+                    </div>
                 </div>
             </div>
 
             <div class="flex items-center justify-center mb-6">
                 <button @click="decrementQuantity" class="px-3 py-1 border rounded-l-md hover:bg-gray-100">-</button>
                 <input type="text" :value="quantity" class="w-12 text-center border-t border-b outline-none" readonly>
-                <button @click="incrementQuantity" class="px-3 py-1 border rounded-r-md hover:bg-gray-100">+</button>
+                <button @click="incrementQuantity" :disabled="quantity >= (selectedVariant ? selectedVariant.stock : 0)" class="px-3 py-1 border rounded-r-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">+</button>
             </div>
 
-            <button @click="addToCart" class="w-full bg-gray-800 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition duration-300">
-                Tambah Ke Keranjang
+            <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0" class="w-full bg-gray-800 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambah Ke Keranjang' : 'Stok Habis' }}
             </button>
         </div>
     </div>
@@ -64,7 +71,12 @@ const emit = defineEmits(['close', 'add-to-cart']);
 const quantity = ref(1);
 const selectedVariant = ref(null);
 const selectVariant = (image) => {
-    selectedVariant.value = image;
+    if (image.stock > 0) {
+        selectedVariant.value = image;
+        if (quantity.value > image.stock) {
+            quantity.value = image.stock;
+        }
+    }
 };
 
 const colorMap = {
@@ -94,7 +106,9 @@ watch(() => props.show, (newVal) => {
     if (newVal) {
         quantity.value = 1;
         if (props.product && props.product.images && props.product.images.length > 0) {
-            selectedVariant.value = props.product.images[0];
+            // Pilih varian pertama yang memiliki stok
+            const firstAvailableVariant = props.product.images.find(img => img.stock > 0);
+            selectedVariant.value = firstAvailableVariant || null;
         } else {
             selectedVariant.value = null;
         }
@@ -102,7 +116,9 @@ watch(() => props.show, (newVal) => {
 });
 
 const incrementQuantity = () => {
-    quantity.value++;
+    if (selectedVariant.value && quantity.value < selectedVariant.value.stock) {
+        quantity.value++;
+    }
 };
 
 const decrementQuantity = () => {
