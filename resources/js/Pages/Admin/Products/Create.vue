@@ -62,29 +62,16 @@
                         </div>
 
                         <div class="mb-4">
-                            <InputLabel for="stock" value="Stok" />
-                            <TextInput
-                                id="stock"
-                                type="number"
-                                class="mt-1 block w-full"
-                                v-model="form.stock"
-                                required
-                                min="0"
-                            />
-                            <InputError class="mt-2" :message="form.errors.stock" />
-                        </div>
-
-                        <div class="mb-4">
                             <InputLabel for="images" value="Gambar Produk" />
                             <input
                                 type="file"
-                                id="images"
+                                id="new_images"
                                 multiple
                                 @change="handleImageUpload"
                                 class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
                             />
-                            <InputError class="mt-2" :message="form.errors['images.0.file']" />
-                            <div v-for="(image, index) in form.images" :key="index" class="flex items-center mt-4 space-x-4">
+                            <InputError class="mt-2" :message="form.errors[`new_images.${index}.file`]" />
+                            <div v-for="(image, index) in form.new_images" :key="index" class="flex items-center mt-4 space-x-4">
                                 <img :src="image.preview" :alt="`Preview Gambar ${index + 1}`" class="max-w-xs h-auto rounded-md shadow-md w-24 h-24 object-cover" />
                                 <TextInput
                                     :id="`color-${index}`"
@@ -93,8 +80,17 @@
                                     v-model="image.color"
                                     :placeholder="`Warna untuk Gambar ${index + 1} (Opsional)`"
                                 />
+                                <TextInput
+                                    :id="`stock-${index}`"
+                                    type="number"
+                                    class="block w-full"
+                                    v-model="image.stock"
+                                    placeholder="Stok"
+                                    min="0"
+                                />
                                 <DangerButton type="button" @click="removeImage(index)">Hapus</DangerButton>
                             </div>
+                            <InputError class="mt-2" :message="form.errors[`new_images.${index}.stock`]" />
                         </div>
 
                         <div class="flex items-center justify-end mt-4">
@@ -127,23 +123,23 @@ const form = useForm({
     name: '',
     description: '',
     price: '',
-    stock: '',
-    images: [], // Change to array for multiple images
+    new_images: [], // Change to array for multiple images
 });
 
 const handleImageUpload = (event) => {
-    form.images = []; // Clear previous images
+    form.new_images = []; // Clear previous images
     for (const file of event.target.files) {
-        form.images.push({
+        form.new_images.push({
             file: file,
             color: '',
+            stock: '',
             preview: URL.createObjectURL(file),
         });
     }
 };
 
 const removeImage = (index) => {
-    form.images.splice(index, 1);
+    form.new_images.splice(index, 1);
 };
 
 const submit = () => {
@@ -151,7 +147,7 @@ const submit = () => {
         forceFormData: true, // Penting untuk upload file
         onSuccess: () => {
             form.reset();
-            form.images = []; // Reset images array
+            form.new_images = []; // Reset images array
         },
     });
 };
