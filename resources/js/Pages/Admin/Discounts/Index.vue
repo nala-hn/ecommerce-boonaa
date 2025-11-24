@@ -102,7 +102,7 @@ const handleFormSubmission = () => {
                                         <div class="text-sm text-gray-900">{{ discount.type }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ discount.value }}</div>
+                                        <div class="text-sm text-gray-900">{{ discount.discount_value }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-sm text-gray-900">{{ new Date(discount.valid_from).toLocaleDateString() }}</div>

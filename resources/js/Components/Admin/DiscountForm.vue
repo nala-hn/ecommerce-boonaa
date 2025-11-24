@@ -1,10 +1,12 @@
 <script setup>
 import { useForm } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import TextInput from '@/Components/TextInput.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
+import TomSelect from '@/Components/TomSelect.vue';
 
 const props = defineProps({
     discount: {
@@ -48,6 +50,12 @@ const cancelForm = () => {
     emit('cancel');
 };
 
+const productOptions = computed(() => {
+    return props.products.map(product => ({
+        value: product.id,
+        text: product.name,
+    }));
+});
 </script>
 
 <template>
@@ -118,16 +126,14 @@ const cancelForm = () => {
 
         <div class="mb-4">
             <InputLabel for="products" value="Produk Terkait (kosongkan jika berlaku untuk semua)" />
-            <select
-                multiple
+            <TomSelect
                 id="products"
-                class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
                 v-model="form.product_ids"
-            >
-                <option v-for="product in products" :key="product.id" :value="product.id">
-                    {{ product.name }}
-                </option>
-            </select>
+                :options="productOptions"
+                multiple
+                placeholder="Pilih satu atau lebih produk..."
+                class="mt-1 block w-full"
+            />
             <InputError class="mt-2" :message="form.errors.product_ids" />
         </div>
 
