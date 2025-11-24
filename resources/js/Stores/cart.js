@@ -42,6 +42,10 @@ export const useCartStore = defineStore('cart', () => {
         isSidebarOpen.value = false;
     }
 
+    function clearCart() {
+        items.value = [];
+    }
+
     return {
         items,
         isSidebarOpen,
@@ -51,6 +55,7 @@ export const useCartStore = defineStore('cart', () => {
         removeItem,
         updateQuantity,
         openSidebar,
-        closeSidebar
+        closeSidebar,
+        clearCart
     };
 });

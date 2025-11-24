@@ -6,7 +6,29 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = ['user_id', 'guest_name', 'guest_email', 'guest_address', 'total_amount', 'status'];
+    protected $fillable = [
+        'user_id',
+        'guest_name',
+        'guest_email',
+        'guest_address',
+        'phone_number',
+        'shipping_receiver_name',
+        'shipping_receiver_phone',
+        'shipping_address',
+        'shipping_province',
+        'shipping_city',
+        'shipping_district',
+        'shipping_postal_code',
+        'shipping_notes',
+        'shipping_method',
+        'payment_method',
+        'subtotal',
+        'shipping_cost',
+        'discount_amount',
+        'total_amount',
+        'notes',
+        'status',
+    ];
 
     public function user()
     {

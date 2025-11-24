@@ -31,7 +31,14 @@ class OrderController extends Controller
      */
     public function create()
     {
-        return Inertia::render('Checkout/Index');
+        // Pass user data to the checkout page if logged in
+        $user = auth()->user();
+        return Inertia::render('Checkout/Index', [
+            'user' => $user ? [
+                'name' => $user->name,
+                'email' => $user->email,
+            ] : null,
+        ]);
     }
 
     /**
@@ -40,17 +47,44 @@ class OrderController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'user_id' => ['nullable', 'exists:users,id'],
-            'guest_name' => ['nullable', 'string', 'max:255'],
-            'guest_email' => ['nullable', 'email', 'max:255'],
-            'guest_address' => ['nullable', 'string'],
+            // Customer Info
+            'guest_name' => ['required', 'string', 'max:255'],
+            'guest_email' => ['required', 'email', 'max:255'],
+            'phone_number' => ['required', 'string', 'max:20'],
+
+            // Shipping Info
+            'shipping_receiver_name' => ['required', 'string', 'max:255'],
+            'shipping_receiver_phone' => ['nullable', 'string', 'max:20'],
+            'shipping_address' => ['required', 'string'],
+            'shipping_province' => ['required', 'string', 'max:255'],
+            'shipping_city' => ['required', 'string', 'max:255'],
+            'shipping_district' => ['required', 'string', 'max:255'],
+            'shipping_postal_code' => ['required', 'string', 'max:10'],
+            'shipping_notes' => ['nullable', 'string'],
+            
+            // Methods
+            'shipping_method' => ['required', 'string', 'max:255'],
+            'payment_method' => ['required', 'string', 'max:255'],
+
+            // Financials
+            'subtotal' => ['required', 'numeric', 'min:0'],
+            'shipping_cost' => ['required', 'numeric', 'min:0'],
+            'discount_amount' => ['required', 'numeric', 'min:0'],
             'total_amount' => ['required', 'numeric', 'min:0'],
-            'status' => ['required', Rule::in(['pending', 'processing', 'shipped', 'delivered', 'cancelled'])],
+            
+            // Notes
+            'notes' => ['nullable', 'string'],
+            
+            // Products
             'products' => ['required', 'array'],
             'products.*.product_id' => ['required', 'exists:products,id'],
             'products.*.quantity' => ['required', 'integer', 'min:1'],
             'products.*.price' => ['required', 'numeric', 'min:0'],
         ]);
+
+        // Add user_id if the user is authenticated
+        $validated['user_id'] = auth()->id();
+        $validated['status'] = 'pending'; // Default status
 
         $order = Order::create($validated);
 
@@ -60,8 +94,9 @@ class OrderController extends Controller
                 'price' => $productData['price'],
             ]);
         }
-
-        return response()->json($order->load('user', 'products'), 201);
+        
+        // Redirect to a success page or the landing page with a success message
+        return redirect()->route('landing')->with('success', 'Pesanan Anda telah berhasil dibuat!');
     }
 
     /**
