@@ -27,7 +27,7 @@ const form = useForm({
     price: props.product ? props.product.price : '',
     category_id: props.product ? props.product.category_id : '',
     new_images: [],
-    existing_images: props.product && props.product.images ? props.product.images.map(img => ({ ...img, _destroy: false })) : [], // For existing images
+    existing_images: (props.product && Array.isArray(props.product.images)) ? props.product.images.map(img => ({ ...img, _destroy: false })) : [],
 });
 
 
@@ -171,26 +171,28 @@ const createImagePreviewUrl = (file) => {
             </div>
         </div>
 
-        <div v-if="product && product.images.length > 0" class="mb-4">
+        <div v-if="Array.isArray(form.existing_images) && form.existing_images.length > 0" class="mb-4">
             <h4 class="text-md font-medium text-gray-700 mb-2">Gambar Tersedia:</h4>
-            <div v-for="(image, index) in form.existing_images" :key="image.id" class="flex items-center space-x-4 mb-2" v-if="!image._destroy">
-                <img :src="image.path" class="w-20 h-20 object-cover rounded-md" />
-                <TextInput
-                    type="text"
-                    :value="image.color"
-                    @input="event => updateExistingImageColor(index, event.target.value)"
-                    placeholder="Warna (opsional)"
-                    class="w-1/3"
-                />
-                <TextInput
-                    type="number"
-                    :value="image.stock"
-                    @input="event => updateExistingImageStock(index, event.target.value)"
-                    placeholder="Stok"
-                    class="w-1/4"
-                />
-                <button type="button" @click="removeExistingImage(index)" class="text-red-600 hover:text-red-900">Hapus</button>
-            </div>
+            <template v-for="(image, index) in form.existing_images" :key="image ? image.id : index">
+                <div v-if="image" class="flex items-center space-x-4 mb-2">
+                    <img :src="image.path" class="w-20 h-20 object-cover rounded-md" />
+                    <TextInput
+                        type="text"
+                        :value="image.color"
+                        @input="event => updateExistingImageColor(index, event.target.value)"
+                        placeholder="Warna (opsional)"
+                        class="w-1/3"
+                    />
+                    <TextInput
+                        type="number"
+                        :value="image.stock"
+                        @input="event => updateExistingImageStock(index, event.target.value)"
+                        placeholder="Stok"
+                        class="w-1/4"
+                    />
+                    <button type="button" @click="removeExistingImage(index)" class="text-red-600 hover:text-red-900">Hapus</button>
+                </div>
+            </template>
         </div>
 
         <div class="flex items-center justify-end mt-4">

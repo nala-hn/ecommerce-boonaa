@@ -49,7 +49,10 @@ class ProductController extends Controller
         // Check if the request is for the admin panel
         if ($request->routeIs('admin.products.index')) {
             return \Inertia\Inertia::render('Admin/Products/Index', [
-                'products' => $products,
+                'products' => $products->map(function ($product) {
+                    $product->images = $product->images ?? [];
+                    return $product;
+                }),
                 'filters' => $request->only(['search', 'category_id']),
                 'categories' => $categories, // Pass categories to the admin view
             ]);
