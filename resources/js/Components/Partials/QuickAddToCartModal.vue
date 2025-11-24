@@ -14,7 +14,10 @@
                 <div>
                     <p class="font-semibold text-lg">{{ product.name }}</p>
                     <p class="text-gray-600 text-sm">{{ product.description }}</p>
-                    <p class="font-bold text-gray-900 mt-1">{{ product.price }}</p>
+                    <div class="mt-1">
+                        <span v-if="product.active_discount" class="text-gray-500 line-through mr-2">{{ formatCurrency(product.price) }}</span>
+                        <span class="font-bold text-gray-900">{{ formatCurrency(product.discounted_price) }}</span>
+                    </div>
                     <p v-if="selectedVariant" class="text-sm text-gray-600 mt-1">Stok: {{ selectedVariant.stock }}</p>
                 </div>
             </div>
@@ -53,7 +56,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue';
+import { ref, watch, computed, inject } from 'vue';
 
 const props = defineProps({
     show: {
@@ -137,9 +140,18 @@ const addToCart = () => {
             product: props.product,
             quantity: quantity.value,
             selectedVariant: selectedVariant.value,
+            priceAtTimeOfAdding: props.product.discounted_price,
         });
     }
     closeModal();
+};
+const formatCurrency = (value) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(value);
 };
 </script>
 

@@ -6,14 +6,19 @@ export const useCartStore = defineStore('cart', () => {
     const isSidebarOpen = ref(false);
 
     const cartCount = computed(() => items.value.reduce((acc, item) => acc + item.quantity, 0));
-    const cartTotal = computed(() => items.value.reduce((acc, item) => acc + (parseFloat(item.product.price.replace('Rp ', '').replace('.', '')) * item.quantity), 0));
+    const cartTotal = computed(() => items.value.reduce((acc, item) => acc + (item.price * item.quantity), 0));
 
-    function addItem(product, quantity) {
-        const existingItem = items.value.find(item => item.product.id === product.id);
+    function addItem(product, quantity, priceAtTimeOfAdding, selectedVariant) {
+        const existingItem = items.value.find(item => item.product.id === product.id && item.variant.id === selectedVariant.id);
         if (existingItem) {
             existingItem.quantity += quantity;
         } else {
-            items.value.push({ product, quantity });
+            items.value.push({
+                product: product,
+                quantity: quantity,
+                price: priceAtTimeOfAdding,
+                variant: selectedVariant
+            });
         }
         isSidebarOpen.value = true; // Open sidebar when item is added
     }

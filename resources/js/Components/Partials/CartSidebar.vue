@@ -15,11 +15,12 @@
             </div>
             <div v-else>
                 <div v-for="item in cartStore.items" :key="item.product.id" class="flex items-center mb-4 border-b pb-4">
-                    <img :src="item.product.image" :alt="item.product.name" class="w-16 h-16 object-cover rounded-md mr-4">
+                    <img :src="item.variant.path" :alt="item.product.name" class="w-16 h-16 object-cover rounded-md mr-4">
                     <div class="flex-grow">
                         <p class="font-semibold">{{ item.product.name }}</p>
-                        <p class="text-gray-600 text-sm">Jumlah: {{ item.quantity }}</p>
-                        <p class="font-bold text-gray-900">{{ formatCurrency(parseFloat(item.product.price.replace('Rp ', '').replace('.', '')) * item.quantity) }}</p>
+                        <p class="text-gray-600 text-sm">Warna: {{ item.variant.color }}</p>
+                        <p class="text-gray-600 text-sm">Jumlah: {{ item.quantity }} x {{ formatCurrency(item.price) }}</p>
+                        <p class="font-bold text-gray-900">{{ formatCurrency(item.price * item.quantity) }}</p>
                     </div>
                     <button @click="removeItem(item.product.id)" class="text-red-500 hover:text-red-700 text-sm">Hapus</button>
                 </div>
@@ -55,7 +56,12 @@ const emit = defineEmits(['close', 'checkout']);
 const cartStore = useCartStore();
 
 const formatCurrency = (value) => {
-    return 'Rp ' + value.toLocaleString('id-ID');
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(value);
 };
 
 const removeItem = (productId) => {

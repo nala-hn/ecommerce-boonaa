@@ -47,7 +47,12 @@ const openQuickAddToCartModal = (product) => {
 };
 
 const handleAddToCart = (item) => {
-    cartStore.addItem(item.product, item.quantity);
+    cartStore.addItem(
+        item.product,
+        item.quantity,
+        item.priceAtTimeOfAdding,
+        item.selectedVariant
+    );
     showQuickAddToCartModal.value = false; // Close modal after adding
 };
 
