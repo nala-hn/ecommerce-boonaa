@@ -140,13 +140,15 @@
                 </div>
             </form>
         </div>
+        <SuccessModal :show="showSuccessModal" @close="closeSuccessModal" />
     </MainLayout>
 </template>
 
 <script setup>
-import { reactive, computed, watch, defineProps } from 'vue';
+import { reactive, computed, watch, defineProps, ref } from 'vue';
 import { useCartStore } from '@/Stores/cart';
 import MainLayout from '@/Components/Layout/MainLayout.vue';
+import SuccessModal from '@/Components/UI/SuccessModal.vue';
 import { router, usePage } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -155,6 +157,7 @@ const props = defineProps({
 
 const cartStore = useCartStore();
 const page = usePage();
+const showSuccessModal = ref(false);
 
 const form = reactive({
     guest_name: props.user?.name || '',
@@ -209,6 +212,15 @@ const formatCurrency = (value) => {
     }).format(value);
 };
 
+const closeSuccessModal = () => {
+    showSuccessModal.value = false;
+    router.visit(route('landing'), {
+        onSuccess: () => {
+            cartStore.clearCart();
+        }
+    });
+};
+
 const submitOrder = () => {
     const orderData = {
         guest_name: form.guest_name,
@@ -238,8 +250,7 @@ const submitOrder = () => {
 
     router.post(route('orders.store'), orderData, {
         onSuccess: () => {
-            cartStore.clearCart();
-            alert('Pesanan berhasil dibuat!');
+            showSuccessModal.value = true;
         },
         onError: (errors) => {
             console.error('Validation Errors:', errors);
