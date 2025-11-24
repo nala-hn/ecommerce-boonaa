@@ -75,7 +75,8 @@ const page = usePage();
 const showPreferenceModal = ref(false);
 
 onMounted(() => {
-    if (page.props.flash.new_registration) {
+    console.log('Page props:', page.props);
+    if (page.props.flash && page.props.flash.new_registration) {
         showPreferenceModal.value = true;
     }
 });
