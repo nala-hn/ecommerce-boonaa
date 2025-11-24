@@ -31,10 +31,6 @@ const form = useForm({
 });
 
 
-const updateExistingImageStock = (index, stock) => {
-    form.existing_images[index].stock = stock;
-};
-
 const handleNewImageUpload = (event) => {
     for (const file of event.target.files) {
         form.new_images.push({ file: file, color: '', stock: 0 });
@@ -47,10 +43,6 @@ const removeNewImage = (index) => {
 
 const removeExistingImage = (index) => {
     form.existing_images[index]._destroy = true;
-};
-
-const updateExistingImageColor = (index, color) => {
-    form.existing_images[index].color = color;
 };
 
 const submitForm = () => {
@@ -178,15 +170,13 @@ const createImagePreviewUrl = (file) => {
                     <img :src="image.path" class="w-20 h-20 object-cover rounded-md" />
                     <TextInput
                         type="text"
-                        :value="image.color"
-                        @input="event => updateExistingImageColor(index, event.target.value)"
+                        v-model="image.color"
                         placeholder="Warna (opsional)"
                         class="w-1/3"
                     />
                     <TextInput
                         type="number"
-                        :value="image.stock"
-                        @input="event => updateExistingImageStock(index, event.target.value)"
+                        v-model="image.stock"
                         placeholder="Stok"
                         class="w-1/4"
                     />
