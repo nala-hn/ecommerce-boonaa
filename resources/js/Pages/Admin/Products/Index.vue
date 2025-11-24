@@ -4,6 +4,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { watch, ref } from 'vue';
 import Modal from '@/Components/Modal.vue';
 import ProductForm from '@/Components/Admin/ProductForm.vue';
+import ConfirmationModal from '@/Components/ConfirmationModal.vue';
 
 const props = defineProps({
     products: Array,
@@ -17,6 +18,9 @@ const categoryFilter = ref(props.filters.category_id);
 const showProductModal = ref(false);
 const isEditMode = ref(false);
 const productToEdit = ref(null);
+
+const showDeleteModal = ref(false);
+const productToDelete = ref(null);
 
 const openCreateProductModal = () => {
     isEditMode.value = false;
@@ -36,6 +40,24 @@ const closeModal = () => {
     productToEdit.value = null;
 };
 
+const openDeleteConfirmationModal = (product) => {
+    productToDelete.value = product;
+    showDeleteModal.value = true;
+};
+
+const closeDeleteModal = () => {
+    showDeleteModal.value = false;
+    productToDelete.value = null;
+};
+
+const confirmProductDeletion = () => {
+    if (productToDelete.value) {
+        router.delete(route('admin.products.destroy', productToDelete.value.id), {
+            onSuccess: () => closeDeleteModal(),
+        });
+    }
+};
+
 const handleFormSubmission = () => {
     closeModal();
     router.reload({ only: ['products'] });
@@ -51,11 +73,6 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
     });
 });
 
-const deleteProduct = (id) => {
-    if (confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
-        router.delete(route('admin.products.destroy', id));
-    }
-};
 </script>
 
 <template>
@@ -138,7 +155,7 @@ const deleteProduct = (id) => {
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                         <button @click="openEditProductModal(product)" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
-                                        <button @click="deleteProduct(product.id)" class="text-red-600 hover:text-red-900">Hapus</button>
+                                        <button @click="openDeleteConfirmationModal(product)" class="text-red-600 hover:text-red-900">Hapus</button>
                                     </td>
                                 </tr>
                             </tbody>
@@ -162,4 +179,12 @@ const deleteProduct = (id) => {
             />
         </div>
     </Modal>
+
+    <ConfirmationModal
+        :show="showDeleteModal"
+        title="Hapus Produk"
+        :message="'Apakah Anda yakin ingin menghapus produk \'' + (productToDelete ? productToDelete.name : '') + '\'? Tindakan ini tidak dapat dibatalkan.'"
+        @close="closeDeleteModal"
+        @confirm="confirmProductDeletion"
+    />
 </template>
