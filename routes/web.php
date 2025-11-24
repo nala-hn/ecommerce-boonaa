@@ -30,6 +30,8 @@ Route::get('/products', [ProductController::class, 'index'])->name('products.ind
 
 Route::get('/checkout', [OrderController::class, 'create'])->name('checkout');
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+Route::post('/orders/initiate-payment', [OrderController::class, 'initiatePayment'])->name('orders.initiatePayment');
+Route::post('/midtrans/notification', [OrderController::class, 'notificationHandler'])->name('midtrans.notification');
 
 
 Route::get('/dashboard', function () {

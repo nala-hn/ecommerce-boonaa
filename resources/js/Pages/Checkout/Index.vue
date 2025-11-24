@@ -150,6 +150,7 @@ import { useCartStore } from '@/Stores/cart';
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import SuccessModal from '@/Components/UI/SuccessModal.vue';
 import { router, usePage } from '@inertiajs/vue3';
+import axios from 'axios';
 
 const props = defineProps({
     user: Object,
@@ -221,7 +222,7 @@ const closeSuccessModal = () => {
     });
 };
 
-const submitOrder = () => {
+const submitOrder = async () => {
     const orderData = {
         guest_name: form.guest_name,
         guest_email: form.guest_email,
@@ -248,14 +249,30 @@ const submitOrder = () => {
         total_amount: totalAmount.value,
     };
 
-    router.post(route('orders.store'), orderData, {
-        onSuccess: () => {
-            showSuccessModal.value = true;
-        },
-        onError: (errors) => {
-            console.error('Validation Errors:', errors);
-            alert('Terjadi kesalahan. Silakan periksa kembali data Anda.');
-        }
-    });
+    try {
+        const response = await axios.post(route('orders.initiatePayment'), orderData);
+        const snapToken = response.data.snap_token;
+
+        window.snap.pay(snapToken, {
+            onSuccess: function (result) {
+                console.log('success', result);
+                showSuccessModal.value = true;
+            },
+            onPending: function (result) {
+                console.log('pending', result);
+                // Optional: handle pending payment
+            },
+            onError: function (result) {
+                console.log('error', result);
+                alert('Pembayaran gagal. Silakan coba lagi.');
+            },
+            onClose: function () {
+                // Optional: handle when user closes the popup without finishing payment
+            }
+        });
+    } catch (error) {
+        console.error('Error initiating payment:', error);
+        alert('Terjadi kesalahan saat memulai pembayaran. Silakan periksa kembali data Anda.');
+    }
 };
 </script>

@@ -28,6 +28,9 @@ class Order extends Model
         'total_amount',
         'notes',
         'status',
+        'payment_status',
+        'snap_token',
+        'midtrans_order_id',
     ];
 
     public function user()
