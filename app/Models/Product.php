@@ -3,12 +3,28 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
     protected $fillable = ['category_id', 'name', 'description', 'price'];
 
     protected $appends = ['total_stock'];
+
+    protected static function booted()
+    {
+        static::deleting(function ($product) {
+            foreach ($product->images as $image) {
+                Storage::delete(str_replace('/storage', 'public', $image->path));
+                $image->delete();
+            }
+
+            $product->reviews()->delete();
+            $product->wishlists()->delete();
+            $product->discounts()->detach();
+            $product->orders()->detach();
+        });
+    }
 
     public function category()
     {
