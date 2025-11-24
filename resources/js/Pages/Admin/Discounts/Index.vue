@@ -7,6 +7,7 @@ import DiscountForm from '@/Components/Admin/DiscountForm.vue';
 
 const props = defineProps({
     discounts: Array,
+    products: Array,
 });
 
 const deleteDiscount = (id) => {
@@ -84,6 +85,9 @@ const handleFormSubmission = () => {
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                         Berlaku Hingga
                                     </th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Produk Terkait
+                                    </th>
                                     <th scope="col" class="relative px-6 py-3">
                                         <span class="sr-only">Aksi</span>
                                     </th>
@@ -106,6 +110,16 @@ const handleFormSubmission = () => {
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-sm text-gray-900">{{ new Date(discount.valid_to).toLocaleDateString() }}</div>
                                     </td>
+                                     <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">
+                                            <span v-if="discount.products.length > 0">
+                                                {{ discount.products.map(p => p.name).join(', ') }}
+                                            </span>
+                                            <span v-else>
+                                                Semua Produk
+                                            </span>
+                                        </div>
+                                    </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                         <button @click="openEditDiscountModal(discount)" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
                                         <button @click="deleteDiscount(discount.id)" class="text-red-600 hover:text-red-900">Hapus</button>
@@ -126,6 +140,7 @@ const handleFormSubmission = () => {
             </h2>
             <DiscountForm
                 :discount="discountToEdit"
+                :products="products"
                 @submit="handleFormSubmission"
                 @cancel="closeModal"
             />

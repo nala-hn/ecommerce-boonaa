@@ -11,7 +11,7 @@ const props = defineProps({
         type: Object,
         default: null,
     },
-    show: Boolean,
+    products: Array,
 });
 
 const emit = defineEmits(['submit', 'cancel']);
@@ -19,9 +19,10 @@ const emit = defineEmits(['submit', 'cancel']);
 const form = useForm({
     code: props.discount ? props.discount.code : '',
     type: props.discount ? props.discount.type : 'percentage',
-    value: props.discount ? props.discount.value : '',
+    discount_value: props.discount ? props.discount.discount_value : '',
     valid_from: props.discount ? props.discount.valid_from : '',
     valid_to: props.discount ? props.discount.valid_to : '',
+    product_ids: props.discount ? props.discount.products.map(p => p.id) : [],
 });
 
 const submitForm = () => {
@@ -79,16 +80,16 @@ const cancelForm = () => {
         </div>
 
         <div class="mb-4">
-            <InputLabel for="value" value="Nilai Diskon" />
+            <InputLabel for="discount_value" value="Nilai Diskon" />
             <TextInput
-                id="value"
+                id="discount_value"
                 type="number"
                 class="mt-1 block w-full"
-                v-model="form.value"
+                v-model="form.discount_value"
                 required
                 step="0.01"
             />
-            <InputError class="mt-2" :message="form.errors.value" />
+            <InputError class="mt-2" :message="form.errors.discount_value" />
         </div>
 
         <div class="mb-4">
@@ -113,6 +114,21 @@ const cancelForm = () => {
                 required
             />
             <InputError class="mt-2" :message="form.errors.valid_to" />
+        </div>
+
+        <div class="mb-4">
+            <InputLabel for="products" value="Produk Terkait (kosongkan jika berlaku untuk semua)" />
+            <select
+                multiple
+                id="products"
+                class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                v-model="form.product_ids"
+            >
+                <option v-for="product in products" :key="product.id" :value="product.id">
+                    {{ product.name }}
+                </option>
+            </select>
+            <InputError class="mt-2" :message="form.errors.product_ids" />
         </div>
 
         <div class="flex items-center justify-end mt-4">

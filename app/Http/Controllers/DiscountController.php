@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Discount;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -13,11 +14,13 @@ class DiscountController extends Controller
      */
     public function index(Request $request)
     {
-        $discounts = Discount::all();
+        $discounts = Discount::with('products')->get();
+        $products = Product::all();
 
         if ($request->routeIs('admin.discounts.index')) {
             return \Inertia\Inertia::render('Admin/Discounts/Index', [
                 'discounts' => $discounts,
+                'products' => $products,
             ]);
         }
 
@@ -36,12 +39,19 @@ class DiscountController extends Controller
         $validated = $request->validate([
             'code' => ['required', 'string', 'max:255', 'unique:discounts'],
             'type' => ['required', Rule::in(['percentage', 'fixed'])],
-            'value' => ['required', 'numeric', 'min:0'],
+            'discount_value' => ['required', 'numeric', 'min:0'],
             'valid_from' => ['required', 'date'],
             'valid_to' => ['required', 'date', 'after:valid_from'],
+            'product_ids' => ['nullable', 'array'],
+            'product_ids.*' => ['exists:products,id'],
         ]);
 
         $discount = Discount::create($validated);
+
+        if (isset($validated['product_ids'])) {
+            $discount->products()->sync($validated['product_ids']);
+        }
+
         return redirect()->route('admin.discounts.index')->with('success', 'Diskon berhasil ditambahkan.');
     }
 
@@ -66,12 +76,17 @@ class DiscountController extends Controller
         $validated = $request->validate([
             'code' => ['required', 'string', 'max:255', Rule::unique('discounts')->ignore($discount->id)],
             'type' => ['required', Rule::in(['percentage', 'fixed'])],
-            'value' => ['required', 'numeric', 'min:0'],
+            'discount_value' => ['required', 'numeric', 'min:0'],
             'valid_from' => ['required', 'date'],
             'valid_to' => ['required', 'date', 'after:valid_from'],
+            'product_ids' => ['nullable', 'array'],
+            'product_ids.*' => ['exists:products,id'],
         ]);
 
         $discount->update($validated);
+
+        $discount->products()->sync($validated['product_ids'] ?? []);
+
         return redirect()->route('admin.discounts.index')->with('success', 'Diskon berhasil diperbarui.');
     }
 
