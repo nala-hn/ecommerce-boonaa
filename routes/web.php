@@ -24,12 +24,13 @@ Route::get('/', function () {
 
 });
 
-// Temporary route for image migration
 Route::get('/migrate-images', [ImageMigrationController::class, 'migrate'])->name('migrate.images');
 
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
 Route::get('/checkout', [OrderController::class, 'create'])->name('checkout');
+Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 
 
 Route::get('/dashboard', function () {
