@@ -64,6 +64,7 @@ const form = useForm({
 
 const submit = () => {
     form.post(route('login'), {
+        onSuccess: () => emit('close'),
         onFinish: () => form.reset('password'),
     });
 };
