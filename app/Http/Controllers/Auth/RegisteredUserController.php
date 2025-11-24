@@ -40,6 +40,7 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => 'customer',
         ]);
 
         event(new Registered($user));
@@ -47,7 +48,7 @@ class RegisteredUserController extends Controller
         Auth::login($user);
 
         if ($user->role === 'customer') {
-            return redirect()->intended(route('account', absolute: false));
+            return redirect()->route('account')->with('new_registration', true);
         } elseif ($user->role === 'admin') {
             return redirect()->intended(route('admin.dashboard', absolute: false));
         }

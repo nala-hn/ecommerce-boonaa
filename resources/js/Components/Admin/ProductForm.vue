@@ -30,12 +30,6 @@ const form = useForm({
     existing_images: props.product && props.product.images ? props.product.images.map(img => ({ ...img, _destroy: false })) : [], // For existing images
 });
 
-const newImageFiles = ref([]);
-
-const updateNewImageStock = (index, stock) => {
-    newImageFiles.value[index].stock = stock;
-    form.new_images[index].stock = stock;
-};
 
 const updateExistingImageStock = (index, stock) => {
     form.existing_images[index].stock = stock;
@@ -43,13 +37,11 @@ const updateExistingImageStock = (index, stock) => {
 
 const handleNewImageUpload = (event) => {
     for (const file of event.target.files) {
-        newImageFiles.value.push({ file: file, color: '', stock: 0 });
+        form.new_images.push({ file: file, color: '', stock: 0 });
     }
-    form.new_images = newImageFiles.value.map(img => ({ file: img.file, color: img.color, stock: img.stock }));
 };
 
 const removeNewImage = (index) => {
-    newImageFiles.value.splice(index, 1);
     form.new_images.splice(index, 1);
 };
 
@@ -66,7 +58,6 @@ const submitForm = () => {
         form.put(route('admin.products.update', props.product.id), {
             onSuccess: () => {
                 form.reset();
-                newImageFiles.value = [];
                 emit('submit');
             },
         });
@@ -74,7 +65,6 @@ const submitForm = () => {
         form.post(route('admin.products.store'), {
             onSuccess: () => {
                 form.reset();
-                newImageFiles.value = [];
                 emit('submit');
             },
         });
@@ -83,7 +73,6 @@ const submitForm = () => {
 
 const cancelForm = () => {
     form.reset();
-    newImageFiles.value = [];
     emit('cancel');
 };
 
@@ -162,23 +151,21 @@ const createImagePreviewUrl = (file) => {
             <InputError v-if="form.errors['new_images.0.file']" class="mt-2" :message="form.errors['new_images.0.file']" />
         </div>
 
-        <div v-if="newImageFiles.length > 0" class="mb-4">
+        <div v-if="form.new_images.length > 0" class="mb-4">
             <h4 class="text-md font-medium text-gray-700 mb-2">Gambar Baru:</h4>
-            <div v-for="(image, index) in newImageFiles" :key="index" class="flex items-center space-x-4 mb-2">
+            <div v-for="(image, index) in form.new_images" :key="index" class="flex items-center space-x-4 mb-2">
                 <img :src="createImagePreviewUrl(image.file)" class="w-20 h-20 object-cover rounded-md" />
                 <TextInput
                     type="text"
                     v-model="image.color"
                     placeholder="Warna (opsional)"
                     class="w-1/3"
-                    @input="form.new_images[index].color = image.color"
                 />
                 <TextInput
                     type="number"
                     v-model="image.stock"
                     placeholder="Stok"
                     class="w-1/4"
-                    @input="updateNewImageStock(index, $event.target.value)"
                 />
                 <button type="button" @click="removeNewImage(index)" class="text-red-600 hover:text-red-900">Hapus</button>
             </div>

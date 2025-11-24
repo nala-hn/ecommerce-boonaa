@@ -97,15 +97,15 @@ class ProductController extends Controller
         ]);
 
         if ($request->has('new_images')) {
-            foreach ($request->input('new_images') as $index => $image) {
+            foreach ($request->input('new_images') as $index => $newImage) {
                 if ($request->hasFile("new_images.{$index}.file")) {
                     $imageFile = $request->file("new_images.{$index}.file");
                     $path = $imageFile->store('products', 'public');
                     ProductImage::create([
                         'product_id' => $product->id,
                         'path' => Storage::url($path),
-                        'color' => $image['color'] ?? null,
-                        'stock' => $image['stock'] ?? 0,
+                        'color' => $request->input("new_images.{$index}.color") ?? null,
+                        'stock' => $request->input("new_images.{$index}.stock") ?? 0,
                     ]);
                 }
             }
@@ -192,8 +192,8 @@ class ProductController extends Controller
                     ProductImage::create([
                         'product_id' => $product->id,
                         'path' => Storage::url($path),
-                        'color' => $newImage['color'] ?? null,
-                        'stock' => $newImage['stock'] ?? 0,
+                        'color' => $request->input("new_images.{$index}.color") ?? null,
+                        'stock' => $request->input("new_images.{$index}.stock") ?? 0,
                     ]);
                 }
             }

@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
+
+class UserPreferenceController extends Controller
+{
+    public function store(Request $request)
+    {
+        $request->validate([
+            'categories' => 'required|array',
+            'categories.*' => 'exists:categories,id',
+        ]);
+
+        $user = Auth::user();
+
+        $user->categories()->sync($request->categories);
+
+        return redirect()->route('account')->with('preferences_saved', true);
+    }
+}

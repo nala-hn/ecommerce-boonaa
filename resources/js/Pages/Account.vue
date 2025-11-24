@@ -53,17 +53,32 @@
 
         <LoginModal :show="showLoginModal" @close="showLoginModal = false" @show-register="showRegisterModal = true; showLoginModal = false" />
         <RegisterModal :show="showRegisterModal" @close="showRegisterModal = false" @show-login="showLoginModal = true; showRegisterModal = false" />
+        <PreferenceModal :show="showPreferenceModal" :categories="categories" @close="showPreferenceModal = false" />
     </MainLayout>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { Head, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import LoginModal from '@/Components/Partials/LoginModal.vue';
 import RegisterModal from '@/Components/Partials/RegisterModal.vue';
 import OrderList from '@/Components/Partials/OrderList.vue';
 import WishlistTab from '@/Components/Partials/WishlistTab.vue';
+import PreferenceModal from '@/Components/Partials/PreferenceModal.vue';
+
+const props = defineProps({
+    categories: Array,
+});
+
+const page = usePage();
+const showPreferenceModal = ref(false);
+
+onMounted(() => {
+    if (page.props.flash.new_registration) {
+        showPreferenceModal.value = true;
+    }
+});
 
 const activeTab = ref('orders');
 const showLoginModal = ref(false);

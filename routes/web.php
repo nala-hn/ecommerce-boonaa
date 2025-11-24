@@ -7,10 +7,12 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\UserPreferenceController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\ImageMigrationController; // Add this line
+use App\Models\Category;
 
 Route::get('/', function () {
     return Inertia::render('Landing', [
@@ -33,7 +35,9 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/account', function () {
-    return Inertia::render('Account');
+    return Inertia::render('Account', [
+        'categories' => Category::all(),
+    ]);
 })->name('account');
 
 Route::middleware('auth')->group(function () {
@@ -41,6 +45,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/customer/preferences', function () {
         return Inertia::render('Customer/Preferences');
     })->name('customer.preferences');
+    Route::post('/user/preferences', [UserPreferenceController::class, 'store'])->name('user.preferences.store');
 
     // Admin specific routes
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

@@ -1,96 +1,48 @@
 <template>
-    <Transition leave-active-class="duration-200">
-        <div v-show="show" class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50" scroll-region>
-            <Transition
-                enter-active-class="ease-out duration-300"
-                enter-from-class="opacity-0"
-                enter-to-class="opacity-100"
-                leave-active-class="ease-in duration-200"
-                leave-from-class="opacity-100"
-                leave-to-class="opacity-0"
-            >
-                <div v-show="show" class="fixed inset-0 transform transition-all" @click="close">
-                    <div class="absolute inset-0 bg-gray-500 opacity-75" />
+    <Modal :show="show" @close="$emit('close')">
+        <div class="p-6">
+            <h2 class="text-lg font-medium text-gray-900 mb-4">Pilih Preferensi Anda</h2>
+            <p class="text-sm text-gray-600 mb-4">Bantu kami merekomendasikan produk yang Anda sukai.</p>
+            <form @submit.prevent="submit">
+                <div class="grid grid-cols-2 gap-4">
+                    <div v-for="category in categories" :key="category.id">
+                        <label class="flex items-center space-x-3">
+                            <input type="checkbox" :value="category.id" v-model="selectedCategories" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" />
+                            <span class="text-gray-700">{{ category.name }}</span>
+                        </label>
+                    </div>
                 </div>
-            </Transition>
-
-            <Transition
-                enter-active-class="ease-out duration-300"
-                enter-from-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                enter-to-class="opacity-100 translate-y-0 sm:scale-100"
-                leave-active-class="ease-in duration-200"
-                leave-from-class="opacity-100 translate-y-0 sm:scale-100"
-                leave-to-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            >
-                <div
-                    v-show="show"
-                    class="mb-6 bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:w-full sm:mx-auto"
-                    :class="maxWidthClass"
-                >
-                    <slot v-if="show" />
+                <div class="flex justify-end mt-6">
+                    <button type="submit" :class="{ 'opacity-25': form.processing }" :disabled="form.processing" class="bg-gray-800 text-white px-4 py-2 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">
+                        Simpan Preferensi
+                    </button>
                 </div>
-            </Transition>
+            </form>
         </div>
-    </Transition>
+    </Modal>
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, watch } from 'vue';
+import { ref } from 'vue';
+import { useForm } from '@inertiajs/vue3';
+import Modal from '@/Components/Modal.vue';
 
 const props = defineProps({
-    show: {
-        type: Boolean,
-        default: false,
-    },
-    maxWidth: {
-        type: String,
-        default: '2xl',
-    },
-    closeable: {
-        type: Boolean,
-        default: true,
-    },
+    show: Boolean,
+    categories: Array,
 });
 
 const emit = defineEmits(['close']);
 
-watch(
-    () => props.show,
-    () => {
-        if (props.show) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = null;
-        }
-    },
-);
+const selectedCategories = ref([]);
 
-const close = () => {
-    if (props.closeable) {
-        emit('close');
-    }
-};
-
-const maxWidthClass = computed(() => {
-    return {
-        sm: 'sm:max-w-sm',
-        md: 'sm:max-w-md',
-        lg: 'sm:max-w-lg',
-        xl: 'sm:max-w-xl',
-        '2xl': 'sm:max-w-2xl',
-    }[props.maxWidth];
+const form = useForm({
+    categories: selectedCategories,
 });
 
-onMounted(() => document.addEventListener('keydown', closeOnEscape));
-
-onUnmounted(() => {
-    document.removeEventListener('keydown', closeOnEscape);
-    document.body.style.overflow = null;
-});
-
-const closeOnEscape = (e) => {
-    if (e.key === 'Escape' && props.show) {
-        close();
-    }
+const submit = () => {
+    form.post(route('user.preferences.store'), {
+        onSuccess: () => emit('close'),
+    });
 };
 </script>
