@@ -27,7 +27,7 @@
 
 <script setup>
 import { ref } from 'vue';
-import { usePage } from '@inertiajs/vue3';
+import { usePage, router } from '@inertiajs/vue3';
 import { useCartStore } from '@/Stores/cart';
 import Navbar from '@/Components/Layout/Navbar.vue';
 import Footer from '@/Components/Layout/Footer.vue';
@@ -58,14 +58,7 @@ const handleAddToCart = (item) => {
 
 const handleCheckout = () => {
     cartStore.closeSidebar();
-    // Navigate to checkout page
-    // This assumes you have a 'checkout' route defined in Laravel
-    // For now, we'll just log it.
-    console.log('Navigating to checkout page...');
-    // Example: router.visit(route('checkout'));
-    // You might need to import router from inertia-vue3 if you want to use it here
-    // For now, we'll use a simple alert or console log
-    alert('Proceeding to checkout!');
+    router.visit(route('checkout'));
 };
 
 // Provide these functions globally so child components can use them

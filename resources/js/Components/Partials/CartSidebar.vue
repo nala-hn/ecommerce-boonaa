@@ -74,8 +74,6 @@ const closeSidebar = () => {
 
 const checkout = () => {
     emit('checkout');
-    // router.visit(route('checkout')); // Uncomment this when checkout route is ready
-    alert('Proceeding to checkout!'); // Temporary alert
 };
 </script>
 

@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
 
 class OrderController extends Controller
 {
@@ -28,6 +29,10 @@ class OrderController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    public function create()
+    {
+        return Inertia::render('Checkout/Index');
+    }
 
     /**
      * Store a newly created resource in storage.

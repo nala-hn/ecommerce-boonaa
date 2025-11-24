@@ -29,6 +29,8 @@ Route::get('/migrate-images', [ImageMigrationController::class, 'migrate'])->nam
 
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/checkout', [OrderController::class, 'create'])->name('checkout');
+
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
