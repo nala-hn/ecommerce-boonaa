@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Discount;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
 
 class Product extends Model
 {
     protected $fillable = ['category_id', 'name', 'description', 'price'];
 
-    protected $appends = ['total_stock'];
+    protected $appends = ['total_stock', 'discounted_price', 'active_discount'];
 
     protected static function booted()
     {
@@ -58,5 +60,46 @@ class Product extends Model
     public function getTotalStockAttribute()
     {
         return $this->images->sum('stock');
+    }
+    public function getActiveDiscountAttribute()
+    {
+        $now = Carbon::now();
+
+        // Priority 1: Check for a specific, valid discount on this product
+        $specificDiscount = $this->discounts()
+            ->where('active', true)
+            ->where('valid_from', '<=', $now)
+            ->where('valid_to', '>=', $now)
+            ->first();
+
+        if ($specificDiscount) {
+            return $specificDiscount;
+        }
+
+        // Priority 2: Check for a global, valid discount
+        return Discount::where('active', true)
+            ->where('valid_from', '<=', $now)
+            ->where('valid_to', '>=', $now)
+            ->whereDoesntHave('products') // This ensures it's a global discount
+            ->first();
+    }
+
+    public function getDiscountedPriceAttribute()
+    {
+        $discount = $this->getActiveDiscountAttribute();
+
+        if (!$discount) {
+            return $this->price;
+        }
+
+        if ($discount->type === 'percentage') {
+            return $this->price - ($this->price * ($discount->discount_value / 100));
+        }
+
+        if ($discount->type === 'fixed') {
+            return max(0, $this->price - $discount->discount_value);
+        }
+
+        return $this->price;
     }
 }

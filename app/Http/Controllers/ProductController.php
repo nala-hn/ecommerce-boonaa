@@ -17,7 +17,7 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Product::with('category', 'images');
+        $query = Product::with('category', 'images', 'discounts');
 
         if ($request->has('category_id') && $request->category_id !== null) {
             $query->where('category_id', $request->category_id);

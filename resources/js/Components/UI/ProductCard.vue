@@ -4,7 +4,10 @@
         <div class="p-4">
             <h3 class="font-semibold text-lg mb-2 truncate">{{ product.name }}</h3>
             <div class="flex justify-between items-center mb-4">
-                <span class="font-bold text-gray-900">{{ product.price }}</span>
+                <div>
+                    <span v-if="product.active_discount" class="text-gray-500 line-through mr-2">{{ formatCurrency(product.price) }}</span>
+                    <span class="font-bold text-gray-900">{{ formatCurrency(product.discounted_price) }}</span>
+                </div>
                 <span v-if="product.total_stock === 0" class="text-red-500 text-xs font-semibold">STOK HABIS</span>
             </div>
             <button
@@ -41,6 +44,15 @@ const handleBuyClick = () => {
     if (props.product.total_stock > 0) {
         openQuickAddToCartModal(props.product);
     }
+};
+
+const formatCurrency = (value) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(value);
 };
 </script>
 
