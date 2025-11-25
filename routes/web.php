@@ -28,6 +28,7 @@ Route::get('/migrate-images', [ImageMigrationController::class, 'migrate'])->nam
 
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
 
 Route::get('/checkout', [OrderController::class, 'create'])->name('checkout');
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');

@@ -1,8 +1,12 @@
 <template>
     <div class="bg-white rounded-lg shadow-md overflow-hidden">
-        <img :src="product.images && product.images.length > 0 ? product.images[0].path : 'https://via.placeholder.com/300'" :alt="product.name" class="w-full h-48 object-cover">
+        <Link :href="route('products.show', product.id)">
+            <img :src="product.images && product.images.length > 0 ? product.images[0].path : 'https://via.placeholder.com/300'" :alt="product.name" class="w-full h-48 object-cover">
+        </Link>
         <div class="p-4">
-            <h3 class="font-semibold text-lg mb-2 truncate">{{ product.name }}</h3>
+            <Link :href="route('products.show', product.id)">
+                <h3 class="font-semibold text-lg mb-2 truncate">{{ product.name }}</h3>
+            </Link>
             <div class="flex justify-between items-center mb-4">
                 <div>
                     <span v-if="product.active_discount" class="text-gray-500 line-through mr-2">{{ formatCurrency(product.price) }}</span>
@@ -23,6 +27,7 @@
 
 <script setup>
 import { inject } from 'vue';
+import { Link } from '@inertiajs/vue3';
 
 const props = defineProps({
     product: {

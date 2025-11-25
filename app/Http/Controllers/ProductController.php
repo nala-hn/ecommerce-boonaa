@@ -120,17 +120,20 @@ class ProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Product $product)
     {
-        $product = Product::with('category')->findOrFail($id);
+        $product->load('category', 'images');
 
         $recommendations = ProductRecommendation::where('product_id', $product->id)
-            ->with('recommendedProduct')
+            ->with(['recommendedProduct' => function ($query) {
+                $query->with('images'); // Eager load images for recommended products
+            }])
             ->orderByDesc('similarity_score')
             ->limit(5)
-            ->get();
+            ->get()
+            ->pluck('recommendedProduct'); // Pluck the recommendedProduct model
 
-        return response()->json([
+        return \Inertia\Inertia::render('Products/Show', [
             'product' => $product,
             'recommendations' => $recommendations,
         ]);
