@@ -8,9 +8,9 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
             </Link>
-            <button @click="addToWishlist" class="bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            <button @click="toggleWishlist" class="bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" :class="isWishlisted ? 'text-red-500' : 'text-gray-800'" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L12 8.343l3.172-3.171a4 4 0 115.656 5.656L12 19.657l-8.828-8.829a4 4 0 010-5.656z" clip-rule="evenodd" />
                 </svg>
             </button>
         </div>
@@ -40,7 +40,7 @@
 </template>
 
 <script setup>
-import { inject } from 'vue';
+import { inject, ref, computed } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
 import axios from 'axios';
 
@@ -55,9 +55,12 @@ const props = defineProps({
             description: 'Deskripsi singkat produk.',
             price: 'Rp 0',
             total_stock: 1,
+            is_wishlisted: false,
         }),
     },
 });
+
+const isWishlisted = ref(props.product.is_wishlisted);
 
 const openQuickAddToCartModal = inject('openQuickAddToCartModal');
 
@@ -67,23 +70,26 @@ const handleBuyClick = () => {
     }
 };
 
-const addToWishlist = async () => {
+const toggleWishlist = async () => {
     if (!page.props.auth.user) {
         router.visit(route('account'));
         return;
     }
-    try {
-        const response = await axios.post(route('wishlist.store'), {
-            product_id: props.product.id,
-        });
 
-        if (response.data.success) {
-            page.props.flash.success = 'Produk ditambahkan ke wishlist!';
+    try {
+        if (isWishlisted.value) {
+            // Remove from wishlist
+            await axios.delete(route('wishlist.destroy', props.product.id));
+            page.props.flash.success = 'Produk dihapus dari wishlist!';
+            isWishlisted.value = false;
         } else {
-            page.props.flash.error = 'Gagal menambahkan ke wishlist.';
+            // Add to wishlist
+            await axios.post(route('wishlist.store'), { product_id: props.product.id });
+            page.props.flash.success = 'Produk ditambahkan ke wishlist!';
+            isWishlisted.value = true;
         }
     } catch (error) {
-        page.props.flash.error = 'Terjadi kesalahan saat menambahkan ke wishlist.';
+        page.props.flash.error = 'Terjadi kesalahan.';
     }
 };
 

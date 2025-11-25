@@ -55,6 +55,7 @@ Route::middleware('auth')->group(function () {
 
     // Wishlist
     Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+    Route::delete('/wishlist/{product}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
 
     // Admin specific routes
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

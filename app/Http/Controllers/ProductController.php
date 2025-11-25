@@ -9,6 +9,7 @@ use App\Models\ProductRecommendation;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -18,6 +19,14 @@ class ProductController extends Controller
     public function landing(Request $request)
     {
         $products = Product::with('category', 'images', 'discounts')->get();
+
+        if (Auth::check()) {
+            $wishlistProductIds = Auth::user()->wishlists->pluck('product_id')->toArray();
+            $products->each(function ($product) use ($wishlistProductIds) {
+                $product->is_wishlisted = in_array($product->id, $wishlistProductIds);
+            });
+        }
+
         return \Inertia\Inertia::render('Landing', [
             'products' => $products,
             'canLogin' => \Illuminate\Support\Facades\Route::has('login'),
@@ -56,6 +65,13 @@ class ProductController extends Controller
 
         $products = $query->get();
         $categories = Category::all(); // Fetch all categories
+
+        if (Auth::check()) {
+            $wishlistProductIds = Auth::user()->wishlists->pluck('product_id')->toArray();
+            $products->each(function ($product) use ($wishlistProductIds) {
+                $product->is_wishlisted = in_array($product->id, $wishlistProductIds);
+            });
+        }
 
         if ($request->wantsJson()) {
             return response()->json($products);
@@ -147,6 +163,10 @@ class ProductController extends Controller
             ->limit(5)
             ->get()
             ->pluck('recommendedProduct'); // Pluck the recommendedProduct model
+
+        if (Auth::check()) {
+            $product->is_wishlisted = Auth::user()->wishlists->where('product_id', $product->id)->isNotEmpty();
+        }
 
         return \Inertia\Inertia::render('Products/Show', [
             'product' => $product,

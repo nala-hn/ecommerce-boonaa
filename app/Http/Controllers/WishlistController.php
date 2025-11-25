@@ -73,10 +73,10 @@ class WishlistController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Product $product)
     {
-        $wishlist = Auth::user()->wishlists()->findOrFail($id);
+        $wishlist = Auth::user()->wishlists()->where('product_id', $product->id)->firstOrFail();
         $wishlist->delete();
-        return response()->json(null, 204);
+        return response()->json(['success' => 'Produk berhasil dihapus dari wishlist.'], 200);
     }
 }
