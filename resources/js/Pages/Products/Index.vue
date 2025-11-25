@@ -24,7 +24,7 @@
                         </div>
 
                         <!-- Pagination -->
-                        <div class="mt-8 flex justify-center space-x-1">
+                        <div v-if="products.total > 6" class="mt-8 flex justify-center space-x-1">
                             <template v-for="(link, index) in products.links" :key="index">
                                 <Link
                                     v-if="link.url"
