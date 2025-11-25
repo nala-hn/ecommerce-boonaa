@@ -28,7 +28,7 @@ onMounted(fetchStats);
 
         <Head title="Admin Dashboard" />
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Dashboard Admin</h2>
+            <h2 class="text-pink-800 font-semibold text-xl text-gray-800 leading-tight">Dashboard Admin</h2>
         </template>
         <div class="py-12 m-6 bg-gray-50 rounded rounded-md">
             <div class="mx-auto sm:px-6 lg:px-8">

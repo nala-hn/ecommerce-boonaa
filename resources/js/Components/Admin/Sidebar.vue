@@ -10,7 +10,7 @@ defineProps({
 <template>
     <aside
         :class="[
-            'w-64 bg-gray-500 text-white p-4 min-h-screen transition-transform transform',
+            'w-64 bg-gray-800 text-white p-4 min-h-screen transition-transform transform',
             isOpen ? 'translate-x-0' : '-translate-x-full',
             'md:relative md:translate-x-0 fixed z-20'
         ]"
@@ -23,27 +23,27 @@ defineProps({
         <nav class="pt-6">
             <ul>
                 <li class="mb-2">
-                    <Link :href="route('admin.dashboard')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/dashboard')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
+                    <Link :href="route('admin.dashboard')" :class="{'bg-pink-200': $page.url.startsWith('/admin/dashboard')}" class="block py-2 px-4 rounded hover:bg-pink-200 active:font-800">
                         Dashboard
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.products.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/products')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
+                    <Link :href="route('admin.products.index')" :class="{'bg-pink-200': $page.url.startsWith('/admin/products')}" class="block py-2 px-4 rounded hover:bg-pink-200">
                         Produk
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.categories.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/categories')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
+                    <Link :href="route('admin.categories.index')" :class="{'bg-pink-200': $page.url.startsWith('/admin/categories')}" class="block py-2 px-4 rounded hover:bg-pink-200">
                         Kategori
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.orders.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/orders')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
+                    <Link :href="route('admin.orders.index')" :class="{'bg-pink-200': $page.url.startsWith('/admin/orders')}" class="block py-2 px-4 rounded hover:bg-pink-200">
                         Pesanan
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.discounts.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/discounts')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
+                    <Link :href="route('admin.discounts.index')" :class="{'bg-pink-200': $page.url.startsWith('/admin/discounts')}" class="block py-2 px-4 rounded hover:bg-pink-200">
                         Diskon
                     </Link>
                 </li>
