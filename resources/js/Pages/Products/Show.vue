@@ -20,7 +20,7 @@
                         <span class="text-3xl font-bold text-gray-900">{{ formatCurrency(product.discounted_price) }}</span>
                     </div>
 
-                    <p class="mb-6">{{ product.description }}</p>
+                    <p class="mb-6 whitespace-pre-line">{{ product.description }}</p>
 
                     <div class="flex items-center mb-6">
                         <label for="quantity" class="mr-4 font-semibold">Kuantitas:</label>
