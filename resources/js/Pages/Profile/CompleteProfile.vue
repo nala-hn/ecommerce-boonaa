@@ -2,10 +2,15 @@
     <MainLayout>
         <div class="container mx-auto px-4 py-12">
             <div class="max-w-3xl mx-auto bg-white p-8 pt-16 rounded-lg shadow-lg">
-                <div class="p-16 bg-pink-100 mb-8 rounded rounded-2xl">
-                    <h1 class="text-3xl font-bold mb-2 text-center text-gray-800">Satu Langkah Lagi!</h1>
-                    <p class="text-gray-600 text-center">Lengkapi profil Anda untuk pengalaman belanja yang lebih
-                        personal.</p>
+                <div class="p-8 bg-pink-100 mb-8 rounded-2xl flex items-center justify-between">
+                    <div class="w-2/3 pr-8">
+                        <h1 class="text-3xl font-bold mb-2 text-gray-800">Satu Langkah Lagi!</h1>
+                        <p class="text-gray-600">Lengkapi profil Anda untuk pengalaman belanja yang lebih personal.</p>
+                    </div>
+                    <div class="w-1/3">
+                        <img :src="completeProfileImage" alt="Ilustrasi Melengkapi Profil"
+                            class="max-w-full h-auto rounded-lg">
+                    </div>
                 </div>
                 <form @submit.prevent="submitProfile">
                     <!-- Informasi Kontak & Alamat -->
@@ -124,6 +129,7 @@
 
 <script setup>
 import { useForm } from '@inertiajs/vue3';
+import completeProfileImage from '@/assets/images/Completed-amico.png';
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
