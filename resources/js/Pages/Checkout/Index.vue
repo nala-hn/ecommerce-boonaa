@@ -7,7 +7,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="lg:col-span-2">
                         <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
-                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">🛒 1. Informasi Pelanggan</h2>
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">🛒 Informasi Pelanggan</h2>
                              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label for="name" class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
@@ -24,7 +24,7 @@
                             </div>
                         </div>
                         <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
-                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">📦 2. Alamat Pengiriman</h2>
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">📦 Alamat Pengiriman</h2>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label for="shipping_receiver_name" class="block text-gray-700 font-medium mb-2">Nama Penerima</label>
@@ -62,7 +62,7 @@
                         </div>
 
                         <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
-                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">🚚 3. Metode Pengiriman</h2>
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">🚚 Metode Pengiriman</h2>
                             <div class="space-y-2">
                                 <label v-for="method in shippingMethods" :key="method.id" class="flex items-center p-3 border rounded-md cursor-pointer hover:bg-gray-100">
                                     <input type="radio" v-model="form.shipping_method" :value="method.id" class="form-radio h-5 w-5 text-pink-800">
@@ -72,7 +72,7 @@
                         </div>
 
                         <div class="p-6 bg-white rounded-lg shadow-md">
-                             <h2 class="text-xl font-semibold mb-4 border-b pb-2">💳 4. Metode Pembayaran</h2>
+                             <h2 class="text-xl font-semibold mb-4 border-b pb-2">💳 Metode Pembayaran</h2>
                             <div class="space-y-2">
                                 <label v-for="method in paymentMethods" :key="method.id" class="flex items-center p-3 border rounded-md cursor-pointer hover:bg-gray-100">
                                     <input type="radio" v-model="form.payment_method" :value="method.id" class="form-radio h-5 w-5 text-pink-800">
@@ -85,7 +85,7 @@
                     <div class="lg:col-span-1">
                         <div class="sticky top-24">
                             <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
-                                <h2 class="text-xl font-semibold mb-4 border-b pb-2">🛍️ 5. Ringkasan Pesanan</h2>
+                                <h2 class="text-xl font-semibold mb-4 border-b pb-2">🛍️ Ringkasan Pesanan</h2>
                                 <div v-if="cartStore.items.length > 0">
                                     <div v-for="item in cartStore.items" :key="item.product.id" class="flex justify-between items-center mb-3">
                                         <span>{{ item.product.name }} <small>x{{ item.quantity }}</small></span>
@@ -108,16 +108,8 @@
                                 <div v-else class="text-gray-500">Keranjang kosong.</div>
                             </div>
 
-                            <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
-                                <h2 class="text-xl font-semibold mb-2">🎁 6. Kode Voucher</h2>
-                                <div class="flex">
-                                    <input type="text" placeholder="Masukkan kode voucher" class="w-full px-4 py-2 border rounded-l-md">
-                                    <button class="bg-pink-800 text-white px-4 rounded-r-md">Pakai</button>
-                                </div>
-                            </div>
-
                              <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
-                                <h2 class="text-xl font-semibold mb-2">📑 7. Catatan Tambahan</h2>
+                                <h2 class="text-xl font-semibold mb-2">📑 Catatan Tambahan</h2>
                                 <textarea v-model="form.notes" rows="2" class="w-full px-4 py-2 border rounded-md" placeholder="Contoh: Bungkus sebagai kado"></textarea>
                             </div>
                             
