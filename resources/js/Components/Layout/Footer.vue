@@ -1,5 +1,5 @@
 <template>
-    <footer class="bg-[#F3C0D0] text-white p-8 mt-auto">
+    <footer class="bg-pink-100 text-pink-800 p-8 mt-auto">
         <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
                 <h3 class="font-bold text-lg mb-4">Office Hours</h3>

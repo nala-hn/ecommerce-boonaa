@@ -14,7 +14,7 @@
                 <div v-if="product" class="flex flex-row items-start w-full gap-x-8">
                     <div class="w-2/5">
                         <img ref="mainImageRef" @load="updatePickerSize" :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'"
-                            :alt="product.name" class="w-full h-auto object-cover rounded-md">
+                            :alt="product.name" class="w-full h-94 object-cover rounded-md">
                     </div>
                     <div class="w-3/5 flex flex-col">
                         <p class="font-semibold text-xxl">{{ product.name }}</p>
@@ -57,7 +57,7 @@
                 </div>
 
                 <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0"
-                    class="w-full bg-[#F3C0D0] text-white py-2 px-4 mb-4 rounded-md hover:bg-[#E9C4D0] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="w-full bg-pink-800 text-white py-2 px-4 mb-4 rounded-md hover:bg-[#E9C4D0] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                     {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambah Ke Keranjang' : 'Stok Habis' }}
                 </button>
             </div>
