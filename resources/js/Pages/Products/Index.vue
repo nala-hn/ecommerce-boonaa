@@ -31,7 +31,7 @@
                                     :href="link.url"
                                     v-html="link.label"
                                     class="px-4 py-2 border rounded-md"
-                                    :class="{ 'bg-gray-800 text-white': link.active, 'hover:bg-gray-100': !link.active, 'text-gray-400': !link.url }"
+                                    :class="{ 'bg-[#F3C0D0] text-white': link.active, 'hover:bg-gray-100': !link.active, 'text-gray-400': !link.url }"
                                     preserve-scroll
                                 />
                                 <span

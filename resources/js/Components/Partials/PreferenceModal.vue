@@ -13,7 +13,7 @@
                     </div>
                 </div>
                 <div class="flex justify-end mt-6">
-                    <button type="submit" :class="{ 'opacity-25': form.processing }" :disabled="form.processing" class="bg-gray-800 text-white px-4 py-2 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">
+                    <button type="submit" :class="{ 'opacity-25': form.processing }" :disabled="form.processing" class="bg-[#F3C0D0] text-white px-4 py-2 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">
                         Simpan Preferensi
                     </button>
                 </div>
