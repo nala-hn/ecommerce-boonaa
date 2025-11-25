@@ -15,6 +15,12 @@
             @add-to-cart="handleAddToCart"
         />
 
+        <div
+            v-if="cartStore.isSidebarOpen"
+            class="fixed inset-0 bg-black bg-opacity-50 z-40"
+            @click="cartStore.closeSidebar()"
+        ></div>
+
         <CartSidebar
             :show="cartStore.isSidebarOpen"
             @close="cartStore.closeSidebar()"
