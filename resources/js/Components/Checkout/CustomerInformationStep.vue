@@ -48,7 +48,7 @@
 <script setup>
 import { reactive, defineEmits } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
-import customerInfoImage from '@/assets/images/cust-information.png';
+import customerInfoImage from '../../assets/images/cust-information.png';
 
 const checkoutStore = useCheckoutStore();
 const emit = defineEmits(['next']);

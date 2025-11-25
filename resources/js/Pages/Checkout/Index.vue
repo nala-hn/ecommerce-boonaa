@@ -3,12 +3,11 @@
         <div class="container mx-auto px-4 py-8">
             <h1 class="text-3xl font-bold mb-8 text-center">Checkout</h1>
 
-            <div class="mb-8">
-                <WizardStepper :steps="steps" :current-step="checkoutStore.step" />
-            </div>
-
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div class="lg:col-span-2">
+                    <div class="mb-8">
+                        <WizardStepper :steps="steps" :current-step="checkoutStore.step" />
+                    </div>
                     <CustomerInformationStep v-if="checkoutStore.step === 1" @next="checkoutStore.nextStep" />
                     <ShippingAddressStep v-if="checkoutStore.step === 2" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" />
                     <ShippingMethodStep v-if="checkoutStore.step === 3" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" />
@@ -16,7 +15,9 @@
                 </div>
 
                 <div class="lg:col-span-1">
-                    <SummaryStep v-if="checkoutStore.step === 5" @prev="checkoutStore.prevStep" @submit="submitOrder" />
+                    <div class="sticky top-24">
+                        <SummaryStep @submit="submitOrder" />
+                    </div>
                 </div>
             </div>
         </div>
@@ -52,7 +53,6 @@ const steps = [
     { title: 'Alamat' },
     { title: 'Pengiriman' },
     { title: 'Pembayaran' },
-    { title: 'Konfirmasi' },
 ];
 
 onMounted(() => {

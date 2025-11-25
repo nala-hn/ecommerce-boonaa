@@ -48,7 +48,7 @@
 <script setup>
 import { reactive, defineEmits } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
-import shippingAddressImage from '@/assets/images/receiver-address.svg';
+import shippingAddressImage from '../../assets/images/receiver-address.svg';
 
 const checkoutStore = useCheckoutStore();
 const emit = defineEmits(['next', 'prev']);

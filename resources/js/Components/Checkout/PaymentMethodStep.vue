@@ -20,7 +20,7 @@
 <script setup>
 import { reactive, defineEmits } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
-import paymentMethodImage from '@/assets/images/payment-method.svg';
+import paymentMethodImage from '../../assets/images/payment-method.svg';
 
 const checkoutStore = useCheckoutStore();
 const emit = defineEmits(['next', 'prev']);

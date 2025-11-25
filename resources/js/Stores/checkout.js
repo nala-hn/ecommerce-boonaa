@@ -26,7 +26,7 @@ export const useCheckoutStore = defineStore('checkout', {
   }),
   actions: {
     nextStep() {
-      if (this.step < 5) {
+      if (this.step < 4) {
         this.step++;
       }
     },

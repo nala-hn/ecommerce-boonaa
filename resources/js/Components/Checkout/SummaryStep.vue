@@ -46,12 +46,9 @@
             </div>
         </div>
 
-        <div class="flex justify-between mt-6">
-            <button @click="prev" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Kembali</button>
-            <button @click="submitOrder" :disabled="!isFormValid" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-pink-900 transition duration-300 disabled:bg-gray-400">
-                Buat Pesanan
-            </button>
-        </div>
+        <button @click="submitOrder" :disabled="!isFormValid" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-pink-900 transition duration-300 disabled:bg-gray-400">
+            Buat Pesanan
+        </button>
     </div>
 </template>
 
@@ -59,12 +56,12 @@
 import { reactive, computed, defineEmits } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
 import { useCartStore } from '@/Stores/cart';
-import orderSummaryImage from '@/assets/images/orders-summary.svg';
-import additionalNotesImage from '@/assets/images/additional-notes.png';
+import orderSummaryImage from '../../assets/images/orders-summary.svg';
+import additionalNotesImage from '../../assets/images/additional-notes.png';
 
 const checkoutStore = useCheckoutStore();
 const cartStore = useCartStore();
-const emit = defineEmits(['prev', 'submit']);
+const emit = defineEmits(['submit']);
 
 const form = reactive({
   notes: checkoutStore.form.notes,
@@ -106,11 +103,6 @@ const updateStore = () => {
 
 const updateAgreements = () => {
     checkoutStore.updateAgreements(agreements);
-}
-
-const prev = () => {
-    updateStore();
-    emit('prev');
 }
 
 const submitOrder = () => {
