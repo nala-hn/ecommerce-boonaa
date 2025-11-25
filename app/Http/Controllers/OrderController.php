@@ -249,9 +249,9 @@ class OrderController extends Controller
                     throw new \Exception("Produk dengan ID {$productId} tidak ditemukan di database.");
                 }
                 $item_details[] = [
-                    'id'       => $productId,
-                    'price'    => $productData['price'],
-                    'quantity' => $productData['quantity'],
+                    'id'       => (string) $productId,
+                    'price'    => (int) $productData['price'],
+                    'quantity' => (int) $productData['quantity'],
                     'name'     => $products[$productId]->name,
                 ];
             }
@@ -259,7 +259,7 @@ class OrderController extends Controller
             // Add shipping cost as a separate item
             $item_details[] = [
                 'id' => 'SHIPPING_COST',
-                'price' => $validated['shipping_cost'],
+                'price' => (int) $validated['shipping_cost'],
                 'quantity' => 1,
                 'name' => 'Shipping Cost'
             ];
@@ -267,7 +267,7 @@ class OrderController extends Controller
             $params = [
                 'transaction_details' => [
                     'order_id' => $midtransOrderId,
-                    'gross_amount' => $validated['total_amount'],
+                    'gross_amount' => (int) $validated['total_amount'],
                 ],
                 'customer_details' => [
                     'first_name' => $validated['guest_name'],
