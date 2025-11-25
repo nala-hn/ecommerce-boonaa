@@ -163,9 +163,9 @@ const showSuccessModal = ref(false);
 const form = reactive({
     guest_name: props.user?.name || '',
     guest_email: props.user?.email || '',
-    phone_number: props.user?.phone_number || '',
-    shipping_receiver_name: props.user?.shipping_receiver_name || '',
-    shipping_receiver_phone: props.user?.shipping_receiver_phone || '',
+    phone_number: props.user?.phone || '',
+    shipping_receiver_name: props.user?.name || '',
+    shipping_receiver_phone: props.user?.phone || '',
     shipping_address: props.user?.shipping_address || '',
     shipping_province: props.user?.shipping_province || '',
     shipping_city: props.user?.shipping_city || '',

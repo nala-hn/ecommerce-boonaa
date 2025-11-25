@@ -24,7 +24,6 @@ class UserProfileController extends Controller
     {
         $validatedData = $request->validate([
             'phone' => ['required', 'string', 'max:20'],
-            'shipping_receiver_name' => ['required', 'string', 'max:255'],
             'shipping_address' => ['required', 'string'],
             'shipping_province' => ['required', 'string', 'max:255'],
             'shipping_city' => ['required', 'string', 'max:255'],
@@ -41,7 +40,6 @@ class UserProfileController extends Controller
 
         $user->update([
             'phone' => $validatedData['phone'],
-            'shipping_receiver_name' => $validatedData['shipping_receiver_name'],
             'shipping_address' => $validatedData['shipping_address'],
             'shipping_province' => $validatedData['shipping_province'],
             'shipping_city' => $validatedData['shipping_city'],

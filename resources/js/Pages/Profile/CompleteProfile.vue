@@ -15,11 +15,6 @@
                                 <TextInput id="phone" type="tel" class="mt-1 block w-full" v-model="form.phone" required />
                                 <InputError class="mt-2" :message="form.errors.phone" />
                             </div>
-                            <div>
-                                <InputLabel for="shipping_receiver_name" value="Nama Penerima" required />
-                                <TextInput id="shipping_receiver_name" type="text" class="mt-1 block w-full" v-model="form.shipping_receiver_name" required />
-                                <InputError class="mt-2" :message="form.errors.shipping_receiver_name" />
-                            </div>
                             <div class="md:col-span-2">
                                 <InputLabel for="shipping_address" value="Alamat Lengkap" required />
                                 <textarea id="shipping_address" v-model="form.shipping_address" rows="3" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required></textarea>
@@ -119,7 +114,6 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 
 const form = useForm({
     phone: '',
-    shipping_receiver_name: '',
     shipping_address: '',
     shipping_province: '',
     shipping_city: '',
