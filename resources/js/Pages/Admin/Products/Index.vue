@@ -110,7 +110,7 @@ const refresh = () => {
                                     </svg>
                                 </button>
                                 <button @click="openCreateProductModal"
-                                    class="inline-flex items-center px-4 py-2 bg-[#F3C0D0] border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-[#E9C4D0] focus:bg-[#E9C4D0] active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F3C0D0] focus:ring-offset-2 transition ease-in-out duration-150">
+                                    class="inline-flex items-center px-4 py-2 bg-pink-800 border border-transparent rounded-md font-semibold text-xs text-white tracking-widest hover:bg-[#E9C4D0] focus:bg-[#E9C4D0] active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F3C0D0] focus:ring-offset-2 transition ease-in-out duration-150">
                                     Tambah Produk Baru
                                 </button>
                             </div>
