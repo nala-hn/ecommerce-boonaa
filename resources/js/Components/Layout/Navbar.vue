@@ -97,7 +97,7 @@ onUnmounted(() => {
 const navClasses = computed(() => {
     const baseClasses = 'h-20 p-4 fixed top-0 left-0 right-0 z-50 transition-all duration-300';
     if (props.isLandingPage && !scrolled.value) {
-        return `${baseClasses} bg-transparent shadow-none, pt-20`;
+        return `${baseClasses} bg-transparent shadow-none`;
     }
     return `${baseClasses} bg-white shadow`;
 });
