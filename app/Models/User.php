@@ -25,6 +25,13 @@ class User extends Authenticatable
         'address',
         'role',
         'is_admin',
+        'shipping_receiver_name',
+        'shipping_receiver_phone',
+        'shipping_address',
+        'shipping_province',
+        'shipping_city',
+        'shipping_district',
+        'shipping_postal_code',
     ];
 
     /**
@@ -68,5 +75,10 @@ class User extends Authenticatable
     public function categories()
     {
         return $this->belongsToMany(Category::class);
+    }
+
+    public function preference()
+    {
+        return $this->hasOne(UserPreference::class);
     }
 }

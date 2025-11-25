@@ -8,6 +8,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\UserPreferenceController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -50,6 +51,10 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('Customer/Preferences');
     })->name('customer.preferences');
     Route::post('/user/preferences', [UserPreferenceController::class, 'store'])->name('user.preferences.store');
+
+    // Profile Completion
+    Route::get('/profile/complete', [UserProfileController::class, 'create'])->name('profile.complete');
+    Route::post('/profile/complete', [UserProfileController::class, 'store'])->name('profile.store');
 
     // Admin specific routes
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

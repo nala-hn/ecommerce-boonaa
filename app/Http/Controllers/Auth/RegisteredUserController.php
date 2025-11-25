@@ -48,7 +48,7 @@ class RegisteredUserController extends Controller
         Auth::login($user);
 
         if ($user->role === 'customer') {
-            return redirect()->route('account')->with('new_registration', true);
+            return redirect()->route('profile.complete')->with('new_registration', true);
         } elseif ($user->role === 'admin') {
             return redirect()->intended(route('admin.dashboard', absolute: false));
         }

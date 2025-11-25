@@ -1,0 +1,165 @@
+<template>
+    <MainLayout>
+        <div class="container mx-auto px-4 py-12">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <h1 class="text-3xl font-bold mb-2 text-center text-gray-800">Satu Langkah Lagi!</h1>
+                <p class="text-gray-600 mb-8 text-center">Lengkapi profil Anda untuk pengalaman belanja yang lebih personal.</p>
+
+                <form @submit.prevent="submitProfile">
+                    <!-- Informasi Kontak & Alamat -->
+                    <section class="mb-10">
+                        <h2 class="text-xl font-semibold mb-6 border-b pb-3 text-gray-700">Informasi Kontak & Alamat</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <InputLabel for="phone" value="Nomor Telepon" required />
+                                <TextInput id="phone" type="tel" class="mt-1 block w-full" v-model="form.phone" required />
+                                <InputError class="mt-2" :message="form.errors.phone" />
+                            </div>
+                            <div>
+                                <InputLabel for="shipping_receiver_name" value="Nama Penerima" required />
+                                <TextInput id="shipping_receiver_name" type="text" class="mt-1 block w-full" v-model="form.shipping_receiver_name" required />
+                                <InputError class="mt-2" :message="form.errors.shipping_receiver_name" />
+                            </div>
+                            <div class="md:col-span-2">
+                                <InputLabel for="shipping_address" value="Alamat Lengkap" required />
+                                <textarea id="shipping_address" v-model="form.shipping_address" rows="3" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required></textarea>
+                                <InputError class="mt-2" :message="form.errors.shipping_address" />
+                            </div>
+                            <div>
+                                <InputLabel for="shipping_province" value="Provinsi" required />
+                                <TextInput id="shipping_province" type="text" class="mt-1 block w-full" v-model="form.shipping_province" required />
+                                <InputError class="mt-2" :message="form.errors.shipping_province" />
+                            </div>
+                            <div>
+                                <InputLabel for="shipping_city" value="Kota/Kabupaten" required />
+                                <TextInput id="shipping_city" type="text" class="mt-1 block w-full" v-model="form.shipping_city" required />
+                                <InputError class="mt-2" :message="form.errors.shipping_city" />
+                            </div>
+                            <div>
+                                <InputLabel for="shipping_district" value="Kecamatan" required />
+                                <TextInput id="shipping_district" type="text" class="mt-1 block w-full" v-model="form.shipping_district" required />
+                                <InputError class="mt-2" :message="form.errors.shipping_district" />
+                            </div>
+                            <div>
+                                <InputLabel for="shipping_postal_code" value="Kode Pos" required />
+                                <TextInput id="shipping_postal_code" type="text" class="mt-1 block w-full" v-model="form.shipping_postal_code" required />
+                                <InputError class="mt-2" :message="form.errors.shipping_postal_code" />
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Preferensi Gaya -->
+                    <section>
+                        <h2 class="text-xl font-semibold mb-6 border-b pb-3 text-gray-700">Preferensi Gaya Anda</h2>
+                        <div class="space-y-6">
+                            <!-- Warna Favorit -->
+                            <div>
+                                <InputLabel value="Warna Favorit (Pilih beberapa)" />
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
+                                    <label v-for="color in preferenceOptions.colors" :key="color.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="checkbox" :value="color.value" v-model="form.favorite_colors" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                                        <span>{{ color.label }}</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Style yang Disukai -->
+                            <div>
+                                <InputLabel value="Style yang Disukai (Pilih beberapa)" />
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
+                                    <label v-for="style in preferenceOptions.styles" :key="style.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="checkbox" :value="style.value" v-model="form.preferred_styles" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                                        <span>{{ style.label }}</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Jenis Pakaian Favorit -->
+                            <div>
+                                <InputLabel value="Jenis Pakaian Favorit (Pilih beberapa)" />
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
+                                    <label v-for="clothing in preferenceOptions.clothingTypes" :key="clothing.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="checkbox" :value="clothing.value" v-model="form.favorite_clothing_types" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                                        <span>{{ clothing.label }}</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Ukuran / Fit -->
+                            <div>
+                                <InputLabel value="Ukuran / Fit yang Disukai" />
+                                <div class="flex flex-wrap gap-4 mt-2">
+                                    <label v-for="fit in preferenceOptions.fits" :key="fit.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="radio" :value="fit.value" v-model="form.preferred_fit" class="text-indigo-600 focus:ring-indigo-500">
+                                        <span>{{ fit.label }}</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="mt-10 flex justify-end">
+                        <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                            Simpan Profil & Lanjutkan
+                        </PrimaryButton>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </MainLayout>
+</template>
+
+<script setup>
+import { useForm } from '@inertiajs/vue3';
+import MainLayout from '@/Components/Layout/MainLayout.vue';
+import InputError from '@/Components/InputError.vue';
+import InputLabel from '@/Components/InputLabel.vue';
+import TextInput from '@/Components/TextInput.vue';
+import PrimaryButton from '@/Components/PrimaryButton.vue';
+
+const form = useForm({
+    phone: '',
+    shipping_receiver_name: '',
+    shipping_address: '',
+    shipping_province: '',
+    shipping_city: '',
+    shipping_district: '',
+    shipping_postal_code: '',
+    favorite_colors: [],
+    preferred_styles: [],
+    favorite_clothing_types: [],
+    preferred_fit: null,
+});
+
+const preferenceOptions = {
+    colors: [
+        { value: 'hitam', label: 'Hitam' }, { value: 'putih', label: 'Putih' }, { value: 'abu-abu', label: 'Abu-abu' }, { value: 'cokelat', label: 'Cokelat' },
+        { value: 'beige', label: 'Beige' }, { value: 'merah', label: 'Merah' }, { value: 'biru', label: 'Biru' }, { value: 'kuning', label: 'Kuning' },
+        { value: 'hijau', label: 'Hijau' }, { value: 'oranye', label: 'Oranye' }, { value: 'pink_muda', label: 'Pink Muda' }, { value: 'biru_muda', label: 'Biru Muda' },
+        { value: 'mint', label: 'Mint' }, { value: 'lavender', label: 'Lavender' }, { value: 'hijau_olive', label: 'Hijau Olive' }, { value: 'terracotta', label: 'Terracotta' },
+    ],
+    styles: [
+        { value: 'kasual', label: 'Kasual' }, { value: 'formal', label: 'Formal' }, { value: 'smart_casual', label: 'Smart Casual' }, { value: 'streetwear', label: 'Streetwear' },
+        { value: 'minimalis', label: 'Minimalis' }, { value: 'vintage', label: 'Vintage' }, { value: 'bohemian', label: 'Bohemian' }, { value: 'sporty', label: 'Sporty' },
+    ],
+    clothingTypes: [
+        { value: 'kemeja', label: 'Kemeja' }, { value: 'kaos', label: 'Kaos' }, { value: 'blus', label: 'Blus' }, { value: 'sweater', label: 'Sweater' },
+        { value: 'hoodie', label: 'Hoodie' }, { value: 'jeans', label: 'Jeans' }, { value: 'celana_kain', label: 'Celana Kain' }, { value: 'rok', label: 'Rok' },
+        { value: 'jaket', label: 'Jaket' }, { value: 'blazer', label: 'Blazer' }, { value: 'dress', label: 'Dress' }, { value: 'jumpsuit', label: 'Jumpsuit' }
+    ],
+    fits: [
+        { value: 'slim_fit', label: 'Slim Fit' },
+        { value: 'regular_fit', label: 'Regular Fit' },
+        { value: 'loose_fit', label: 'Loose / Oversized Fit' },
+    ],
+};
+
+const submitProfile = () => {
+    form.post(route('profile.store'), {
+        preserveScroll: true,
+        onSuccess: () => {
+            
+        },
+    });
+};
+</script>
