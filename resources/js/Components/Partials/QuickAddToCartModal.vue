@@ -13,7 +13,6 @@
                 <img :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'" :alt="product.name" class="w-20 h-20 object-cover rounded-md mr-4">
                 <div>
                     <p class="font-semibold text-lg">{{ product.name }}</p>
-                    <p class="text-gray-600 text-sm">{{ product.description }}</p>
                     <div class="mt-1">
                         <span v-if="product.active_discount" class="text-gray-500 line-through mr-2">{{ formatCurrency(product.price) }}</span>
                         <span class="font-bold text-gray-900">{{ formatCurrency(product.discounted_price) }}</span>
