@@ -193,6 +193,9 @@ class OrderController extends Controller
             'products.*.price' => ['required', 'numeric', 'min:0'],
         ]);
 
+        // Add detailed logging for the entire validated request
+        Log::info('Full validated checkout data:', $validated);
+
         // Create the order
         $orderData = collect($validated)->except('products')->toArray();
         $orderData['user_id'] = auth()->id();
@@ -209,10 +212,11 @@ class OrderController extends Controller
         
         try {
             // Set Midtrans configuration
-            \Midtrans\Config::$serverKey = env('MIDTRANS_SERVER_KEY');
-            \Midtrans\Config::$isProduction = env('MIDTRANS_IS_PRODUCTION', false);
-            \Midtrans\Config::$isSanitized = true;
-            \Midtrans\Config::$is3ds = true;
+            // Set Midtrans configuration from services config
+            \Midtrans\Config::$serverKey = config('services.midtrans.serverKey');
+            \Midtrans\Config::$isProduction = config('services.midtrans.isProduction');
+            \Midtrans\Config::$isSanitized = config('services.midtrans.isSanitized');
+            \Midtrans\Config::$is3ds = config('services.midtrans.is3ds');
             
             // Disable SSL verification for local development
             if (env('APP_ENV') === 'local') {
@@ -241,19 +245,20 @@ class OrderController extends Controller
             }
 
             $item_details = [];
-            foreach ($validated['products'] as $productData) {
-                $productId = $productData['product_id'];
-                if (!isset($products[$productId])) {
-                    // This product was in the cart but not found in the database.
-                    // This will be caught by the exception block below, but let's be explicit.
-                    throw new \Exception("Produk dengan ID {$productId} tidak ditemukan di database.");
+            $cartProducts = collect($validated['products'])->keyBy('product_id');
+
+            foreach ($products as $product) {
+                $productId = $product->id;
+                $cartProduct = $cartProducts->get($productId);
+
+                if ($cartProduct) {
+                    $item_details[] = [
+                        'id'       => (string) $productId,
+                        'price'    => (int) $cartProduct['price'],
+                        'quantity' => (int) $cartProduct['quantity'],
+                        'name'     => $product->name,
+                    ];
                 }
-                $item_details[] = [
-                    'id'       => (string) $productId,
-                    'price'    => (int) $productData['price'],
-                    'quantity' => (int) $productData['quantity'],
-                    'name'     => $products[$productId]->name,
-                ];
             }
             
             // Add shipping cost as a separate item
