@@ -108,7 +108,7 @@ const textClasses = computed(() => {
     if (props.isLandingPage && !scrolled.value) {
         return 'text-white hover:text-gray-200';
     }
-    return 'text-pink-800 hover:text-gray-900';
+    return 'text-pink-800 hover:text-pink-900';
 });
 
 const showSearchModal = ref(false);
