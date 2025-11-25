@@ -183,9 +183,9 @@ const agreements = reactive({
 });
 
 const shippingMethods = [
-    { id: 'jne_reg', name: 'JNE REG', cost: 15000, estimation: '2-3 hari' },
-    { id: 'jnt_express', name: 'J&T Express', cost: 16000, estimation: '2-3 hari' },
-    { id: 'sicepat_reg', name: 'Sicepat REG', cost: 14000, estimation: '1-2 hari' },
+    { id: 'jne_reg', name: 'JNE REG', cost: 0, estimation: '2-3 hari' },
+    { id: 'jnt_express', name: 'J&T Express', cost: 0, estimation: '2-3 hari' },
+    { id: 'sicepat_reg', name: 'Sicepat REG', cost: 0, estimation: '1-2 hari' },
 ];
 
 const paymentMethods = [

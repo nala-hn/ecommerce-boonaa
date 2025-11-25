@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class OrderController extends Controller
@@ -205,60 +207,100 @@ class OrderController extends Controller
             ]);
         }
         
-        // Set Midtrans configuration
-        \Midtrans\Config::$serverKey = env('MIDTRANS_SERVER_KEY');
-        \Midtrans\Config::$isProduction = env('MIDTRANS_IS_PRODUCTION', false);
-        \Midtrans\Config::$isSanitized = true;
-        \Midtrans\Config::$is3ds = true;
-        
-        $midtransOrderId = 'ORDER-' . $order->id . '-' . time();
-        $order->midtrans_order_id = $midtransOrderId;
-        $order->save();
+        try {
+            // Set Midtrans configuration
+            \Midtrans\Config::$serverKey = env('MIDTRANS_SERVER_KEY');
+            \Midtrans\Config::$isProduction = env('MIDTRANS_IS_PRODUCTION', false);
+            \Midtrans\Config::$isSanitized = true;
+            \Midtrans\Config::$is3ds = true;
+            
+            // Disable SSL verification for local development
+            if (env('APP_ENV') === 'local') {
+                \Midtrans\Config::$curlOptions[CURLOPT_SSL_VERIFYPEER] = false;
+            }
 
-        $item_details = array_map(function($product) {
-            return [
-                'id' => $product['product_id'],
-                'price' => $product['price'],
-                'quantity' => $product['quantity'],
-                'name' => \App\Models\Product::find($product['product_id'])->name
+            $midtransOrderId = 'ORDER-' . $order->id . '-' . time();
+            $order->midtrans_order_id = $midtransOrderId;
+            $order->save();
+
+            // Eager load products to avoid N+1 query problem
+            $productIds = array_column($validated['products'], 'product_id');
+            Log::info('Checkout Debug: Product IDs from cart', ['ids' => $productIds]);
+
+            $products = Product::withoutGlobalScopes()->whereIn('id', $productIds)->get()->keyBy('id');
+            Log::info('Checkout Debug: Products found in database', ['found_ids' => $products->keys()->toArray()]);
+
+            // Corrected manual validation: Compare unique product IDs from cart with found products
+            $uniqueProductIds = array_unique($productIds);
+            if (count($products) !== count($uniqueProductIds)) {
+                // Log the error for debugging
+                Log::error('Checkout failed: One or more products not found.', ['cart_product_ids' => $uniqueProductIds, 'found_product_ids' => $products->keys()->toArray()]);
+                // Find the missing product ID for a better error message
+                $missingIds = array_diff($uniqueProductIds, $products->keys()->toArray());
+                throw new \Exception('Gagal memproses pesanan: Produk dengan ID ' . implode(', ', $missingIds) . ' tidak ditemukan atau tidak tersedia.');
+            }
+
+            $item_details = [];
+            foreach ($validated['products'] as $productData) {
+                $productId = $productData['product_id'];
+                if (!isset($products[$productId])) {
+                    // This product was in the cart but not found in the database.
+                    // This will be caught by the exception block below, but let's be explicit.
+                    throw new \Exception("Produk dengan ID {$productId} tidak ditemukan di database.");
+                }
+                $item_details[] = [
+                    'id'       => $productId,
+                    'price'    => $productData['price'],
+                    'quantity' => $productData['quantity'],
+                    'name'     => $products[$productId]->name,
+                ];
+            }
+            
+            // Add shipping cost as a separate item
+            $item_details[] = [
+                'id' => 'SHIPPING_COST',
+                'price' => $validated['shipping_cost'],
+                'quantity' => 1,
+                'name' => 'Shipping Cost'
             ];
-        }, $validated['products']);
-        
-        // Add shipping cost as a separate item
-        $item_details[] = [
-            'id' => 'SHIPPING_COST',
-            'price' => $validated['shipping_cost'],
-            'quantity' => 1,
-            'name' => 'Shipping Cost'
-        ];
 
-        $params = [
-            'transaction_details' => [
-                'order_id' => $midtransOrderId,
-                'gross_amount' => $validated['total_amount'],
-            ],
-            'customer_details' => [
-                'first_name' => $validated['guest_name'],
-                'email' => $validated['guest_email'],
-                'phone' => $validated['phone_number'],
-                'shipping_address' => [
-                    'first_name' => $validated['shipping_receiver_name'],
-                    'phone' => $validated['shipping_receiver_phone'],
-                    'address' => $validated['shipping_address'],
-                    'city' => $validated['shipping_city'],
-                    'postal_code' => $validated['shipping_postal_code'],
-                    'country_code' => 'IDN'
-                ]
-            ],
-            'item_details' => $item_details,
-        ];
-        
-        $snapToken = \Midtrans\Snap::getSnapToken($params);
-        
-        $order->snap_token = $snapToken;
-        $order->save();
-        
-        return response()->json(['snap_token' => $snapToken]);
+            $params = [
+                'transaction_details' => [
+                    'order_id' => $midtransOrderId,
+                    'gross_amount' => $validated['total_amount'],
+                ],
+                'customer_details' => [
+                    'first_name' => $validated['guest_name'],
+                    'email' => $validated['guest_email'],
+                    'phone' => $validated['phone_number'],
+                    'shipping_address' => [
+                        'first_name' => $validated['shipping_receiver_name'],
+                        'phone' => $validated['shipping_receiver_phone'],
+                        'address' => $validated['shipping_address'],
+                        'city' => $validated['shipping_city'],
+                        'postal_code' => $validated['shipping_postal_code'],
+                        'country_code' => 'IDN'
+                    ]
+                ],
+                'item_details' => $item_details,
+            ];
+            
+            $snapToken = \Midtrans\Snap::getSnapToken($params);
+            
+            $order->snap_token = $snapToken;
+            $order->save();
+            
+            return response()->json(['snap_token' => $snapToken]);
+        } catch (\Exception $e) {
+            // Log the error for debugging
+            Log::error('Midtrans Snap Token generation or data preparation failed: ' . $e->getMessage());
+            
+            // Delete the order if payment initiation fails at any point
+            $order->products()->detach();
+            $order->delete();
+
+            return response()->json(['error' => 'Gagal membuat token pembayaran: ' . $e->getMessage()], 500);
+        }
     }
 
     public function notificationHandler(Request $request)
@@ -269,7 +311,7 @@ class OrderController extends Controller
         if ($hashed == $request->signature_key) {
             if ($request->transaction_status == 'capture' || $request->transaction_status == 'settlement') {
                 $order = Order::where('midtrans_order_id', $request->order_id)->first();
-                if ($order) {
+                if ($order && $order->payment_status === 'pending') {
                     $order->payment_status = 'paid';
                     $order->save();
                 }

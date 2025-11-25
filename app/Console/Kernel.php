@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        $schedule->command('recommendations:generate')->dailyAt('03:00'); // Run daily at 3 AM
+        $schedule->command('recommendations:generate')->dailyAt('03:00');
+        $schedule->command('reconcile:pending-orders')->hourly();
     }
 
     /**
