@@ -1,7 +1,7 @@
 <template>
     <div class="bg-white rounded-lg shadow-md overflow-hidden">
         <Link :href="route('products.show', product.id)">
-            <img :src="product.images && product.images.length > 0 ? product.images[0].path : 'https://via.placeholder.com/300'" :alt="product.name" class="w-full h-48 object-cover">
+            <img :src="product.images && product.images.length > 0 ? product.images[0].path : 'https://via.placeholder.com/300'" :alt="product.name" class="w-full h-72 object-cover">
         </Link>
         <div class="p-4">
             <Link :href="route('products.show', product.id)">

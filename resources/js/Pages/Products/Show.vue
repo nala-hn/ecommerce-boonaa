@@ -4,9 +4,9 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Product Images -->
                 <div>
-                    <img v-if="product.images && product.images.length > 0" :src="selectedImage" alt="Product Image" class="w-full h-auto rounded-lg shadow-md">
+                    <img v-if="product.images && product.images.length > 0" :src="selectedVariant ? selectedVariant.path : ''" alt="Product Image" class="w-full h-auto rounded-lg shadow-md">
                     <div class="grid grid-cols-5 gap-2 mt-4">
-                        <img v-for="image in product.images" :key="image.id" :src="image.path" @click="selectedImage = image.path" class="w-full h-20 object-cover rounded-md cursor-pointer border-2" :class="{'border-gray-800': selectedImage === image.path}">
+                        <img v-for="image in product.images" :key="image.id" :src="image.path" @click="selectVariant(image)" class="w-full h-20 object-cover rounded-md cursor-pointer border-2" :class="{'border-gray-800': selectedVariant && selectedVariant.id === image.id}">
                     </div>
                 </div>
 
@@ -24,12 +24,12 @@
 
                     <div class="flex items-center mb-6">
                         <label for="quantity" class="mr-4 font-semibold">Kuantitas:</label>
-                        <input type="number" id="quantity" v-model="quantity" min="1" :max="product.total_stock" class="w-20 p-2 border rounded-md">
-                        <span class="ml-4 text-gray-600">Stok: {{ product.total_stock }}</span>
+                        <input type="number" id="quantity" v-model="quantity" min="1" :max="selectedVariant ? selectedVariant.stock : 1" class="w-20 p-2 border rounded-md">
+                        <span class="ml-4 text-gray-600">Stok: {{ selectedVariant ? selectedVariant.stock : 0 }}</span>
                     </div>
 
-                    <button @click="addToCart" :disabled="product.total_stock === 0" class="w-full bg-gray-800 text-white py-3 px-6 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50">
-                        Tambahkan ke Keranjang
+                    <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0" class="w-full bg-gray-800 text-white py-3 px-6 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50">
+                        {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambahkan ke Keranjang' : 'Stok Habis' }}
                     </button>
                 </div>
             </div>
@@ -57,11 +57,19 @@ const props = defineProps({
 });
 
 const cart = useCartStore();
-const selectedImage = ref(props.product.images && props.product.images.length > 0 ? props.product.images[0].path : '');
+const selectedVariant = ref(props.product.images && props.product.images.length > 0 ? props.product.images[0] : null);
 const quantity = ref(1);
 
+const selectVariant = (image) => {
+    selectedVariant.value = image;
+    if (quantity.value > image.stock) {
+        quantity.value = image.stock > 0 ? image.stock : 1;
+    }
+};
+
 const addToCart = () => {
-    cart.addToCart(props.product, quantity.value);
+    if (!selectedVariant.value) return;
+    cart.addItem(props.product, quantity.value, props.product.discounted_price, selectedVariant.value);
 };
 
 const formatCurrency = (value) => {
