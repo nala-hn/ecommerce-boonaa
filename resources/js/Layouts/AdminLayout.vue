@@ -8,7 +8,7 @@ import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import AdminSidebar from '@/Components/Admin/Sidebar.vue';
 import AdminHeader from '@/Components/Admin/Header.vue';
-import Footer from '@/Components/Layout/Footer.vue';
+import AdminFooter from '@/Components/Admin/AdminFooter.vue';
 import Notification from '@/Components/Notification.vue';
 
 const showingNavigationDropdown = ref(false);
@@ -34,7 +34,7 @@ const showingNavigationDropdown = ref(false);
                     <slot />
                 </main>
 
-                <Footer />
+                <AdminFooter />
             </div>
         </div>
         <Notification />

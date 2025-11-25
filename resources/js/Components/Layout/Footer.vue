@@ -32,16 +32,14 @@
             </div>
         </div>
         <div class="text-center mt-8 border-t border-gray-700 pt-4">
-            <div class="text-2xl font-bold mb-2">Oclo</div>
-            <p>&copy; Oclo Official 2024. All rights reserved.</p>
+            <div class="text-lg font-bold mb-2">Oclo</div>
+            <div class="text-md">&copy; Oclo Official 2024. All rights reserved.</div>
         </div>
     </footer>
 </template>
 
 <script setup>
-// Script setup for Footer.vue
 </script>
 
 <style scoped>
-/* Tambahkan styling khusus untuk Footer.vue di sini jika diperlukan */
 </style>
