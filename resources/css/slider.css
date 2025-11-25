@@ -1,5 +1,5 @@
 .slider-blue {
-  --slider-connect-bg: #3B82F6;
-  --slider-tooltip-bg: #3B82F6;
+  --slider-connect-bg: rgb(157 23 77);
+  --slider-tooltip-bg: rgb(157 23 77);
   --slider-handle-ring-color: #3B82F630;
 }

@@ -65,7 +65,7 @@
                             <h2 class="text-xl font-semibold mb-4 border-b pb-2">🚚 3. Metode Pengiriman</h2>
                             <div class="space-y-2">
                                 <label v-for="method in shippingMethods" :key="method.id" class="flex items-center p-3 border rounded-md cursor-pointer hover:bg-gray-100">
-                                    <input type="radio" v-model="form.shipping_method" :value="method.id" class="form-radio h-5 w-5 text-indigo-600">
+                                    <input type="radio" v-model="form.shipping_method" :value="method.id" class="form-radio h-5 w-5 text-pink-800">
                                     <span class="ml-3 text-gray-700">{{ method.name }} ({{ formatCurrency(method.cost) }}) - Estimasi {{ method.estimation }}</span>
                                 </label>
                             </div>
@@ -75,7 +75,7 @@
                              <h2 class="text-xl font-semibold mb-4 border-b pb-2">💳 4. Metode Pembayaran</h2>
                             <div class="space-y-2">
                                 <label v-for="method in paymentMethods" :key="method.id" class="flex items-center p-3 border rounded-md cursor-pointer hover:bg-gray-100">
-                                    <input type="radio" v-model="form.payment_method" :value="method.id" class="form-radio h-5 w-5 text-indigo-600">
+                                    <input type="radio" v-model="form.payment_method" :value="method.id" class="form-radio h-5 w-5 text-pink-800">
                                     <span class="ml-3 text-gray-700">{{ method.name }}</span>
                                 </label>
                             </div>
@@ -100,7 +100,7 @@
                                         <span>Ongkir</span>
                                         <span>{{ formatCurrency(shippingCost) }}</span>
                                     </div>
-                                     <div class="flex justify-between font-bold text-lg mt-3 text-indigo-600">
+                                     <div class="flex justify-between font-bold text-lg mt-3 text-pink-800">
                                         <span>Total</span>
                                         <span>{{ formatCurrency(totalAmount) }}</span>
                                     </div>
@@ -112,7 +112,7 @@
                                 <h2 class="text-xl font-semibold mb-2">🎁 6. Kode Voucher</h2>
                                 <div class="flex">
                                     <input type="text" placeholder="Masukkan kode voucher" class="w-full px-4 py-2 border rounded-l-md">
-                                    <button class="bg-indigo-600 text-white px-4 rounded-r-md">Pakai</button>
+                                    <button class="bg-pink-800 text-white px-4 rounded-r-md">Pakai</button>
                                 </div>
                             </div>
 
@@ -123,16 +123,16 @@
                             
                             <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
                                 <div class="flex items-start mb-4">
-                                    <input id="confirm-data" type="checkbox" v-model="agreements.dataCorrect" class="h-4 w-4 text-indigo-600 border-gray-300 rounded mt-1">
+                                    <input id="confirm-data" type="checkbox" v-model="agreements.dataCorrect" class="h-4 w-4 text-pink-800 border-gray-300 rounded mt-1">
                                     <label for="confirm-data" class="ml-2 block text-sm text-gray-900">Data yang saya masukkan sudah benar.</label>
                                 </div>
                                 <div class="flex items-start">
-                                    <input id="confirm-terms" type="checkbox" v-model="agreements.termsAccepted" class="h-4 w-4 text-indigo-600 border-gray-300 rounded mt-1">
+                                    <input id="confirm-terms" type="checkbox" v-model="agreements.termsAccepted" class="h-4 w-4 text-pink-800 border-gray-300 rounded mt-1">
                                     <label for="confirm-terms" class="ml-2 block text-sm text-gray-900">Saya menyetujui Syarat & Ketentuan dan Kebijakan Privasi.</label>
                                 </div>
                             </div>
 
-                            <button type="submit" :disabled="!isFormValid" class="w-full bg-indigo-600 text-white py-3 rounded-md hover:bg-[#EFBFCF] transition duration-300 disabled:bg-gray-400">
+                            <button type="submit" :disabled="!isFormValid" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-[#EFBFCF] transition duration-300 disabled:bg-gray-400">
                                 Buat Pesanan
                             </button>
                         </div>

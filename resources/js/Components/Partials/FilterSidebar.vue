@@ -24,7 +24,7 @@
             <h4 class="font-semibold mb-2">Color</h4>
             <div class="space-y-2">
                 <div v-for="color in availableColors" :key="color" class="flex items-center">
-                    <input type="checkbox" :id="`color-${color}`" :value="color" v-model="filters.colors" class="h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                    <input type="checkbox" :id="`color-${color}`" :value="color" v-model="filters.colors" class="h-4 w-4 text-pink-800 border-gray-300 rounded">
                     <label :for="`color-${color}`" class="ml-3 text-sm text-gray-600">{{ capitalize(color) }}</label>
                 </div>
             </div>
@@ -34,7 +34,7 @@
             <h4 class="font-semibold mb-2">Category</h4>
             <div class="space-y-2">
                  <div v-for="category in categories" :key="category.id" class="flex items-center">
-                    <input type="radio" :id="`category-${category.id}`" :value="category.id" v-model="filters.category" class="h-4 w-4 text-indigo-600 border-gray-300">
+                    <input type="radio" :id="`category-${category.id}`" :value="category.id" v-model="filters.category" class="h-4 w-4 text-pink-800 border-gray-300">
                     <label :for="`category-${category.id}`" class="ml-3 text-sm text-gray-600">{{ category.name }}</label>
                 </div>
             </div>
