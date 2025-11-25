@@ -21,6 +21,17 @@ class ProductController extends Controller
         $products = Product::with('category', 'images', 'discounts')->get();
         $categories = Category::all();
 
+        $categoryImages = [
+            'Pakaian Pria' => 'pria.jpg',
+            'Pakaian Wanita' => 'wanita.jpg',
+            'Aksesoris' => 'aksesoris.jpg',
+            'Sepatu' => 'sepatu.png',
+        ];
+
+        $categories->each(function ($category) use ($categoryImages) {
+            $category->image = $categoryImages[$category->name] ?? null;
+        });
+
         if (Auth::check()) {
             $wishlistProductIds = Auth::user()->wishlists->pluck('product_id')->toArray();
             $products->each(function ($product) use ($wishlistProductIds) {
