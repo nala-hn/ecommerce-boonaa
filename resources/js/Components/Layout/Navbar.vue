@@ -2,7 +2,7 @@
     <nav class="bg-white shadow p-4">
         <div class="container mx-auto flex justify-between items-center">
             <div class="text-lg font-bold">Oclo</div>
-            <div class="space-x-4">
+            <div class="flex items-center space-x-4">
                 <Link :href="route('products.index')" class="text-gray-600 hover:text-gray-900">Shop All</Link>
                 <a href="#new-arrivals" @click.prevent="scrollTo('new-arrivals')" class="text-gray-600 hover:text-gray-900">New Arrivals</a>
                 <CategoryDropdown :categories="categories" />
