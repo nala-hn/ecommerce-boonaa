@@ -21,7 +21,7 @@ const close = () => {
             </svg>
             <h2 class="text-2xl font-bold mb-2">Pesanan Berhasil!</h2>
             <p class="text-gray-600 mb-6">Terima kasih telah berbelanja. Kami akan segera memproses pesanan Anda.</p>
-            <button @click="close" class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+            <button @click="close" class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-[#EFBFCF] transition duration-300">
                 Tutup
             </button>
         </div>

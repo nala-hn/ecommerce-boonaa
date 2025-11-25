@@ -132,7 +132,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" :disabled="!isFormValid" class="w-full bg-indigo-600 text-white py-3 rounded-md hover:bg-indigo-700 transition duration-300 disabled:bg-gray-400">
+                            <button type="submit" :disabled="!isFormValid" class="w-full bg-indigo-600 text-white py-3 rounded-md hover:bg-[#EFBFCF] transition duration-300 disabled:bg-gray-400">
                                 Buat Pesanan
                             </button>
                         </div>
