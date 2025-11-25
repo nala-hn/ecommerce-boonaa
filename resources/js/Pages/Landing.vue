@@ -54,7 +54,9 @@ import ProductCarousel from '@/Components/UI/ProductCarousel.vue';
 import CategoryCard from '@/Components/UI/CategoryCard.vue';
 import { ref, computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
-import hero1 from '@/assets/images/hero1.png';
+import hero1 from '@/assets/images/hero1.jpg';
+import hero2 from '@/assets/images/hero2.jpg';
+import hero3 from '@/assets/images/hero3.jpg';
 
 const page = usePage();
 const categories = computed(() => page.props.categories);
@@ -62,8 +64,8 @@ const products = computed(() => page.props.products);
 
 const carouselImages = ref([
     { src: hero1, alt: 'Hero Image 1' },
-    { src: hero1, alt: 'Hero Image 2' },
-    { src: hero1, alt: 'Hero Image 3' },
+    { src: hero2, alt: 'Hero Image 2' },
+    { src: hero3, alt: 'Hero Image 3' },
 ]);
 
 const newDropProducts = computed(() => products.value.slice(0, 7));
