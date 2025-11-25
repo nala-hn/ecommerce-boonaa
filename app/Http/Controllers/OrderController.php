@@ -39,6 +39,14 @@ class OrderController extends Controller
             'user' => $user ? [
                 'name' => $user->name,
                 'email' => $user->email,
+                'phone_number' => $user->phone_number,
+                'shipping_receiver_name' => $user->shipping_receiver_name,
+                'shipping_receiver_phone' => $user->shipping_receiver_phone,
+                'shipping_address' => $user->shipping_address,
+                'shipping_province' => $user->shipping_province,
+                'shipping_city' => $user->shipping_city,
+                'shipping_district' => $user->shipping_district,
+                'shipping_postal_code' => $user->shipping_postal_code,
             ] : null,
         ]);
     }
