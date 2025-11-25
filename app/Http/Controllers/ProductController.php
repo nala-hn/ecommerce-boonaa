@@ -43,7 +43,7 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Product::with('category', 'images', 'discounts');
+        $query = Product::with('category', 'discounts')->withSum('images', 'stock');
 
         // Category filter
         if ($request->filled('category')) {

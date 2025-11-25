@@ -151,7 +151,7 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
                                         <div class="text-sm text-gray-900">{{ product.price }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ product.stock }}</div>
+                                        <div class="text-sm text-gray-900">{{ product.images_sum_stock }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-sm text-gray-900">{{ product.category ? product.category.name :
