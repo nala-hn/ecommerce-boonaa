@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\GenerateRecommendationsForUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -18,6 +19,8 @@ class UserPreferenceController extends Controller
         $user = Auth::user();
 
         $user->categories()->sync($request->categories);
+
+        GenerateRecommendationsForUser::dispatch($user);
 
         return redirect()->route('account')->with('preferences_saved', true);
     }
