@@ -39,7 +39,7 @@ onMounted(fetchStats);
                         <option>Last Month</option>
                         <option>Last 3 Months</option>
                     </select>
-                    <button class="bg-[#FF81AE] text-white px-4 py-2 rounded-md shadow-sm hover:bg-[#E9C4D0]">
+                    <button class="bg-pink-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-pink-600">
                         Download Report
                     </button>
                 </div>

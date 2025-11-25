@@ -30,6 +30,7 @@ const chartOptions = ref({
       },
     },
   },
+  colors: ['#EC4899'],
   labels: ['Conversion'],
   stroke: {
     lineCap: 'round',

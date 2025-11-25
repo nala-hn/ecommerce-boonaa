@@ -16,6 +16,7 @@ const chartOptions = ref({
       show: false,
     },
   },
+  colors: ['#EC4899'],
   xaxis: {
     categories: [],
   },
