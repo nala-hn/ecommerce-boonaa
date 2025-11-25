@@ -23,7 +23,7 @@ const sidebarOpen = ref(false);
             <!-- Overlay -->
             <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 bg-black opacity-50 z-10 md:hidden"></div>
 
-            <div class="flex-1 flex flex-col">
+            <div class="flex-1 flex flex-col min-w-0">
                 <AdminHeader class="w-full">
                     <template #header>
                         <button @click="sidebarOpen = !sidebarOpen" class="md:hidden">
