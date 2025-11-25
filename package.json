@@ -21,6 +21,7 @@
         "vue": "^3.4.0"
     },
     "dependencies": {
+        "lodash": "^4.17.21",
         "pinia": "^3.0.4",
         "tom-select": "^2.4.3"
     }

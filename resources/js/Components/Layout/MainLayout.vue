@@ -2,13 +2,12 @@
     <div class="min-h-screen flex flex-col">
         <Navbar @open-cart="cartStore.openSidebar()" />
 
-        <main class="flex-grow">
+        <main class="flex-grow" :key="page.url">
             <slot />
         </main>
 
         <Footer />
 
-        <!-- Quick Add To Cart Modal -->
         <QuickAddToCartModal
             :show="showQuickAddToCartModal"
             :product="selectedProductForModal"
@@ -16,14 +15,12 @@
             @add-to-cart="handleAddToCart"
         />
 
-        <!-- Cart Sidebar -->
         <CartSidebar
             :show="cartStore.isSidebarOpen"
             @close="cartStore.closeSidebar()"
             @checkout="handleCheckout"
         />
 
-        <!-- Global Notification -->
         <Notification />
     </div>
 </template>
@@ -44,7 +41,6 @@ const page = usePage();
 const showQuickAddToCartModal = ref(false);
 const selectedProductForModal = ref(null);
 
-// Expose functions to be called from child components or pages
 const openQuickAddToCartModal = (product) => {
     selectedProductForModal.value = product;
     showQuickAddToCartModal.value = true;
@@ -57,7 +53,7 @@ const handleAddToCart = (item) => {
         item.priceAtTimeOfAdding,
         item.selectedVariant
     );
-    showQuickAddToCartModal.value = false; // Close modal after adding
+    showQuickAddToCartModal.value = false;
 };
 
 const handleCheckout = () => {
@@ -65,13 +61,10 @@ const handleCheckout = () => {
     router.visit(route('checkout'));
 };
 
-// Provide these functions globally so child components can use them
-// This is a common pattern for modals/sidebars that need to be triggered from deep within the component tree
 import { provide } from 'vue';
 provide('openQuickAddToCartModal', openQuickAddToCartModal);
 
 </script>
 
 <style scoped>
-/* Tambahkan styling khusus untuk MainLayout.vue di sini jika diperlukan */
 </style>
