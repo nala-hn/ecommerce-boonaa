@@ -33,7 +33,7 @@
 
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-lg font-semibold">Order Saya (0)</h3>
-                        <select class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                        <select class="border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm text-sm">
                             <option>Semua status</option>
                             <option>Pending</option>
                             <option>Completed</option>

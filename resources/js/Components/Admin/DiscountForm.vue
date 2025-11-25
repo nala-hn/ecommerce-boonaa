@@ -77,7 +77,7 @@ const productOptions = computed(() => {
             <InputLabel for="type" value="Tipe Diskon" />
             <select
                 id="type"
-                class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                class="mt-1 block w-full border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm"
                 v-model="form.type"
                 required
             >

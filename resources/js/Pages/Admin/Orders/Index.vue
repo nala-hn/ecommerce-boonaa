@@ -54,7 +54,7 @@ const handleStatusUpdated = () => {
                     <div class="p-6 text-gray-900">
                         <div class="flex justify-between items-center mb-4">
                             <h3 class="text-lg font-medium text-gray-900">Daftar Pesanan</h3>
-                            <button @click="refresh" class="inline-flex items-center p-2 bg-gray-200 border border-transparent rounded-md text-gray-600 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                            <button @click="refresh" class="inline-flex items-center p-2 bg-gray-200 border border-transparent rounded-md text-gray-600 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-[#F3C0D0] focus:ring-offset-2 transition ease-in-out duration-150">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                                     <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.898 2.166l-1.581.89a5.002 5.002 0 00-8.736-1.583A5.002 5.002 0 0014 10a5.002 5.002 0 00-1.583 8.736l1.581.89A7.002 7.002 0 014.102 14.9V17a1 1 0 11-2 0v-4a1 1 0 011-1h4a1 1 0 110 2H5.101a5.002 5.002 0 008.736-1.583A5.002 5.002 0 006 10a5.002 5.002 0 001.583-8.736L6.002 5.101V3a1 1 0 01-2 0V2z" clip-rule="evenodd" />
                                 </svg>
