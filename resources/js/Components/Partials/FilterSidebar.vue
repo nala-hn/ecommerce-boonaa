@@ -1,8 +1,6 @@
 <template>
-    <aside class="w-64 bg-gray-50 p-4">
+    <aside class="w-64 h-fit bg-gray-50 p-6 rounded-lg border border-1">
         <h3 class="font-bold text-lg mb-4">Filters</h3>
-
-        <!-- Price Range Filter -->
         <div class="mb-6">
             <h4 class="font-semibold mb-2">Price</h4>
             <div class="flex items-center justify-between text-sm">
@@ -22,7 +20,6 @@
             </div>
         </div>
 
-        <!-- Color Filter -->
         <div class="mb-6">
             <h4 class="font-semibold mb-2">Color</h4>
             <div class="space-y-2">
@@ -33,7 +30,6 @@
             </div>
         </div>
 
-        <!-- Category Filter -->
         <div class="mb-6">
             <h4 class="font-semibold mb-2">Category</h4>
             <div class="space-y-2">
