@@ -53,6 +53,9 @@ Route::middleware('auth')->group(function () {
     // Recommendations
     Route::get('/recommendations/user', [ProductController::class, 'getUserRecommendations'])->name('recommendations.user');
 
+    // Wishlist
+    Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
+
     // Admin specific routes
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', function () {
