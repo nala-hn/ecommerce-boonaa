@@ -118,7 +118,7 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                         Gambar
                                     </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    <th scope="col" class="w-[250px] px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                         Nama Produk
                                     </th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -137,23 +137,23 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
                                 <tr v-for="product in products.data" :key="product.id">
-                                    <td class="px-6 py-4 whitespace-nowrap">
+                                    <td class="px-6 py-4">
                                         <img v-if="product.images && product.images.length > 0" :src="product.images[0].path" alt="Product Image" class="h-10 w-10 object-cover rounded-full">
                                         <span v-else class="text-sm text-gray-500">No Image</span>
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
+                                    <td class="w-[250px] px-6 py-4">
                                         <div class="text-sm font-medium text-gray-900">{{ product.name }}</div>
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
+                                    <td class="px-6 py-4">
                                         <div class="text-sm text-gray-900">{{ product.price }}</div>
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
+                                    <td class="px-6 py-4">
                                         <div class="text-sm text-gray-900">{{ product.stock }}</div>
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
+                                    <td class="px-6 py-4">
                                         <div class="text-sm text-gray-900">{{ product.category ? product.category.name : 'N/A' }}</div>
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <td class="px-6 py-4 text-right text-sm font-medium">
                                         <button @click="openEditProductModal(product)" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
                                         <button @click="openDeleteConfirmationModal(product)" class="text-red-600 hover:text-red-900">Hapus</button>
                                     </td>
