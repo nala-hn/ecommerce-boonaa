@@ -1,6 +1,6 @@
 <template>
     <div class="relative" ref="dropdownContainer">
-        <button @click="toggleDropdown" class="text-gray-600 hover:text-gray-900">
+        <button @click="toggleDropdown" :class="textClass">
             Categories
         </button>
         <div v-if="showDropdown" class="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg">
@@ -25,6 +25,10 @@ const props = defineProps({
         type: Array,
         default: () => [],
     },
+    textClass: {
+        type: String,
+        default: 'text-gray-600 hover:text-gray-900',
+    }
 });
 
 const showDropdown = ref(false);

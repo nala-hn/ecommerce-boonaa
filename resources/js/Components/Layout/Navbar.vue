@@ -1,13 +1,13 @@
 <template>
-    <nav class="bg-white h-20 shadow p-4 fixed top-0 left-0 right-0 z-50">
+    <nav :class="navClasses">
         <div class="container mx-auto flex h-full justify-between my-auto items-center">
-            <div class="text-lg font-bold">Oclo</div>
+            <div class="text-lg font-bold" :class="textClasses">Oclo</div>
             <div class="flex items-center space-x-4">
-                <Link :href="route('products.index')" class="text-gray-600 hover:text-gray-900">Shop All</Link>
-                <Link :href="route('products.index', { sort: 'newest' })" class="text-gray-600 hover:text-gray-900">New Arrivals</Link>
-                <CategoryDropdown :categories="categories" />
-                <Link :href="route('products.index', { sort: 'bestsellers' })" class="text-gray-600 hover:text-gray-900">Best Sellers</Link>
-                <Link :href="route('products.index', { on_sale: true })" class="text-gray-600 hover:text-gray-900">Exclusive Sale</Link>
+                <Link :href="route('products.index')" :class="textClasses">Shop All</Link>
+                <Link :href="route('products.index', { sort: 'newest' })" :class="textClasses">New Arrivals</Link>
+                <CategoryDropdown :categories="categories" :text-class="textClasses" />
+                <Link :href="route('products.index', { sort: 'bestsellers' })" :class="textClasses">Best Sellers</Link>
+                <Link :href="route('products.index', { on_sale: true })" :class="textClasses">Exclusive Sale</Link>
             </div>
             <div class="flex items-center space-x-4">
                 <div class="relative">
@@ -18,7 +18,7 @@
                         v-model="searchQuery"
                         @keyup.enter="performSearch"
                     />
-                    <button @click="performSearch" class="absolute right-0 top-0 mt-2 mr-2 text-gray-600 hover:text-gray-900">
+                    <button @click="performSearch" class="absolute right-0 top-0 mt-2 mr-2" :class="textClasses">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
@@ -28,7 +28,7 @@
                 <div class="relative" v-if="page.props.auth.user">
                     <Dropdown align="right" width="48">
                         <template #trigger>
-                            <button class="flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 focus:outline-none transition duration-150 ease-in-out">
+                            <button class="flex items-center text-sm font-medium focus:outline-none transition duration-150 ease-in-out" :class="textClasses">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                 </svg>
@@ -44,7 +44,7 @@
                     </Dropdown>
                 </div>
 
-                <button @click="openCartSidebar" class="relative text-gray-600 hover:text-gray-900">
+                <button @click="openCartSidebar" class="relative" :class="textClasses">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 010 4z" />
                     </svg>
@@ -63,7 +63,11 @@ import { useCartStore } from '@/Stores/cart';
 import CategoryDropdown from '@/Components/UI/CategoryDropdown.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted, onUnmounted } from 'vue';
+
+const props = defineProps({
+    isLandingPage: Boolean,
+});
 
 const page = usePage();
 const categories = computed(() => page.props.categories);
@@ -71,6 +75,39 @@ const categories = computed(() => page.props.categories);
 const cartStore = useCartStore();
 
 const emit = defineEmits(['open-cart']);
+
+const scrolled = ref(false);
+
+const handleScroll = () => {
+    scrolled.value = window.scrollY > 50;
+};
+
+onMounted(() => {
+    if (props.isLandingPage) {
+        window.addEventListener('scroll', handleScroll);
+    }
+});
+
+onUnmounted(() => {
+    if (props.isLandingPage) {
+        window.removeEventListener('scroll', handleScroll);
+    }
+});
+
+const navClasses = computed(() => {
+    const baseClasses = 'h-20 p-4 fixed top-0 left-0 right-0 z-50 transition-all duration-300';
+    if (props.isLandingPage && !scrolled.value) {
+        return `${baseClasses} bg-transparent shadow-none, pt-20`;
+    }
+    return `${baseClasses} bg-white shadow`;
+});
+
+const textClasses = computed(() => {
+    if (props.isLandingPage && !scrolled.value) {
+        return 'text-white hover:text-gray-200,  pt-20';
+    }
+    return 'text-gray-600 hover:text-gray-900';
+});
 
 const searchQuery = ref('');
 

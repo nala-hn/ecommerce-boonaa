@@ -1,8 +1,8 @@
 <template>
     <div class="min-h-screen flex flex-col">
-        <Navbar @open-cart="cartStore.openSidebar()" />
+        <Navbar @open-cart="cartStore.openSidebar()" :is-landing-page="isLandingPage" />
 
-        <main class="flex-grow pt-20" :key="page.url">
+        <main class="flex-grow pt-20" :key="page.url" :is-landing-page="isLandingPage">
             <slot />
         </main>
 
@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { usePage, router } from '@inertiajs/vue3';
 import { useCartStore } from '@/Stores/cart';
 import Navbar from '@/Components/Layout/Navbar.vue';
@@ -43,6 +43,8 @@ import Notification from '@/Components/Notification.vue';
 
 const cartStore = useCartStore();
 const page = usePage();
+
+const isLandingPage = computed(() => page.component === 'Landing');
 
 const showQuickAddToCartModal = ref(false);
 const selectedProductForModal = ref(null);
