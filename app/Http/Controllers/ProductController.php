@@ -45,10 +45,12 @@ class ProductController extends Controller
     {
         $query = Product::with('category', 'images', 'discounts');
 
-        if ($request->has('category') && $request->category !== null) {
+        // Category filter
+        if ($request->filled('category')) {
             $query->where('category_id', $request->category);
         }
 
+        // Sale filter
         if ($request->boolean('on_sale')) {
             $query->whereHas('discounts', function ($q) {
                 $q->where('active', true)
@@ -57,7 +59,8 @@ class ProductController extends Controller
             });
         }
 
-        if ($request->has('search')) {
+        // Search filter
+        if ($request->filled('search')) {
             $searchTerm = $request->search;
             $query->where(function ($q) use ($searchTerm) {
                 $q->where('name', 'like', '%' . $searchTerm . '%')
@@ -65,36 +68,70 @@ class ProductController extends Controller
             });
         }
 
-        $products = $query->get();
-        $categories = Category::all(); // Fetch all categories
+        // Price range filter
+        if ($request->filled('min_price')) {
+            $query->where('price', '>=', $request->min_price);
+        }
+        if ($request->filled('max_price')) {
+            $query->where('price', '<=', $request->max_price);
+        }
+
+        // Color filter
+        if ($request->filled('colors')) {
+            $colors = $request->input('colors', []);
+            $query->whereHas('images', function ($q) use ($colors) {
+                $q->whereIn('color', $colors);
+            });
+        }
+        
+        // Sorting
+        if ($request->filled('sort')) {
+            switch ($request->sort) {
+                case 'newest':
+                    $query->orderBy('created_at', 'desc');
+                    break;
+                case 'bestsellers':
+                    // Placeholder for bestsellers logic, e.g., sorting by sales count
+                    // For now, let's sort by ID as a stand-in
+                    $query->orderBy('id', 'desc');
+                    break;
+            }
+        }
+
+        $products = $query->paginate(12)->withQueryString();
+        
+        $categories = Category::all();
+        $availableColors = ProductImage::whereNotNull('color')->distinct()->pluck('color');
+        $priceRange = ['min' => Product::min('price'), 'max' => Product::max('price')];
+
 
         if (Auth::check()) {
             $wishlistProductIds = Auth::user()->wishlists->pluck('product_id')->toArray();
-            $products->each(function ($product) use ($wishlistProductIds) {
+            $products->getCollection()->transform(function ($product) use ($wishlistProductIds) {
                 $product->is_wishlisted = in_array($product->id, $wishlistProductIds);
+                return $product;
             });
         }
-
+        
         if ($request->wantsJson()) {
             return response()->json($products);
         }
 
-        // Check if the request is for the admin panel
+        // Admin panel request
         if ($request->routeIs('admin.products.index')) {
             return \Inertia\Inertia::render('Admin/Products/Index', [
-                'products' => $products->map(function ($product) {
-                    $product->images = $product->images ?? [];
-                    return $product;
-                }),
-                'filters' => $request->only(['search', 'category_id']),
-                'categories' => $categories, // Pass categories to the admin view
+                'products' => $products,
+                'filters' => $request->only(['search', 'category']),
+                'categories' => $categories,
             ]);
         }
 
         return \Inertia\Inertia::render('Products/Index', [
             'products' => $products,
-            'filters' => $request->only(['search', 'category_id']),
+            'filters' => $request->all(),
             'categories' => $categories,
+            'availableColors' => $availableColors,
+            'priceRange' => $priceRange,
         ]);
     }
 

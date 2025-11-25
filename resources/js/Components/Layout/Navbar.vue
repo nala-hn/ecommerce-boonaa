@@ -4,9 +4,9 @@
             <div class="text-lg font-bold">Oclo</div>
             <div class="flex items-center space-x-4">
                 <Link :href="route('products.index')" class="text-gray-600 hover:text-gray-900">Shop All</Link>
-                <a href="#new-arrivals" @click.prevent="scrollTo('new-arrivals')" class="text-gray-600 hover:text-gray-900">New Arrivals</a>
+                <Link :href="route('products.index', { sort: 'newest' })" class="text-gray-600 hover:text-gray-900">New Arrivals</Link>
                 <CategoryDropdown :categories="categories" />
-                <a href="#best-sellers" @click.prevent="scrollTo('best-sellers')" class="text-gray-600 hover:text-gray-900">Best Sellers</a>
+                <Link :href="route('products.index', { sort: 'bestsellers' })" class="text-gray-600 hover:text-gray-900">Best Sellers</Link>
                 <Link :href="route('products.index', { on_sale: true })" class="text-gray-600 hover:text-gray-900">Exclusive Sale</Link>
             </div>
             <div class="flex items-center space-x-4">
@@ -82,12 +82,6 @@ const openCartSidebar = () => {
     emit('open-cart');
 };
 
-const scrollTo = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-    }
-};
 </script>
 
 <style scoped>
