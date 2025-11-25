@@ -1,6 +1,6 @@
 <template>
-    <nav class="bg-white shadow p-4">
-        <div class="container mx-auto flex justify-between items-center">
+    <nav class="bg-white h-20 shadow p-4 fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto flex h-full justify-between my-auto items-center">
             <div class="text-lg font-bold">Oclo</div>
             <div class="flex items-center space-x-4">
                 <Link :href="route('products.index')" class="text-gray-600 hover:text-gray-900">Shop All</Link>

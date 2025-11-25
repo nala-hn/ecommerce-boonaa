@@ -2,7 +2,7 @@
     <div class="min-h-screen flex flex-col">
         <Navbar @open-cart="cartStore.openSidebar()" />
 
-        <main class="flex-grow" :key="page.url">
+        <main class="flex-grow pt-20" :key="page.url">
             <slot />
         </main>
 
