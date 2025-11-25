@@ -1,5 +1,5 @@
 <template>
-    <footer class="bg-[#F3C0D0] text-white p-2 mt-auto">
+    <footer class="bg-gray-500 text-white p-2 mt-auto border border-l">
         <div class="text-center">
             <div class="text-lg font-bold mb-2">Oclo</div>
             <div class="text-md">&copy; Oclo Official 2024. All rights reserved.</div>

@@ -4,7 +4,7 @@ import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 </script>
 
 <template>
-    <aside class="w-64 bg-[#F3C0D0] text-white p-4 min-h-screen">
+    <aside class="w-64 bg-gray-500 text-white p-4 min-h-screen">
         <div class="flex items-center justify-center mb-6">
             <Link :href="route('admin.dashboard')">
                 <ApplicationLogo class="block h-9 w-auto fill-current text-gray-200" />
