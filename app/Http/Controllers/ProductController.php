@@ -19,6 +19,7 @@ class ProductController extends Controller
     public function landing(Request $request)
     {
         $products = Product::with('category', 'images', 'discounts')->get();
+        $categories = Category::all();
 
         if (Auth::check()) {
             $wishlistProductIds = Auth::user()->wishlists->pluck('product_id')->toArray();
@@ -29,6 +30,7 @@ class ProductController extends Controller
 
         return \Inertia\Inertia::render('Landing', [
             'products' => $products,
+            'categories' => $categories,
             'canLogin' => \Illuminate\Support\Facades\Route::has('login'),
             'canRegister' => \Illuminate\Support\Facades\Route::has('register'),
             'laravelVersion' => \Illuminate\Foundation\Application::VERSION,
