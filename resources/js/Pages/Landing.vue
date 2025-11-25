@@ -51,38 +51,22 @@ import MainLayout from '@/Components/Layout/MainLayout.vue';
 import Carousel from '@/Components/UI/Carousel.vue';
 import ProductCard from '@/Components/UI/ProductCard.vue';
 import CategoryCard from '@/Components/UI/CategoryCard.vue';
-import { ref, onMounted } from 'vue';
-import axios from 'axios'; // Import Axios
+import { ref, computed } from 'vue';
+import { usePage } from '@inertiajs/vue3';
 
-// Dummy Data for Carousel (can be fetched from API later if needed)
+const page = usePage();
+const categories = computed(() => page.props.categories);
+const products = computed(() => page.props.products);
+
 const carouselImages = ref([
     { src: 'https://via.placeholder.com/1200x600/FFD700/FFFFFF?text=Hero+Image+1', alt: 'Hero Image 1' },
     { src: 'https://via.placeholder.com/1200x600/ADD8E6/000000?text=Hero+Image+2', alt: 'Hero Image 2' },
     { src: 'https://via.placeholder.com/1200x600/90EE90/000000?text=Hero+Image+3', alt: 'Hero Image 3' },
 ]);
 
-const newDropProducts = ref([]);
-const bestSellerProducts = ref([]);
-const allProducts = ref([]);
-const categories = ref([]);
-
-onMounted(async () => {
-    try {
-        // Fetch products
-        const productsResponse = await axios.get(route('products.index'));
-        allProducts.value = productsResponse.data;
-        newDropProducts.value = productsResponse.data.slice(0, 7); // Example: first 7 products for new drop
-        bestSellerProducts.value = productsResponse.data.slice(3, 10); // Example: some products for best sellers
-
-        // Fetch categories
-        const categoriesResponse = await axios.get(route('categories.index'));
-        categories.value = categoriesResponse.data;
-        console.log('Fetched categories:', categories.value); // Debugging
-
-    } catch (error) {
-        console.error('Error fetching data:', error);
-    }
-});
+const newDropProducts = computed(() => products.value.slice(0, 7));
+const bestSellerProducts = computed(() => products.value.slice(3, 10));
+const allProducts = computed(() => products.value);
 </script>
 
 <style scoped>

@@ -15,14 +15,7 @@ use Inertia\Inertia;
 use App\Http\Controllers\ImageMigrationController;
 use App\Models\Category;
 
-Route::get('/', function () {
-    return Inertia::render('Landing', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-})->name('landing');
+Route::get('/', [ProductController::class, 'landing'])->name('landing');
 
 Route::get('/migrate-images', [ImageMigrationController::class, 'migrate'])->name('migrate.images');
 

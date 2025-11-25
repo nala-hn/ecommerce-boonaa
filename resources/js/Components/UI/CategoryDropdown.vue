@@ -1,6 +1,6 @@
 <template>
-    <div class="relative" @mouseenter="showDropdown = true" @mouseleave="showDropdown = false">
-        <button class="text-gray-600 hover:text-gray-900">
+    <div class="relative" ref="dropdownContainer">
+        <button @click="toggleDropdown" class="text-gray-600 hover:text-gray-900">
             Categories
         </button>
         <div v-if="showDropdown" class="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg">
@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { Link } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -28,4 +28,23 @@ const props = defineProps({
 });
 
 const showDropdown = ref(false);
+const dropdownContainer = ref(null);
+
+const toggleDropdown = () => {
+    showDropdown.value = !showDropdown.value;
+};
+
+const closeDropdown = (event) => {
+    if (dropdownContainer.value && !dropdownContainer.value.contains(event.target)) {
+        showDropdown.value = false;
+    }
+};
+
+onMounted(() => {
+    document.addEventListener('click', closeDropdown);
+});
+
+onUnmounted(() => {
+    document.removeEventListener('click', closeDropdown);
+});
 </script>

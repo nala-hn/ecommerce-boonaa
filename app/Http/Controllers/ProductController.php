@@ -13,6 +13,21 @@ use Illuminate\Support\Facades\Storage;
 class ProductController extends Controller
 {
     /**
+     * Display a listing of the resource for the landing page.
+     */
+    public function landing(Request $request)
+    {
+        $products = Product::with('category', 'images', 'discounts')->get();
+        return \Inertia\Inertia::render('Landing', [
+            'products' => $products,
+            'canLogin' => \Illuminate\Support\Facades\Route::has('login'),
+            'canRegister' => \Illuminate\Support\Facades\Route::has('register'),
+            'laravelVersion' => \Illuminate\Foundation\Application::VERSION,
+            'phpVersion' => PHP_VERSION,
+        ]);
+    }
+
+    /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
