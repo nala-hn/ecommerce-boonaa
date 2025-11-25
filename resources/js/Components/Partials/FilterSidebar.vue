@@ -9,12 +9,16 @@
                 <span>{{ formatCurrency(filters.min_price) }}</span>
                 <span>{{ formatCurrency(filters.max_price) }}</span>
             </div>
-            <!-- A proper range slider could be implemented here -->
-            <div class="mt-2">
-                 <label for="min_price" class="text-sm">Min:</label>
-                 <input type="number" v-model.number="filters.min_price" id="min_price" class="w-full border-gray-300 rounded-md text-sm">
-                 <label for="max_price" class="mt-2 text-sm">Max:</label>
-                 <input type="number" v-model.number="filters.max_price" id="max_price" class="w-full border-gray-300 rounded-md text-sm">
+            <div class="mt-4">
+                <Slider
+                    v-model="priceValue"
+                    :min="parseInt(priceRange.min)"
+                    :max="parseInt(priceRange.max)"
+                    :step="10000"
+                    :tooltips="false"
+                    @update="updatePriceFilter"
+                    class="slider-blue"
+                />
             </div>
         </div>
 
@@ -48,8 +52,10 @@
 </template>
 
 <script setup>
-import { ref, watch, defineProps, defineEmits } from 'vue';
+import { ref, watch, defineProps, defineEmits, computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
+import Slider from '@vueform/slider';
+import debounce from 'lodash.debounce';
 
 const props = defineProps({
     categories: Array,
@@ -67,9 +73,26 @@ const filters = ref({
     category: props.initialFilters.category ?? null,
 });
 
-watch(filters, (newFilters) => {
+const priceValue = computed({
+    get: () => [filters.value.min_price, filters.value.max_price],
+    set: (newValue) => {
+        filters.value.min_price = newValue[0];
+        filters.value.max_price = newValue[1];
+    }
+});
+
+const debouncedEmit = debounce((newFilters) => {
     emit('update-filters', newFilters);
+}, 300);
+
+watch(filters, (newFilters) => {
+    debouncedEmit(newFilters);
 }, { deep: true });
+
+const updatePriceFilter = (values) => {
+    filters.value.min_price = values[0];
+    filters.value.max_price = values[1];
+};
 
 const resetFilters = () => {
     filters.value = {

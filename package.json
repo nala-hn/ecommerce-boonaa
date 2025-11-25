@@ -21,7 +21,9 @@
         "vue": "^3.4.0"
     },
     "dependencies": {
+        "@vueform/slider": "^2.1.10",
         "lodash": "^4.17.21",
+        "lodash.debounce": "^4.0.8",
         "pinia": "^3.0.4",
         "tom-select": "^2.4.3"
     }

@@ -1,4 +1,6 @@
 import '../css/app.css';
+import '@vueform/slider/themes/default.css';
+import '../css/slider.css';
 import './bootstrap';
 
 import { createInertiaApp } from '@inertiajs/vue3';
