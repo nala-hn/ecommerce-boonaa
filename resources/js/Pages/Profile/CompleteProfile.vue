@@ -1,43 +1,52 @@
 <template>
     <MainLayout>
         <div class="container mx-auto px-4 py-12">
-            <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg">
-                <h1 class="text-3xl font-bold mb-2 text-center text-gray-800">Satu Langkah Lagi!</h1>
-                <p class="text-gray-600 mb-8 text-center">Lengkapi profil Anda untuk pengalaman belanja yang lebih personal.</p>
-
+            <div class="max-w-3xl mx-auto bg-white p-8 pt-16 rounded-lg shadow-lg">
+                <div class="p-16 bg-pink-100 mb-8 rounded rounded-2xl">
+                    <h1 class="text-3xl font-bold mb-2 text-center text-gray-800">Satu Langkah Lagi!</h1>
+                    <p class="text-gray-600 text-center">Lengkapi profil Anda untuk pengalaman belanja yang lebih
+                        personal.</p>
+                </div>
                 <form @submit.prevent="submitProfile">
                     <!-- Informasi Kontak & Alamat -->
                     <section class="mb-10">
-                        <h2 class="text-xl font-semibold mb-6 border-b pb-3 text-gray-700">Informasi Kontak & Alamat</h2>
+                        <h2 class="text-xl font-semibold mb-6 border-b pb-3 text-gray-700">Informasi Kontak & Alamat
+                        </h2>
+                        <div class="my-6">
+                            <InputLabel for="phone" value="Nomor Telepon" required />
+                            <TextInput id="phone" type="tel" class="mt-1 block w-full" v-model="form.phone" required />
+                            <InputError class="mt-2" :message="form.errors.phone" />
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <InputLabel for="phone" value="Nomor Telepon" required />
-                                <TextInput id="phone" type="tel" class="mt-1 block w-full" v-model="form.phone" required />
-                                <InputError class="mt-2" :message="form.errors.phone" />
-                            </div>
                             <div class="md:col-span-2">
                                 <InputLabel for="shipping_address" value="Alamat Lengkap" required />
-                                <textarea id="shipping_address" v-model="form.shipping_address" rows="3" class="mt-1 block w-full border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm" required></textarea>
+                                <textarea id="shipping_address" v-model="form.shipping_address" rows="3"
+                                    class="mt-1 block w-full border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm"
+                                    required></textarea>
                                 <InputError class="mt-2" :message="form.errors.shipping_address" />
                             </div>
                             <div>
                                 <InputLabel for="shipping_province" value="Provinsi" required />
-                                <TextInput id="shipping_province" type="text" class="mt-1 block w-full" v-model="form.shipping_province" required />
+                                <TextInput id="shipping_province" type="text" class="mt-1 block w-full"
+                                    v-model="form.shipping_province" required />
                                 <InputError class="mt-2" :message="form.errors.shipping_province" />
                             </div>
                             <div>
                                 <InputLabel for="shipping_city" value="Kota/Kabupaten" required />
-                                <TextInput id="shipping_city" type="text" class="mt-1 block w-full" v-model="form.shipping_city" required />
+                                <TextInput id="shipping_city" type="text" class="mt-1 block w-full"
+                                    v-model="form.shipping_city" required />
                                 <InputError class="mt-2" :message="form.errors.shipping_city" />
                             </div>
                             <div>
                                 <InputLabel for="shipping_district" value="Kecamatan" required />
-                                <TextInput id="shipping_district" type="text" class="mt-1 block w-full" v-model="form.shipping_district" required />
+                                <TextInput id="shipping_district" type="text" class="mt-1 block w-full"
+                                    v-model="form.shipping_district" required />
                                 <InputError class="mt-2" :message="form.errors.shipping_district" />
                             </div>
                             <div>
                                 <InputLabel for="shipping_postal_code" value="Kode Pos" required />
-                                <TextInput id="shipping_postal_code" type="text" class="mt-1 block w-full" v-model="form.shipping_postal_code" required />
+                                <TextInput id="shipping_postal_code" type="text" class="mt-1 block w-full"
+                                    v-model="form.shipping_postal_code" required />
                                 <InputError class="mt-2" :message="form.errors.shipping_postal_code" />
                             </div>
                         </div>
@@ -51,8 +60,10 @@
                             <div>
                                 <InputLabel value="Warna Favorit (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
-                                    <label v-for="color in preferenceOptions.colors" :key="color.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="checkbox" :value="color.value" v-model="form.favorite_colors" class="rounded border-gray-300 text-pink-800 shadow-sm focus:ring-pink-800">
+                                    <label v-for="color in preferenceOptions.colors" :key="color.value"
+                                        class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="checkbox" :value="color.value" v-model="form.favorite_colors"
+                                            class="rounded border-gray-300 text-pink-800 shadow-sm focus:ring-pink-800">
                                         <span>{{ color.label }}</span>
                                     </label>
                                 </div>
@@ -62,8 +73,10 @@
                             <div>
                                 <InputLabel value="Style yang Disukai (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
-                                    <label v-for="style in preferenceOptions.styles" :key="style.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="checkbox" :value="style.value" v-model="form.preferred_styles" class="rounded border-gray-300 text-pink-800 shadow-sm focus:ring-pink-800">
+                                    <label v-for="style in preferenceOptions.styles" :key="style.value"
+                                        class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="checkbox" :value="style.value" v-model="form.preferred_styles"
+                                            class="rounded border-gray-300 text-pink-800 shadow-sm focus:ring-pink-800">
                                         <span>{{ style.label }}</span>
                                     </label>
                                 </div>
@@ -73,8 +86,11 @@
                             <div>
                                 <InputLabel value="Jenis Pakaian Favorit (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
-                                    <label v-for="clothing in preferenceOptions.clothingTypes" :key="clothing.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="checkbox" :value="clothing.value" v-model="form.favorite_clothing_types" class="rounded border-gray-300 text-pink-800 shadow-sm focus:ring-pink-800">
+                                    <label v-for="clothing in preferenceOptions.clothingTypes" :key="clothing.value"
+                                        class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="checkbox" :value="clothing.value"
+                                            v-model="form.favorite_clothing_types"
+                                            class="rounded border-gray-300 text-pink-800 shadow-sm focus:ring-pink-800">
                                         <span>{{ clothing.label }}</span>
                                     </label>
                                 </div>
@@ -84,8 +100,10 @@
                             <div>
                                 <InputLabel value="Ukuran / Fit yang Disukai" />
                                 <div class="flex flex-wrap gap-4 mt-2">
-                                    <label v-for="fit in preferenceOptions.fits" :key="fit.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="radio" :value="fit.value" v-model="form.preferred_fit" class="text-pink-800 focus:ring-pink-800">
+                                    <label v-for="fit in preferenceOptions.fits" :key="fit.value"
+                                        class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
+                                        <input type="radio" :value="fit.value" v-model="form.preferred_fit"
+                                            class="text-pink-800 focus:ring-pink-800">
                                         <span>{{ fit.label }}</span>
                                     </label>
                                 </div>
@@ -152,7 +170,7 @@ const submitProfile = () => {
     form.post(route('profile.store'), {
         preserveScroll: true,
         onSuccess: () => {
-            
+
         },
     });
 };
