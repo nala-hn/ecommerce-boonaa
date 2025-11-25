@@ -25,7 +25,7 @@
             <!-- Shop by Category Section -->
             <section class="shop-by-category-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">Shop by Category</h2>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                     <CategoryCard v-for="category in categories" :key="category.id" :category="category" />
                 </div>
             </section>

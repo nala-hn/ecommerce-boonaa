@@ -1,17 +1,18 @@
 <template>
-    <div class="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow duration-300">
-        <img :src="imageSrc" :alt="category.name" class="w-full h-96 object-cover" v-if="imageSrc">
+    <Link :href="route('products.index', { category: category.id })" class="relative block bg-white rounded-md shadow-md overflow-hidden group">
+        <img :src="imageSrc" :alt="category.name" class="w-full h-96 object-cover transition-transform duration-300 transform group-hover:scale-110" v-if="imageSrc">
         <div v-else class="w-full h-96 bg-gray-200 flex items-center justify-center">
             <span>Image not found</span>
         </div>
-        <div class="p-4 text-center">
-            <h3 class="font-semibold text-lg">{{ category.name }}</h3>
+        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <h3 class="text-white text-xl font-bold">{{ category.name }}</h3>
         </div>
-    </div>
+    </Link>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import { Link } from '@inertiajs/vue3';
 
 const props = defineProps({
     category: {
