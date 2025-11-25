@@ -7,7 +7,7 @@ import ProductForm from '@/Components/Admin/ProductForm.vue';
 import ConfirmationModal from '@/Components/ConfirmationModal.vue';
 
 const props = defineProps({
-    products: Array,
+    products: Object,
     filters: Object,
     categories: Array,
 });
@@ -84,7 +84,7 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
         </template>
 
         <div class="py-12">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 xl:px-1 xxl:px-1">
+            <div class="sm:px-6 lg:px-8">
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
                         <div class="flex justify-between items-center mb-4">
@@ -136,7 +136,7 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
-                                <tr v-for="product in products" :key="product.id">
+                                <tr v-for="product in products.data" :key="product.id">
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <img v-if="product.images && product.images.length > 0" :src="product.images[0].path" alt="Product Image" class="h-10 w-10 object-cover rounded-full">
                                         <span v-else class="text-sm text-gray-500">No Image</span>
