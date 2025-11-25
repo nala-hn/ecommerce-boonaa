@@ -17,7 +17,7 @@ class RecommendationService
     public function getRecommendations(array $products)
     {
         try {
-            $response = Http::withHeaders([
+            $response = Http::withoutVerifying()->withHeaders([
                 'Content-Type' => 'application/json',
             ])->post($this->apiUrl, [
                 'products' => $products,
