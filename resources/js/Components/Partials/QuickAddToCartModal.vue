@@ -1,6 +1,6 @@
 <template>
     <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-auto p-6 relative">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-screen-xl min-h-[calc(100vh-4rem)] mx-auto p-6 relative">
             <button @click="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -42,9 +42,9 @@
             </div>
 
             <div class="flex items-center justify-center mb-6">
-                <button @click="decrementQuantity" class="px-3 py-1 border rounded-l-md hover:bg-gray-100">-</button>
-                <input type="text" :value="quantity" class="w-12 text-center border-t border-b outline-none" readonly>
-                <button @click="incrementQuantity" :disabled="quantity >= (selectedVariant ? selectedVariant.stock : 0)" class="px-3 py-1 border rounded-r-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">+</button>
+                <button @click="decrementQuantity" class="px-3 py-1 border rounded rounded-full hover:bg-gray-100">-</button>
+                <input type="text" :value="quantity" class="w-12 text-center border-t border-b outline-none border-none" readonly>
+                <button @click="incrementQuantity" :disabled="quantity >= (selectedVariant ? selectedVariant.stock : 0)" class="px-3 py-1 border rounded rounded-full hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">+</button>
             </div>
 
             <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0" class="w-full bg-gray-800 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
