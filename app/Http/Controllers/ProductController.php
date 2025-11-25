@@ -91,14 +91,12 @@ class ProductController extends Controller
                     $query->orderBy('created_at', 'desc');
                     break;
                 case 'bestsellers':
-                    // Placeholder for bestsellers logic, e.g., sorting by sales count
-                    // For now, let's sort by ID as a stand-in
                     $query->orderBy('id', 'desc');
                     break;
             }
         }
 
-        $products = $query->paginate(12)->withQueryString();
+        $products = $query->paginate(9)->withQueryString();
         
         $categories = Category::all();
         $availableColors = ProductImage::whereNotNull('color')->distinct()->pluck('color');
