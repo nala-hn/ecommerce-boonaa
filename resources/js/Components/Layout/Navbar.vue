@@ -10,20 +10,11 @@
                 <Link :href="route('products.index', { on_sale: true })" :class="textClasses">Exclusive Sale</Link>
             </div>
             <div class="flex items-center space-x-4">
-                <div class="relative">
-                    <input
-                        type="text"
-                        placeholder="Search products..."
-                        class="border-gray-300 rounded-md px-3 py-1 text-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-                        v-model="searchQuery"
-                        @keyup.enter="performSearch"
-                    />
-                    <button @click="performSearch" class="absolute right-0 top-0 mt-2 mr-2" :class="textClasses">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                    </button>
-                </div>
+                <button @click="showSearchModal = true" :class="textClasses">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
 
                 <div class="relative" v-if="page.props.auth.user">
                     <Dropdown align="right" width="48">
@@ -55,6 +46,7 @@
             </div>
         </div>
     </nav>
+    <SearchModal :show="showSearchModal" @close="showSearchModal = false" />
 </template>
 
 <script setup>
@@ -63,6 +55,7 @@ import { useCartStore } from '@/Stores/cart';
 import CategoryDropdown from '@/Components/UI/CategoryDropdown.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
+import SearchModal from '@/Components/UI/SearchModal.vue';
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps({
@@ -109,11 +102,7 @@ const textClasses = computed(() => {
     return 'text-gray-600 hover:text-gray-900';
 });
 
-const searchQuery = ref('');
-
-const performSearch = () => {
-    router.get(route('products.index', { search: searchQuery.value }));
-};
+const showSearchModal = ref(false);
 
 const openCartSidebar = () => {
     emit('open-cart');
