@@ -90,9 +90,10 @@ const heroTitle = computed(() => {
 });
 
 
-const handleFilterUpdate = throttle((newFilters) => {
-    // Clean up the filters object to remove null, undefined, or empty values
-    const cleanFilters = Object.entries(newFilters).reduce((acc, [key, value]) => {
+const handleFilterUpdate = throttle((sidebarFilters) => {
+    const currentFilters = { ...props.filters };
+    const mergedFilters = { ...currentFilters, ...sidebarFilters };
+    const cleanFilters = Object.entries(mergedFilters).reduce((acc, [key, value]) => {
         if (value !== null && value !== undefined && value !== '') {
             if (Array.isArray(value) && value.length === 0) {
                 return acc;
@@ -107,10 +108,9 @@ const handleFilterUpdate = throttle((newFilters) => {
         preserveScroll: true,
         replace: true,
     });
-}, 500); // Throttle to 500ms
+}, 500);
 
 </script>
 
 <style scoped>
-/* Add any specific styles for the product index page here */
 </style>
