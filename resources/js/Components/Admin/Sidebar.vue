@@ -13,27 +13,27 @@ import ApplicationLogo from '@/Components/ApplicationLogo.vue';
         <nav>
             <ul>
                 <li class="mb-2">
-                    <Link :href="route('admin.dashboard')" :class="{'bg-gray-700': $page.url.startsWith('/admin/dashboard')}" class="block py-2 px-4 rounded hover:bg-gray-700">
+                    <Link :href="route('admin.dashboard')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/dashboard')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
                         Dashboard
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.products.index')" :class="{'bg-gray-700': $page.url.startsWith('/admin/products')}" class="block py-2 px-4 rounded hover:bg-gray-700">
+                    <Link :href="route('admin.products.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/products')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
                         Produk
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.categories.index')" :class="{'bg-gray-700': $page.url.startsWith('/admin/categories')}" class="block py-2 px-4 rounded hover:bg-gray-700">
+                    <Link :href="route('admin.categories.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/categories')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
                         Kategori
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.orders.index')" :class="{'bg-gray-700': $page.url.startsWith('/admin/orders')}" class="block py-2 px-4 rounded hover:bg-gray-700">
+                    <Link :href="route('admin.orders.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/orders')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
                         Pesanan
                     </Link>
                 </li>
                 <li class="mb-2">
-                    <Link :href="route('admin.discounts.index')" :class="{'bg-gray-700': $page.url.startsWith('/admin/discounts')}" class="block py-2 px-4 rounded hover:bg-gray-700">
+                    <Link :href="route('admin.discounts.index')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/discounts')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
                         Diskon
                     </Link>
                 </li>

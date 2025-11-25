@@ -11,7 +11,7 @@
                         <p class="text-gray-600 mb-4">Dapatkan kupon eksklusif, pantau riwayat pesanan dan penjualan kamu dengan mudah. Tetap terhubung dengan kami dan selalu tahu perkembangan pembelian kamu, semua dari satu platform.</p>
                         <div class="flex space-x-4">
                             <button @click="showLoginModal = true" class="bg-[#E0E0E0] text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">Login</button>
-                            <button @click="showRegisterModal = true" class="bg-[#F3C0D0] text-white px-4 py-2 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">Daftar</button>
+                            <button @click="showRegisterModal = true" class="bg-[#F3C0D0] text-white px-4 py-2 rounded-md hover:bg-[#E9C4D0] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">Daftar</button>
                         </div>
                     </div>
                 </div>
