@@ -10,7 +10,7 @@
                     </svg>
                 </Link>
                 <button @click="toggleWishlist" class="bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" :class="isWishlisted ? 'text-red-500' : 'text-gray-800'" fill="currentColor" viewBox="0 0 24 24">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" :class="isWishlisted ? 'text-pink-900' : 'text-gray-800'" fill="currentColor" viewBox="0 0 24 24">
                         <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L12 8.343l3.172-3.171a4 4 0 115.656 5.656L12 19.657l-8.828-8.829a4 4 0 010-5.656z" clip-rule="evenodd" />
                     </svg>
                 </button>
