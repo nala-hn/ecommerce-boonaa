@@ -47,6 +47,9 @@
                     <div v-else-if="activeTab === 'wishlist'">
                         <WishlistTab />
                     </div>
+                    <div class="mt-12">
+                        <RecommendedForYou />
+                    </div>
                 </div>
             </div>
         </div>
@@ -66,6 +69,7 @@ import RegisterModal from '@/Components/Partials/RegisterModal.vue';
 import OrderList from '@/Components/Partials/OrderList.vue';
 import WishlistTab from '@/Components/Partials/WishlistTab.vue';
 import PreferenceModal from '@/Components/Partials/PreferenceModal.vue';
+import RecommendedForYou from '@/Components/Partials/RecommendedForYou.vue';
 
 const props = defineProps({
     categories: Array,

@@ -15,6 +15,7 @@ class UserPreference extends Model
         'preferred_styles',
         'favorite_clothing_types',
         'preferred_fit',
+        'preference_string',
     ];
 
     protected $casts = [

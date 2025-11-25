@@ -56,6 +56,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/complete', [UserProfileController::class, 'create'])->name('profile.complete');
     Route::post('/profile/complete', [UserProfileController::class, 'store'])->name('profile.store');
 
+    // Recommendations
+    Route::get('/recommendations/user', [ProductController::class, 'getUserRecommendations'])->name('recommendations.user');
+
     // Admin specific routes
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', function () {

@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('product_recommendations', function (Blueprint $table) {
+        Schema::create('user_product_recommendations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
-            $table->foreignId('recommended_product_id')->constrained('products')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_id')->constrained()->onDelete('cascade');
             $table->float('similarity_score');
             $table->timestamps();
-            $table->unique(['product_id', 'recommended_product_id']);
+
+            $table->unique(['user_id', 'product_id']);
         });
     }
 
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('product_recommendations');
+        Schema::dropIfExists('user_product_recommendations');
     }
 };

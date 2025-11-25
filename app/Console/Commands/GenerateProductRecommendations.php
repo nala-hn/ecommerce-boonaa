@@ -4,8 +4,8 @@ namespace App\Console\Commands;
 
 use App\Models\Product;
 use App\Models\ProductRecommendation;
+use App\Services\RecommendationService;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Http;
 
 class GenerateProductRecommendations extends Command
 {
@@ -26,7 +26,7 @@ class GenerateProductRecommendations extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(RecommendationService $recommendationService)
     {
         $this->info('Fetching products for recommendation generation...');
 
@@ -34,27 +34,19 @@ class GenerateProductRecommendations extends Command
 
         $productData = $products->map(function ($product) {
             return [
-                'id' => $product->id,
+                'id' => (string) $product->id, // Ensure ID is a string for the API
                 'description' => $product->description,
             ];
         })->toArray();
 
-        $recommendationServiceUrl = config('services.recommendation.url');
-
-        if (!$recommendationServiceUrl) {
-            $this->error('Recommendation service URL is not configured. Please set RECOMMENDATION_SERVICE_URL in your .env file.');
-            return Command::FAILURE;
-        }
-
         try {
-            $this->info('Sending product data to Python recommendation service...');
-            $response = Http::post($recommendationServiceUrl . '/train', [
-                'products' => $productData,
-            ]);
+            $this->info('Sending product data to the recommendation service...');
+            $recommendations = $recommendationService->getRecommendations($productData);
 
-            $response->throw(); // Throw an exception if a client or server error occurred.
-
-            $recommendations = $response->json('recommendations');
+            if (!$recommendations) {
+                $this->error('Failed to retrieve recommendations from the service.');
+                return Command::FAILURE;
+            }
 
             // Clear existing recommendations
             ProductRecommendation::truncate();
@@ -62,11 +54,17 @@ class GenerateProductRecommendations extends Command
             $this->info('Storing new recommendations...');
             foreach ($recommendations as $productRecommendation) {
                 foreach ($productRecommendation['similar_products'] as $similarProduct) {
-                    ProductRecommendation::create([
-                        'product_id' => $productRecommendation['product_id'],
-                        'recommended_product_id' => $similarProduct['id'],
-                        'similarity_score' => $similarProduct['score'],
-                    ]);
+                    // Find the product models to ensure foreign key constraints are met
+                    $originalProduct = Product::find($productRecommendation['product_id']);
+                    $recommendedProduct = Product::find($similarProduct['id']);
+
+                    if ($originalProduct && $recommendedProduct) {
+                        ProductRecommendation::create([
+                            'product_id' => $originalProduct->id,
+                            'recommended_product_id' => $recommendedProduct->id,
+                            'similarity_score' => $similarProduct['score'],
+                        ]);
+                    }
                 }
             }
 

@@ -213,4 +213,21 @@ class ProductController extends Controller
         $product->delete();
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil dihapus.');
     }
+
+    public function getUserRecommendations(Request $request)
+    {
+        $user = $request->user();
+
+        if (!$user) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        $recommendations = $user->productRecommendations()
+            ->with('product.images')
+            ->orderByDesc('similarity_score')
+            ->limit(10)
+            ->get();
+
+        return response()->json($recommendations);
+    }
 }

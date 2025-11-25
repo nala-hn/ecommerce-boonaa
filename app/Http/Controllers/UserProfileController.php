@@ -49,6 +49,22 @@ class UserProfileController extends Controller
             'shipping_postal_code' => $validatedData['shipping_postal_code'],
         ]);
 
+        // Generate preference string
+        $preferenceParts = [];
+        if (!empty($validatedData['preferred_styles'])) {
+            $preferenceParts[] = 'gaya ' . implode(', ', $validatedData['preferred_styles']);
+        }
+        if (!empty($validatedData['favorite_colors'])) {
+            $preferenceParts[] = 'dengan warna ' . implode(', ', $validatedData['favorite_colors']);
+        }
+        if (!empty($validatedData['favorite_clothing_types'])) {
+            $preferenceParts[] = 'menyukai ' . implode(', ', $validatedData['favorite_clothing_types']);
+        }
+        if (!empty($validatedData['preferred_fit'])) {
+            $preferenceParts[] = 'ukuran ' . $validatedData['preferred_fit'];
+        }
+        $preferenceString = implode(', ', $preferenceParts);
+
         UserPreference::updateOrCreate(
             ['user_id' => $user->id],
             [
@@ -56,6 +72,7 @@ class UserProfileController extends Controller
                 'preferred_styles' => $validatedData['preferred_styles'] ?? [],
                 'favorite_clothing_types' => $validatedData['favorite_clothing_types'] ?? [],
                 'preferred_fit' => $validatedData['preferred_fit'] ?? null,
+                'preference_string' => $preferenceString,
             ]
         );
 
