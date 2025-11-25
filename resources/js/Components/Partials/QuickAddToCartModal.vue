@@ -1,6 +1,7 @@
 <template>
     <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-screen-xl min-h-[calc(100vh-4rem)] mx-auto p-6 relative">
+        <div
+            class="bg-white rounded-lg shadow-xl w-full max-w-screen-lg min-h-[calc(100vh-4rem)] mx-auto p-6 relative flex flex-col">
             <button @click="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -9,48 +10,55 @@
 
             <h3 class="text-xl font-semibold mb-4">Tambah Ke Keranjang</h3>
 
-            <div v-if="product" class="flex items-center mb-4">
-                <img :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'" :alt="product.name" class="w-20 h-20 object-cover rounded-md mr-4">
-                <div>
-                    <p class="font-semibold text-lg">{{ product.name }}</p>
-                    <div class="mt-1">
-                        <span v-if="product.active_discount" class="text-gray-500 line-through mr-2">{{ formatCurrency(product.price) }}</span>
-                        <span class="font-bold text-gray-900">{{ formatCurrency(product.discounted_price) }}</span>
-                    </div>
-                    <p v-if="selectedVariant" class="text-sm text-gray-600 mt-1">Stok: {{ selectedVariant.stock }}</p>
-                </div>
-            </div>
+            <div class="flex flex-col flex-grow items-center justify-center">
+                <div v-if="product" class="flex items-center mb-4">
+                    <img :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'"
+                        :alt="product.name" class="w-100 h-100 object-cover rounded-md mr-4">
+                    <div>
+                        <p class="font-semibold text-xxl">{{ product.name }}</p>
+                        <div class="mt-1">
+                            <span v-if="product.active_discount" class="text-gray-500 line-through mr-2">{{
+                                formatCurrency(product.price) }}</span>
+                            <span class="font-bold text-gray-900">{{ formatCurrency(product.discounted_price) }}</span>
+                        </div>
+                        <p v-if="selectedVariant" class="text-sm text-gray-600 mt-1">Stok: {{ selectedVariant.stock }}
+                        </p>
+                        <p v-if="selectedVariant" class="text-sm text-gray-600 mt-1">color: {{ selectedVariant.color }}
+                        </p>
 
-            <div v-if="product && product.images && product.images.length > 1" class="mb-4">
-                <p class="font-semibold mb-2">Warna</p>
-                <div class="flex flex-wrap gap-2">
-                    <div v-for="image in product.images" :key="image.id" class="text-center">
-                        <button
-                            @click="selectVariant(image)"
-                            :disabled="image.stock === 0"
-                            :class="[
+                        <div class="flex items-center mb-6 mt-6">
+                            <button @click="decrementQuantity"
+                                class="px-3 py-1 border rounded rounded-full hover:bg-gray-100">-</button>
+                            <input type="text" :value="quantity"
+                                class="w-12 text-center border-t border-b outline-none border-none" readonly>
+                            <button @click="incrementQuantity"
+                                :disabled="quantity >= (selectedVariant ? selectedVariant.stock : 0)"
+                                class="px-3 py-1 border rounded rounded-full hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">+</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div v-if="product && product.images && product.images.length > 1" class="mb-4">
+                    <div class="flex flex-wrap gap-2">
+                        <div v-for="image in product.images" :key="image.id" class="text-center">
+                            <button @click="selectVariant(image)" :disabled="image.stock === 0" :class="[
                                 'w-12 h-12 rounded-md border-2 overflow-hidden',
                                 selectedVariant && selectedVariant.id === image.id ? 'border-indigo-500 ring-2 ring-indigo-500' : 'border-gray-300',
                                 image.stock === 0 ? 'opacity-50 cursor-not-allowed' : '',
                                 'focus:outline-none transition-all duration-200'
-                            ]"
-                            :title="`${image.color} - Stok: ${image.stock}`"
-                        >
-                            <img :src="image.path" :alt="image.color" class="w-full h-full object-cover">
-                        </button>
+                            ]" :title="`${image.color} - Stok: ${image.stock}`">
+                                <img :src="image.path" :alt="image.color" class="w-full h-full object-cover">
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="flex items-center justify-center mb-6">
-                <button @click="decrementQuantity" class="px-3 py-1 border rounded rounded-full hover:bg-gray-100">-</button>
-                <input type="text" :value="quantity" class="w-12 text-center border-t border-b outline-none border-none" readonly>
-                <button @click="incrementQuantity" :disabled="quantity >= (selectedVariant ? selectedVariant.stock : 0)" class="px-3 py-1 border rounded rounded-full hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">+</button>
+                <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0"
+                    class="w-full bg-gray-800 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambah Ke Keranjang' : 'Stok Habis' }}
+                </button>
             </div>
-
-            <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0" class="w-full bg-gray-800 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
-                {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambah Ke Keranjang' : 'Stok Habis' }}
-            </button>
         </div>
     </div>
 </template>
@@ -138,5 +146,4 @@ const formatCurrency = (value) => {
 };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>
