@@ -12,16 +12,25 @@ import AdminFooter from '@/Components/Admin/AdminFooter.vue';
 import Notification from '@/Components/Notification.vue';
 
 const showingNavigationDropdown = ref(false);
+const sidebarOpen = ref(false);
 </script>
 
 <template>
     <div>
         <div class="min-h-screen bg-gray-100 flex">
-            <AdminSidebar />
+            <AdminSidebar :isOpen="sidebarOpen" @toggle="sidebarOpen = !sidebarOpen" />
+
+            <!-- Overlay -->
+            <div v-if="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 bg-black opacity-50 z-10 md:hidden"></div>
 
             <div class="flex-1 flex flex-col">
                 <AdminHeader class="w-full">
                     <template #header>
+                        <button @click="sidebarOpen = !sidebarOpen" class="md:hidden">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                            </svg>
+                        </button>
                         <slot name="header" />
                     </template>
                 </AdminHeader>

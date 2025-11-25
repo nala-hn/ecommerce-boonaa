@@ -1,10 +1,20 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import BoonaaLogo from '@/assets/images/BOONAA_LOGO_MARK.jpg';
+
+defineProps({
+    isOpen: Boolean,
+});
 </script>
 
 <template>
-    <aside class="w-64 bg-gray-500 text-white p-4 min-h-screen">
+    <aside
+        :class="[
+            'w-64 bg-gray-500 text-white p-4 min-h-screen transition-transform transform',
+            isOpen ? 'translate-x-0' : '-translate-x-full',
+            'md:relative md:translate-x-0 fixed z-20'
+        ]"
+    >
         <div class="flex items-center justify-center mb-6">
             <Link :href="route('admin.dashboard')">
                 <img :src="BoonaaLogo" alt="Boonaa Logo" class="block h-16 w-auto rounded-full" />
