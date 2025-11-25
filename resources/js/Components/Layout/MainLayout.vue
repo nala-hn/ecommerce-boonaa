@@ -2,7 +2,7 @@
     <div class="min-h-screen flex flex-col">
         <Navbar @open-cart="cartStore.openSidebar()" :is-landing-page="isLandingPage" />
 
-        <main class="flex-grow pt-20" :key="page.url" :is-landing-page="isLandingPage">
+        <main class="flex-grow" :key="page.url" :is-landing-page="isLandingPage">
             <slot />
         </main>
 

@@ -97,7 +97,7 @@ const navClasses = computed(() => {
 
 const textClasses = computed(() => {
     if (props.isLandingPage && !scrolled.value) {
-        return 'text-white hover:text-gray-200,  pt-20';
+        return 'text-white hover:text-gray-200';
     }
     return 'text-gray-600 hover:text-gray-900';
 });
