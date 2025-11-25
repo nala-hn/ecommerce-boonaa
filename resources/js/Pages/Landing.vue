@@ -9,17 +9,17 @@
             <!-- New Drop Section -->
             <section id="new-arrivals" class="new-drop-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">New Drop</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    <ProductCard v-for="product in newDropProducts" :key="product.id" :product="product" />
-                </div>
+                <ProductCarousel>
+                    <ProductCard v-for="product in newDropProducts" :key="product.id" :product="product" class="w-72 flex-shrink-0" />
+                </ProductCarousel>
             </section>
 
             <!-- Best Sellers Section -->
             <section id="best-sellers" class="best-sellers-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">Best Sellers</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    <ProductCard v-for="product in bestSellerProducts" :key="product.id" :product="product" />
-                </div>
+                <ProductCarousel>
+                    <ProductCard v-for="product in bestSellerProducts" :key="product.id" :product="product" class="w-72 flex-shrink-0" />
+                </ProductCarousel>
             </section>
 
             <!-- Shop by Category Section -->
@@ -33,9 +33,9 @@
             <!-- All Products Section -->
             <section class="all-products-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">All Products</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    <ProductCard v-for="product in allProducts" :key="product.id" :product="product" />
-                </div>
+                <ProductCarousel>
+                    <ProductCard v-for="product in allProducts" :key="product.id" :product="product" class="w-72 flex-shrink-0" />
+                </ProductCarousel>
                 <div class="text-center mt-8">
                     <button class="bg-gray-200 text-gray-800 py-2 px-6 rounded-md hover:bg-gray-300 transition duration-300">
                         Tampilkan Semua
@@ -50,6 +50,7 @@
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import Carousel from '@/Components/UI/Carousel.vue';
 import ProductCard from '@/Components/UI/ProductCard.vue';
+import ProductCarousel from '@/Components/UI/ProductCarousel.vue';
 import CategoryCard from '@/Components/UI/CategoryCard.vue';
 import { ref, computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';

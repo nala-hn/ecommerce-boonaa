@@ -1,9 +1,9 @@
 <template>
     <div v-if="recommendations.length > 0">
         <h2 class="text-2xl font-bold mb-6 text-gray-800">Direkomendasikan untuk Anda</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-            <ProductCard v-for="recommendation in recommendations" :key="recommendation.product.id" :product="recommendation.product" />
-        </div>
+        <ProductCarousel>
+            <ProductCard v-for="recommendation in recommendations" :key="recommendation.product.id" :product="recommendation.product" class="w-72 flex-shrink-0" />
+        </ProductCarousel>
     </div>
 </template>
 
@@ -11,6 +11,7 @@
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import ProductCard from '@/Components/UI/ProductCard.vue';
+import ProductCarousel from '@/Components/UI/ProductCarousel.vue';
 
 const recommendations = ref([]);
 

@@ -3,9 +3,9 @@
         <div class="container mx-auto px-4 py-8">
             <h1 class="text-3xl font-bold text-center mb-8">Shop All Products</h1>
 
-            <div v-if="products.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                <ProductCard v-for="product in products" :key="product.id" :product="product" />
-            </div>
+            <ProductCarousel v-if="products.length > 0">
+                <ProductCard v-for="product in products" :key="product.id" :product="product" class="w-72 flex-shrink-0" />
+            </ProductCarousel>
             <div v-else class="text-center text-gray-500 text-xl">
                 No products found.
             </div>
@@ -18,6 +18,7 @@
 <script setup>
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import ProductCard from '@/Components/UI/ProductCard.vue';
+import ProductCarousel from '@/Components/UI/ProductCarousel.vue';
 
 const props = defineProps({
     products: {

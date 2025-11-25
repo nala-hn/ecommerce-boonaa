@@ -8,9 +8,9 @@
             <p class="mt-2 text-gray-500">Tambahkan produk favoritmu ke wishlist untuk menyimpannya nanti.</p>
         </div>
         <div v-else>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                <ProductCard v-for="item in wishlistItems" :key="item.id" :product="item.product" />
-            </div>
+            <ProductCarousel>
+                <ProductCard v-for="item in wishlistItems" :key="item.id" :product="item.product" class="w-72 flex-shrink-0" />
+            </ProductCarousel>
         </div>
     </div>
 </template>
@@ -18,6 +18,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import ProductCard from '@/Components/UI/ProductCard.vue';
+import ProductCarousel from '@/Components/UI/ProductCarousel.vue';
 import axios from 'axios';
 
 const wishlistItems = ref([]);

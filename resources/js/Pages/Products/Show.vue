@@ -37,9 +37,9 @@
             <!-- Recommendations -->
             <div v-if="recommendations && recommendations.length > 0" class="mt-16">
                 <h2 class="text-2xl font-bold mb-4">Rekomendasi Untuk Anda</h2>
-                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                    <ProductCard v-for="rec in recommendations" :key="rec.id" :product="rec" />
-                </div>
+                <ProductCarousel>
+                    <ProductCard v-for="rec in recommendations" :key="rec.id" :product="rec" class="w-72 flex-shrink-0" />
+                </ProductCarousel>
             </div>
         </div>
     </MainLayout>
@@ -49,6 +49,7 @@
 import { ref } from 'vue';
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import ProductCard from '@/Components/UI/ProductCard.vue';
+import ProductCarousel from '@/Components/UI/ProductCarousel.vue';
 import { useCartStore } from '@/Stores/cart';
 
 const props = defineProps({
