@@ -17,7 +17,7 @@ class OrderController extends Controller
      */
     public function index(Request $request)
     {
-        $orders = Order::with('user', 'orderProducts.product')->get();
+        $orders = Order::with('user', 'orderProducts.product')->paginate(10);
 
         if ($request->routeIs('admin.orders.index')) {
             return \Inertia\Inertia::render('Admin/Orders/Index', [

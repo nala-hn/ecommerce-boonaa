@@ -13,7 +13,7 @@ class CategoryController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = Category::all();
+        $categories = Category::paginate(10);
 
         if ($request->routeIs('admin.categories.index')) {
             return \Inertia\Inertia::render('Admin/Categories/Index', [

@@ -14,7 +14,7 @@ class DiscountController extends Controller
      */
     public function index(Request $request)
     {
-        $discounts = Discount::with('products')->get();
+        $discounts = Discount::with('products')->paginate(10);
         $products = Product::all();
 
         if ($request->routeIs('admin.discounts.index')) {

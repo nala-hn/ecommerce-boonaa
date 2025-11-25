@@ -96,7 +96,7 @@ class ProductController extends Controller
             }
         }
 
-        $products = $query->paginate(9)->withQueryString();
+        $products = $query->paginate(10)->withQueryString();
         
         $categories = Category::all();
         $availableColors = ProductImage::whereNotNull('color')->distinct()->pluck('color');
