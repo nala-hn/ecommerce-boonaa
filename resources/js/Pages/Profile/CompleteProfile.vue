@@ -60,10 +60,16 @@
 
                     <!-- Preferensi Gaya -->
                     <section>
-                        <h2 class="text-xl font-semibold mb-6 border-b pb-3 text-gray-700">Preferensi Gaya Anda</h2>
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-3 text-gray-700">Preferensi Gaya Anda</h2>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                            <div class="bg-pink-800 h-2.5 rounded-full"
+                                :style="{ width: (currentStep / totalSteps * 100) + '%' }"></div>
+                        </div>
+
                         <div class="space-y-6">
-                            <!-- Warna Favorit -->
-                            <div>
+                            <div v-if="currentStep === 1">
                                 <InputLabel value="Warna Favorit (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
                                     <label v-for="color in preferenceOptions.colors" :key="color.value"
@@ -75,8 +81,7 @@
                                 </div>
                             </div>
 
-                            <!-- Style yang Disukai -->
-                            <div>
+                            <div v-if="currentStep === 2">
                                 <InputLabel value="Style yang Disukai (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
                                     <label v-for="style in preferenceOptions.styles" :key="style.value"
@@ -88,8 +93,7 @@
                                 </div>
                             </div>
 
-                            <!-- Jenis Pakaian Favorit -->
-                            <div>
+                            <div v-if="currentStep === 3">
                                 <InputLabel value="Jenis Pakaian Favorit (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
                                     <label v-for="clothing in preferenceOptions.clothingTypes" :key="clothing.value"
@@ -102,8 +106,7 @@
                                 </div>
                             </div>
 
-                            <!-- Ukuran / Fit -->
-                            <div>
+                            <div v-if="currentStep === 4">
                                 <InputLabel value="Ukuran / Fit yang Disukai" />
                                 <div class="flex flex-wrap gap-4 mt-2">
                                     <label v-for="fit in preferenceOptions.fits" :key="fit.value"
@@ -115,9 +118,21 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Wizard Navigation -->
+                        <div class="mt-8 flex justify-between">
+                            <SecondaryButton @click="prevStep" v-if="currentStep > 1">
+                                Kembali
+                            </SecondaryButton>
+                            <div v-else></div> 
+
+                            <PrimaryButton @click="nextStep" v-if="currentStep < totalSteps">
+                                Berikutnya
+                            </PrimaryButton>
+                        </div>
                     </section>
 
-                    <div class="mt-10 flex justify-end">
+                    <div class="mt-10 flex justify-end" v-if="currentStep === totalSteps">
                         <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                             Simpan Profil & Lanjutkan
                         </PrimaryButton>
@@ -130,12 +145,29 @@
 
 <script setup>
 import { useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import completeProfileImage from '@/assets/images/Completed-amico.png';
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
+
+const currentStep = ref(1);
+const totalSteps = 4;
+
+const nextStep = () => {
+    if (currentStep.value < totalSteps) {
+        currentStep.value++;
+    }
+};
+
+const prevStep = () => {
+    if (currentStep.value > 1) {
+        currentStep.value--;
+    }
+};
 
 const form = useForm({
     phone: '',
