@@ -1,16 +1,16 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
+import BoonaaLogo from '@/assets/images/BOONAA_LOGO_MARK.jpg';
 </script>
 
 <template>
     <aside class="w-64 bg-gray-500 text-white p-4 min-h-screen">
         <div class="flex items-center justify-center mb-6">
             <Link :href="route('admin.dashboard')">
-                <ApplicationLogo class="block h-9 w-auto fill-current text-gray-200" />
+                <img :src="BoonaaLogo" alt="Boonaa Logo" class="block h-16 w-auto rounded-full" />
             </Link>
         </div>
-        <nav>
+        <nav class="pt-6">
             <ul>
                 <li class="mb-2">
                     <Link :href="route('admin.dashboard')" :class="{'bg-[#E9C4D0]': $page.url.startsWith('/admin/dashboard')}" class="block py-2 px-4 rounded hover:bg-[#E9C4D0]">
