@@ -41,6 +41,10 @@ const handleEdit = (item) => {
 const handleDelete = (item) => {
     emit('delete', item);
 };
+
+const getNestedProperty = (obj, path) => {
+    return path.split('.').reduce((acc, part) => acc && acc[part], obj);
+};
 </script>
 
 <template>
@@ -68,7 +72,7 @@ const handleDelete = (item) => {
                     <td v-for="column in columns" :key="column.key" class="px-6 py-4 whitespace-nowrap">
                         <div class="text-sm text-gray-900">
                             <slot :name="`cell(${column.key})`" :item="item">
-                                {{ item[column.key] }}
+                                {{ getNestedProperty(item, column.key) }}
                             </slot>
                         </div>
                     </td>

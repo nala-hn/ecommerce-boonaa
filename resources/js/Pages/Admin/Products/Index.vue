@@ -28,7 +28,7 @@ const columns = [
     { key: 'name', label: 'Nama Produk' },
     { key: 'price', label: 'Harga' },
     { key: 'images_sum_stock', label: 'Stok' },
-    { key: 'category.name', label: 'Kategori' },
+    { key: 'category', label: 'Kategori' },
 ];
 
 const openCreateProductModal = () => {
@@ -123,6 +123,9 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
                                 <img v-if="item.images && item.images.length > 0" :src="item.images[0].path"
                                     alt="Product Image" class="h-10 w-10 object-cover rounded-full">
                                 <span v-else class="text-sm text-gray-500">No Image</span>
+                            </template>
+                            <template #cell(category)="{ item }">
+                                {{ item.category ? item.category.name : 'N/A' }}
                             </template>
                         </ReusableTable>
                     </div>
