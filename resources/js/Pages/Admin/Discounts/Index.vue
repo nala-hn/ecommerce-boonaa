@@ -4,15 +4,25 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import Modal from '@/Components/Modal.vue';
 import DiscountForm from '@/Components/Admin/DiscountForm.vue';
+import ReusableTable from '@/Components/Admin/ReusableTable.vue';
 
 const props = defineProps({
-    discounts: Array,
+    discounts: Object,
     products: Array,
 });
 
-const deleteDiscount = (id) => {
+const columns = [
+    { key: 'code', label: 'Kode' },
+    { key: 'type', label: 'Tipe' },
+    { key: 'discount_value', label: 'Nilai' },
+    { key: 'valid_from', label: 'Berlaku Dari' },
+    { key: 'valid_to', label: 'Berlaku Hingga' },
+    { key: 'products', label: 'Produk Terkait' },
+];
+
+const deleteDiscount = (discount) => {
     if (confirm('Apakah Anda yakin ingin menghapus diskon ini?')) {
-        router.delete(route('admin.discounts.destroy', id), {
+        router.delete(route('admin.discounts.destroy', discount.id), {
             onSuccess: () => {
                 router.reload({ only: ['discounts'] });
             },
@@ -67,66 +77,23 @@ const handleFormSubmission = () => {
                             </button>
                         </div>
 
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Kode
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Tipe
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Nilai
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Berlaku Dari
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Berlaku Hingga
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Produk Terkait
-                                    </th>
-                                    <th scope="col" class="relative px-6 py-3">
-                                        <span class="sr-only">Aksi</span>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
-                                <tr v-for="discount in discounts" :key="discount.id">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm font-medium text-gray-900">{{ discount.code }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ discount.type }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ discount.discount_value }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ new Date(discount.valid_from).toLocaleDateString() }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ new Date(discount.valid_to).toLocaleDateString() }}</div>
-                                    </td>
-                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">
-                                            <span v-if="discount.products.length > 0">
-                                                {{ discount.products.map(p => p.name).join(', ') }}
-                                            </span>
-                                            <span v-else>
-                                                Semua Produk
-                                            </span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                        <button @click="openEditDiscountModal(discount)" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
-                                        <button @click="deleteDiscount(discount.id)" class="text-red-600 hover:text-red-900">Hapus</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <ReusableTable :items="discounts" :columns="columns" @edit="openEditDiscountModal"
+                            @delete="deleteDiscount">
+                            <template #cell(valid_from)="{ item }">
+                                {{ new Date(item.valid_from).toLocaleDateString() }}
+                            </template>
+                            <template #cell(valid_to)="{ item }">
+                                {{ new Date(item.valid_to).toLocaleDateString() }}
+                            </template>
+                            <template #cell(products)="{ item }">
+                                <span v-if="item.products.length > 0">
+                                    {{ item.products.map(p => p.name).join(', ') }}
+                                </span>
+                                <span v-else>
+                                    Semua Produk
+                                </span>
+                            </template>
+                        </ReusableTable>
                     </div>
                 </div>
             </div>

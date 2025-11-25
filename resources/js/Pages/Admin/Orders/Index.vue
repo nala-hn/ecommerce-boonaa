@@ -4,10 +4,19 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import Modal from '@/Components/Modal.vue';
 import OrderDetailModal from '@/Components/Admin/OrderDetailModal.vue';
+import ReusableTable from '@/Components/Admin/ReusableTable.vue';
 
 const props = defineProps({
-    orders: Array,
+    orders: Object,
 });
+
+const columns = [
+    { key: 'id', label: 'ID Pesanan' },
+    { key: 'user.name', label: 'Pelanggan' },
+    { key: 'total_amount', label: 'Total' },
+    { key: 'status', label: 'Status' },
+    { key: 'created_at', label: 'Tanggal Pesanan' },
+];
 
 const showOrderDetailModal = ref(false);
 const orderToView = ref(null);
@@ -41,52 +50,17 @@ const handleStatusUpdated = () => {
                     <div class="p-6 text-gray-900">
                         <h3 class="text-lg font-medium text-gray-900 mb-4">Daftar Pesanan</h3>
 
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        ID Pesanan
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Pelanggan
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Total
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Status
-                                    </th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Tanggal Pesanan
-                                    </th>
-                                    <th scope="col" class="relative px-6 py-3">
-                                        <span class="sr-only">Aksi</span>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
-                                <tr v-for="order in orders" :key="order.id">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm font-medium text-gray-900">{{ order.id }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ order.user ? order.user.name : 'N/A' }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ order.total_amount }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ order.status }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ new Date(order.created_at).toLocaleDateString() }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                        <button @click="openOrderDetailModal(order)" class="text-indigo-600 hover:text-indigo-900">Lihat Detail</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <ReusableTable :items="orders" :columns="columns" :actions="['view']">
+                            <template #cell(created_at)="{ item }">
+                                {{ new Date(item.created_at).toLocaleDateString() }}
+                            </template>
+                            <template #actions="{ item }">
+                                <button @click="openOrderDetailModal(item)"
+                                    class="text-indigo-600 hover:text-indigo-900">
+                                    Lihat Detail
+                                </button>
+                            </template>
+                        </ReusableTable>
                     </div>
                 </div>
             </div>

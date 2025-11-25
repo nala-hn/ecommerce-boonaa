@@ -5,6 +5,7 @@ import { watch, ref } from 'vue';
 import Modal from '@/Components/Modal.vue';
 import ProductForm from '@/Components/Admin/ProductForm.vue';
 import ConfirmationModal from '@/Components/ConfirmationModal.vue';
+import ReusableTable from '@/Components/Admin/ReusableTable.vue';
 
 const props = defineProps({
     products: Object,
@@ -21,6 +22,14 @@ const productToEdit = ref(null);
 
 const showDeleteModal = ref(false);
 const productToDelete = ref(null);
+
+const columns = [
+    { key: 'images', label: 'Gambar' },
+    { key: 'name', label: 'Nama Produk' },
+    { key: 'price', label: 'Harga' },
+    { key: 'images_sum_stock', label: 'Stok' },
+    { key: 'category.name', label: 'Kategori' },
+];
 
 const openCreateProductModal = () => {
     isEditMode.value = false;
@@ -108,65 +117,14 @@ watch([search, categoryFilter], ([newSearch, newCategoryFilter]) => {
                             </select>
                         </div>
 
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Gambar
-                                    </th>
-                                    <th scope="col"
-                                        class="w-[150px] px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Nama Produk
-                                    </th>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Harga
-                                    </th>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Stok
-                                    </th>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Kategori
-                                    </th>
-                                    <th scope="col" class="relative px-6 py-3">
-                                        <span class="sr-only">Aksi</span>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
-                                <tr v-for="product in products.data" :key="product.id">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <img v-if="product.images && product.images.length > 0"
-                                            :src="product.images[0].path" alt="Product Image"
-                                            class="h-10 w-10 object-cover rounded-full">
-                                        <span v-else class="text-sm text-gray-500">No Image</span>
-                                    </td>
-                                    <td class="w-[150px] px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm font-medium text-gray-900">{{ product.name }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ product.price }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ product.images_sum_stock }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ product.category ? product.category.name :
-                                            'N/A'
-                                            }}</div>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                        <button @click="openEditProductModal(product)"
-                                            class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
-                                        <button @click="openDeleteConfirmationModal(product)"
-                                            class="text-red-600 hover:text-red-900">Hapus</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <ReusableTable :items="products" :columns="columns" @edit="openEditProductModal"
+                            @delete="openDeleteConfirmationModal">
+                            <template #cell(images)="{ item }">
+                                <img v-if="item.images && item.images.length > 0" :src="item.images[0].path"
+                                    alt="Product Image" class="h-10 w-10 object-cover rounded-full">
+                                <span v-else class="text-sm text-gray-500">No Image</span>
+                            </template>
+                        </ReusableTable>
                     </div>
                 </div>
             </div>
