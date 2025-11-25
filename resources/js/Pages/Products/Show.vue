@@ -28,7 +28,7 @@
                         <span class="ml-4 text-gray-600">Stok: {{ selectedVariant ? selectedVariant.stock : 0 }}</span>
                     </div>
 
-                    <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0" class="w-full bg-pink-800 text-white py-3 px-6 rounded-md hover:bg-[#E9C4D0] transition duration-300 disabled:opacity-50">
+                    <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0" class="w-full bg-pink-800 text-white py-3 px-6 rounded-md hover:bg-pink-900 transition duration-300 disabled:opacity-50">
                         {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambahkan ke Keranjang' : 'Stok Habis' }}
                     </button>
                 </div>

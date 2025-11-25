@@ -60,15 +60,15 @@
                 <div class="mt-4">
                     <InputLabel value="Ulang Tahun Saya (opsional)" />
                     <div class="flex space-x-2 mt-1">
-                        <select v-model="form.birth_date.day" class="border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm w-1/3">
+                        <select v-model="form.birth_date.day" class="border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm w-1/3">
                             <option value="">Tanggal</option>
                             <option v-for="day in 31" :key="day" :value="day">{{ day }}</option>
                         </select>
-                        <select v-model="form.birth_date.month" class="border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm w-1/3">
+                        <select v-model="form.birth_date.month" class="border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm w-1/3">
                             <option value="">Bulan</option>
                             <option v-for="(month, index) in months" :key="index" :value="index + 1">{{ month }}</option>
                         </select>
-                        <select v-model="form.birth_date.year" class="border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm w-1/3">
+                        <select v-model="form.birth_date.year" class="border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm w-1/3">
                             <option value="">Tahun</option>
                             <option v-for="year in years" :key="year" :value="year">{{ year }}</option>
                         </select>

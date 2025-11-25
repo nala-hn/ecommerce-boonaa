@@ -33,7 +33,7 @@
             <button
                 @click="handleBuyClick"
                 :disabled="product.total_stock === 0"
-                class="w-full bg-pink-800 text-white py-2 px-4 rounded-md hover:bg-[#E9C4D0] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="w-full bg-pink-800 text-white py-2 px-4 rounded-md hover:bg-pink-900 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {{ product.total_stock > 0 ? 'Beli' : 'Stok Habis' }}
             </button>

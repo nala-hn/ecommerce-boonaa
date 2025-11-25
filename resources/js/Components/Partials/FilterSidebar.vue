@@ -40,7 +40,7 @@
             </div>
         </div>
         
-        <button @click="resetFilters" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-600 hover:bg-[#E9C4D0]">
+        <button @click="resetFilters" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-pink-800 hover:bg-pink-900">
             Reset Filters
         </button>
 

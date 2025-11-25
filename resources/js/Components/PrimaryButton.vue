@@ -1,6 +1,6 @@
 <template>
     <button
-        class="inline-flex items-center rounded-md border border-transparent bg-pink-800 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition duration-150 ease-in-out hover:bg-[#E9C4D0] focus:bg-[#E9C4D0] focus:outline-none focus:ring-2 focus:ring-[#F3C0D0] focus:ring-offset-2 active:bg-gray-900"
+        class="inline-flex items-center rounded-md border border-transparent bg-pink-800 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition duration-150 ease-in-out hover:bg-pink-900 focus:bg-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-800 focus:ring-offset-2 active:bg-gray-900"
     >
         <slot />
     </button>

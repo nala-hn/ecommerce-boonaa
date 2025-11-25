@@ -11,7 +11,7 @@
                         <p class="text-gray-600 mb-4">Dapatkan kupon eksklusif, pantau riwayat pesanan dan penjualan kamu dengan mudah. Tetap terhubung dengan kami dan selalu tahu perkembangan pembelian kamu, semua dari satu platform.</p>
                         <div class="flex space-x-4">
                             <button @click="showLoginModal = true" class="bg-[#E0E0E0] text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">Login</button>
-                            <button @click="showRegisterModal = true" class="bg-pink-800 text-white px-4 py-2 rounded-md hover:bg-[#E9C4D0] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">Daftar</button>
+                            <button @click="showRegisterModal = true" class="bg-pink-800 text-white px-4 py-2 rounded-md hover:bg-pink-900 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">Daftar</button>
                         </div>
                     </div>
                 </div>
@@ -33,7 +33,7 @@
 
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-lg font-semibold">Order Saya (0)</h3>
-                        <select class="border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm text-sm">
+                        <select class="border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm text-sm">
                             <option>Semua status</option>
                             <option>Pending</option>
                             <option>Completed</option>

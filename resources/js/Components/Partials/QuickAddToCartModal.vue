@@ -46,7 +46,7 @@
                         <div v-for="image in product.images" :key="image.id" class="text-center">
                             <button @click="selectVariant(image)" :disabled="image.stock === 0" :style="pickerSize" :class="[
                                 'rounded-md border-2 overflow-hidden',
-                                selectedVariant && selectedVariant.id === image.id ? 'border-[#F3C0D0] ring-2 ring-[#F3C0D0]' : 'border-gray-300',
+                                selectedVariant && selectedVariant.id === image.id ? 'border-pink-800 ring-2 ring-pink-800' : 'border-gray-300',
                                 image.stock === 0 ? 'opacity-50 cursor-not-allowed' : '',
                                 'focus:outline-none transition-all duration-200'
                             ]" :title="`${image.color} - Stok: ${image.stock}`">
@@ -57,7 +57,7 @@
                 </div>
 
                 <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0"
-                    class="w-full bg-pink-800 text-white py-2 px-4 mb-4 rounded-md hover:bg-[#E9C4D0] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="w-full bg-pink-800 text-white py-2 px-4 mb-4 rounded-md hover:bg-pink-900 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                     {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambah Ke Keranjang' : 'Stok Habis' }}
                 </button>
             </div>

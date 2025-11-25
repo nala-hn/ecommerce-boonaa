@@ -17,7 +17,7 @@
                             </div>
                             <div class="md:col-span-2">
                                 <InputLabel for="shipping_address" value="Alamat Lengkap" required />
-                                <textarea id="shipping_address" v-model="form.shipping_address" rows="3" class="mt-1 block w-full border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm" required></textarea>
+                                <textarea id="shipping_address" v-model="form.shipping_address" rows="3" class="mt-1 block w-full border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm" required></textarea>
                                 <InputError class="mt-2" :message="form.errors.shipping_address" />
                             </div>
                             <div>
@@ -52,7 +52,7 @@
                                 <InputLabel value="Warna Favorit (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
                                     <label v-for="color in preferenceOptions.colors" :key="color.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="checkbox" :value="color.value" v-model="form.favorite_colors" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-[#F3C0D0]">
+                                        <input type="checkbox" :value="color.value" v-model="form.favorite_colors" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-pink-800">
                                         <span>{{ color.label }}</span>
                                     </label>
                                 </div>
@@ -63,7 +63,7 @@
                                 <InputLabel value="Style yang Disukai (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
                                     <label v-for="style in preferenceOptions.styles" :key="style.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="checkbox" :value="style.value" v-model="form.preferred_styles" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-[#F3C0D0]">
+                                        <input type="checkbox" :value="style.value" v-model="form.preferred_styles" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-pink-800">
                                         <span>{{ style.label }}</span>
                                     </label>
                                 </div>
@@ -74,7 +74,7 @@
                                 <InputLabel value="Jenis Pakaian Favorit (Pilih beberapa)" />
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
                                     <label v-for="clothing in preferenceOptions.clothingTypes" :key="clothing.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="checkbox" :value="clothing.value" v-model="form.favorite_clothing_types" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-[#F3C0D0]">
+                                        <input type="checkbox" :value="clothing.value" v-model="form.favorite_clothing_types" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-pink-800">
                                         <span>{{ clothing.label }}</span>
                                     </label>
                                 </div>
@@ -85,7 +85,7 @@
                                 <InputLabel value="Ukuran / Fit yang Disukai" />
                                 <div class="flex flex-wrap gap-4 mt-2">
                                     <label v-for="fit in preferenceOptions.fits" :key="fit.value" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer">
-                                        <input type="radio" :value="fit.value" v-model="form.preferred_fit" class="text-indigo-600 focus:ring-[#F3C0D0]">
+                                        <input type="radio" :value="fit.value" v-model="form.preferred_fit" class="text-indigo-600 focus:ring-pink-800">
                                         <span>{{ fit.label }}</span>
                                     </label>
                                 </div>

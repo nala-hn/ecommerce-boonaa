@@ -11,7 +11,7 @@
                 <input
                     type="text"
                     placeholder="Search for products..."
-                    class="w-full text-2xl border-0 focus:ring-0 focus:border-[#F3C0D0] py-4"
+                    class="w-full text-2xl border-0 focus:ring-0 focus:border-pink-800 py-4"
                     v-model="searchQuery"
                     @keyup.enter="performSearch"
                     ref="searchInput"

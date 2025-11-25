@@ -65,7 +65,7 @@ const cancelForm = () => {
             <InputLabel for="description" value="Deskripsi" />
             <textarea
                 id="description"
-                class="mt-1 block w-full border-gray-300 focus:border-[#F3C0D0] focus:ring-[#F3C0D0] rounded-md shadow-sm"
+                class="mt-1 block w-full border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm"
                 v-model="form.description"
             ></textarea>
             <InputError class="mt-2" :message="form.errors.description" />

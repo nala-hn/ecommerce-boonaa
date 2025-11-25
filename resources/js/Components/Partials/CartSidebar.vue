@@ -32,7 +32,7 @@
                 <span class="font-semibold text-lg">Total:</span>
                 <span class="font-bold text-lg">{{ formatCurrency(cartStore.cartTotal) }}</span>
             </div>
-            <button @click="checkout" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-[#EFBFCF] transition duration-300">
+            <button @click="checkout" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-pink-900 transition duration-300">
                 Checkout
             </button>
         </div>

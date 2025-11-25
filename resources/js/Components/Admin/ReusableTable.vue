@@ -109,7 +109,7 @@ const getNestedProperty = (obj, path) => {
             <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
                 <template v-for="(link, index) in links" :key="index">
                     <component :is="link.url ? Link : 'div'" :href="link.url"
-                        :class="['relative inline-flex items-center px-4 py-2 border text-sm font-medium', { 'bg-indigo-50 border-[#F3C0D0] text-indigo-600': link.active, 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50': !link.active && link.url, 'bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed': !link.url }]"
+                        :class="['relative inline-flex items-center px-4 py-2 border text-sm font-medium', { 'bg-indigo-50 border-pink-800 text-indigo-600': link.active, 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50': !link.active && link.url, 'bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed': !link.url }]"
                         v-html="link.label">
                     </component>
                 </template>

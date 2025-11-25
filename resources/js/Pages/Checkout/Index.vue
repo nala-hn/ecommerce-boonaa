@@ -123,7 +123,7 @@
                             
                             <div class="mb-8 p-6 bg-white rounded-lg shadow-md">
                                 <div class="flex items-start mb-4">
-                                    <input id="confirm-data" type="checkbox" v-model="agreements.dataCorrect" class="h-4 w-4 text-pink-800 border-gray-300 rounded mt-1">
+                                    <input id="confirm-data" type="checkbox" v-model="agreements.dataCorrect" class="h-4 w-4 text-pink-800 border-gray-300 ring-pink-800 rounded mt-1">
                                     <label for="confirm-data" class="ml-2 block text-sm text-gray-900">Data yang saya masukkan sudah benar.</label>
                                 </div>
                                 <div class="flex items-start">
@@ -132,7 +132,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" :disabled="!isFormValid" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-[#EFBFCF] transition duration-300 disabled:bg-gray-400">
+                            <button type="submit" :disabled="!isFormValid" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-pink-900 transition duration-300 disabled:bg-gray-400">
                                 Buat Pesanan
                             </button>
                         </div>
