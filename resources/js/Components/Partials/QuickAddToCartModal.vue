@@ -1,7 +1,7 @@
 <template>
     <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
         <div
-            class="bg-white rounded-lg shadow-xl w-full max-w-screen-lg min-h-[calc(100vh-4rem)] mx-auto p-6 relative flex flex-col">
+            class="bg-white rounded-lg shadow-xl w-full max-w-screen-lg min-h-[calc(100vh-4rem)] mx-auto p-6 relative flex flex-col px-16 mx-20">
             <button @click="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -10,9 +10,9 @@
 
             <h3 class="text-xl font-semibold mb-4">Tambah Ke Keranjang</h3>
 
-            <div class="flex flex-col flex-grow items-center justify-center">
+            <div class="flex flex-col flex-grow items-center justify-center mb-6">
                 <div v-if="product" class="flex items-center mb-4">
-                    <img :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'"
+                    <img ref="mainImageRef" @load="updatePickerSize" :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'"
                         :alt="product.name" class="w-100 h-100 object-cover rounded-md mr-4">
                     <div>
                         <p class="font-semibold text-xxl">{{ product.name }}</p>
@@ -39,11 +39,11 @@
                     </div>
                 </div>
 
-                <div v-if="product && product.images && product.images.length > 1" class="mb-4">
+                <div v-if="product && product.images && product.images.length > 1" class="mb-12 mt-12">
                     <div class="flex flex-wrap gap-2">
                         <div v-for="image in product.images" :key="image.id" class="text-center">
-                            <button @click="selectVariant(image)" :disabled="image.stock === 0" :class="[
-                                'w-12 h-12 rounded-md border-2 overflow-hidden',
+                            <button @click="selectVariant(image)" :disabled="image.stock === 0" :style="pickerSize" :class="[
+                                'rounded-md border-2 overflow-hidden',
                                 selectedVariant && selectedVariant.id === image.id ? 'border-indigo-500 ring-2 ring-indigo-500' : 'border-gray-300',
                                 image.stock === 0 ? 'opacity-50 cursor-not-allowed' : '',
                                 'focus:outline-none transition-all duration-200'
@@ -64,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed, inject } from 'vue';
+import { ref, watch, computed, inject, nextTick } from 'vue';
 
 const props = defineProps({
     show: {
@@ -81,6 +81,21 @@ const emit = defineEmits(['close', 'add-to-cart']);
 
 const quantity = ref(1);
 const selectedVariant = ref(null);
+const mainImageRef = ref(null);
+const pickerSize = ref({ width: '48px', height: '48px' });
+
+const updatePickerSize = async () => {
+    await nextTick();
+    if (mainImageRef.value) {
+        const mainImageWidth = mainImageRef.value.clientWidth;
+        const newSize = mainImageWidth * 0.4;
+        pickerSize.value = {
+            width: `${newSize}px`,
+            height: `${newSize}px`,
+        };
+    }
+};
+
 const selectVariant = (image) => {
     if (image.stock > 0) {
         selectedVariant.value = image;
@@ -106,8 +121,13 @@ watch(() => props.show, (newVal) => {
         } else {
             selectedVariant.value = null;
         }
+        updatePickerSize();
     }
 });
+
+watch(() => props.product, () => {
+    updatePickerSize();
+}, { deep: true });
 
 const incrementQuantity = () => {
     if (selectedVariant.value && quantity.value < selectedVariant.value.stock) {
