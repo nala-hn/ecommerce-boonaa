@@ -22,6 +22,9 @@
             @close="cartStore.closeSidebar()"
             @checkout="handleCheckout"
         />
+
+        <!-- Global Notification -->
+        <Notification />
     </div>
 </template>
 
@@ -33,6 +36,7 @@ import Navbar from '@/Components/Layout/Navbar.vue';
 import Footer from '@/Components/Layout/Footer.vue';
 import QuickAddToCartModal from '@/Components/Partials/QuickAddToCartModal.vue';
 import CartSidebar from '@/Components/Partials/CartSidebar.vue';
+import Notification from '@/Components/Notification.vue';
 
 const cartStore = useCartStore();
 const page = usePage();

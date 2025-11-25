@@ -40,12 +40,9 @@
 </template>
 
 <script setup>
-import { inject, ref } from 'vue';
+import { inject } from 'vue';
 import { Link, usePage, router } from '@inertiajs/vue3';
 import axios from 'axios';
-
-const showNotification = ref(false);
-const notificationMessage = ref('');
 
 const page = usePage();
 const props = defineProps({
@@ -76,17 +73,17 @@ const addToWishlist = async () => {
         return;
     }
     try {
-        await axios.post(route('wishlist.store'), {
+        const response = await axios.post(route('wishlist.store'), {
             product_id: props.product.id,
         });
-        notificationMessage.value = 'Produk ditambahkan ke wishlist!';
-        showNotification.value = true;
-        setTimeout(() => showNotification.value = false, 3000);
+
+        if (response.data.success) {
+            page.props.flash.success = 'Produk ditambahkan ke wishlist!';
+        } else {
+            page.props.flash.error = 'Gagal menambahkan ke wishlist.';
+        }
     } catch (error) {
-        console.error("Gagal menambahkan ke wishlist:", error);
-        notificationMessage.value = 'Gagal menambahkan ke wishlist.';
-        showNotification.value = true;
-        setTimeout(() => showNotification.value = false, 3000);
+        page.props.flash.error = 'Terjadi kesalahan saat menambahkan ke wishlist.';
     }
 };
 

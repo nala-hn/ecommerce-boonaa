@@ -38,7 +38,11 @@ class WishlistController extends Controller
         $user = Auth::user();
         $wishlist = $user->wishlists()->firstOrCreate($validated);
 
-        return response()->json($wishlist->load('product'), 201);
+        if ($wishlist->wasRecentlyCreated) {
+            return response()->json(['success' => 'Produk berhasil ditambahkan ke wishlist.'], 201);
+        } else {
+            return response()->json(['success' => 'Produk ini sudah ada di wishlist.'], 200);
+        }
     }
 
     /**
