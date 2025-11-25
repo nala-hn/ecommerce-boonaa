@@ -22,7 +22,7 @@ class ProductSeeder extends Seeder
         if ($categoryPakaianWanita) {
             $product1 = Product::create([
                 'category_id' => $categoryPakaianWanita->id,
-                'name' => 'Oclo Oneida Cardi Knit Rajut Sweater',
+                'name' => 'Boonaa Oneida Cardi Knit Rajut Sweater',
                 'description' => 'Sweater rajut nyaman dengan desain modern.',
                 'price' => 120000.00,
             ]);
@@ -35,7 +35,7 @@ class ProductSeeder extends Seeder
 
             $product2 = Product::create([
                 'category_id' => $categoryPakaianWanita->id,
-                'name' => 'Oclo Verga Vest Basic Casual Atasan',
+                'name' => 'Boonaa Verga Vest Basic Casual Atasan',
                 'description' => 'Vest basic casual yang cocok untuk gaya sehari-hari.',
                 'price' => 90000.00,
             ]);
@@ -48,7 +48,7 @@ class ProductSeeder extends Seeder
 
             $product3 = Product::create([
                 'category_id' => $categoryPakaianWanita->id,
-                'name' => 'Oclo Zianna Blouse Basic Casual',
+                'name' => 'Boonaa Zianna Blouse Basic Casual',
                 'description' => 'Blouse casual dengan bahan lembut dan nyaman.',
                 'price' => 135000.00,
             ]);

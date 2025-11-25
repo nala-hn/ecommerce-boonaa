@@ -1,7 +1,7 @@
 <template>
     <nav :class="navClasses">
         <div class="container mx-auto flex h-full justify-between my-auto items-center">
-            <div class="text-lg font-bold" :class="textClasses">Oclo</div>
+            <div class="text-lg font-bold" :class="textClasses">Boonaa</div>
             <div class="flex items-center space-x-4">
                 <Link :href="route('products.index')" :class="textClasses">Shop All</Link>
                 <Link :href="route('products.index', { sort: 'newest' })" :class="textClasses">New Arrivals</Link>

@@ -32,8 +32,8 @@
             </div>
         </div>
         <div class="text-center mt-8 border-t border-gray-700 pt-4">
-            <div class="text-lg font-bold mb-2">Oclo</div>
-            <div class="text-md">&copy; Oclo Official 2024. All rights reserved.</div>
+            <div class="text-lg font-bold mb-2">Boonaa</div>
+            <div class="text-md">&copy; Boonaa Official 2024. All rights reserved.</div>
         </div>
     </footer>
 </template>
