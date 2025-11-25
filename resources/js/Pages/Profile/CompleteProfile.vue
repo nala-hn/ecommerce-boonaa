@@ -2,14 +2,15 @@
     <MainLayout>
         <div class="container mx-auto px-4 py-12">
             <div class="max-w-3xl mx-auto bg-white p-8 pt-16 rounded-lg shadow-lg">
-                <div class="p-8 bg-pink-100 mb-8 rounded-2xl flex items-center justify-between">
-                    <div class="w-2/3 pr-8">
-                        <h1 class="text-3xl font-bold mb-2 text-gray-800">Satu Langkah Lagi!</h1>
+                <div
+                    class="p-8 bg-pink-100 mb-8 rounded-2xl flex flex-col md:flex-row items-center text-center md:text-left">
+                    <div class="w-full md:w-2/3 mb-4 md:mb-0 md:pr-8">
+                        <h1 class="text-xl md:text-3xl font-bold mb-2 text-gray-800">Satu Langkah Lagi!</h1>
                         <p class="text-gray-600">Lengkapi profil Anda untuk pengalaman belanja yang lebih personal.</p>
                     </div>
-                    <div class="w-1/3">
+                    <div class="w-full md:w-1/3 flex justify-center md:justify-end">
                         <img :src="completeProfileImage" alt="Ilustrasi Melengkapi Profil"
-                            class="max-w-full h-auto rounded-lg">
+                            class="w-32 md:w-48 h-auto rounded-lg">
                     </div>
                 </div>
                 <form @submit.prevent="submitProfile">
