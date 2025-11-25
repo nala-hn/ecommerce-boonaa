@@ -1,7 +1,7 @@
 <template>
     <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
         <div
-            class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl mx-auto p-6 relative flex flex-col">
+            class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl mx-auto p-6 px-12 relative flex flex-col">
             <button @click="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -57,7 +57,7 @@
                 </div>
 
                 <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0"
-                    class="w-full bg-gray-800 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="w-full bg-gray-800 text-white py-2 px-4 mb-4 rounded-md hover:bg-gray-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                     {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambah Ke Keranjang' : 'Stok Habis' }}
                 </button>
             </div>
