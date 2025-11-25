@@ -1,7 +1,7 @@
 <template>
     <AdminLayout title="Tambah Produk Baru">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Tambah Produk Baru</h2>
+            Tambah Produk Baru
         </template>
 
         <div class="py-12">

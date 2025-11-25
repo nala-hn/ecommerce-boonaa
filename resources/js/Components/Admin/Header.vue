@@ -14,9 +14,11 @@ const showingNavigationDropdown = ref(false);
             <div class="flex justify-between h-16">
                 <div class="flex">
                     <div class="shrink-0 flex items-center">
-                        <Link :href="route('admin.dashboard')">
-                            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Admin Panel</h2>
-                        </Link>
+                        <slot name="header">
+                            <Link :href="route('admin.dashboard')">
+                                <h2 class="font-semibold text-xl text-gray-800 leading-tight">Admin Panel</h2>
+                            </Link>
+                        </slot>
                     </div>
                 </div>
 
