@@ -29,14 +29,15 @@
                             @click="selectVariant(image)"
                             :disabled="image.stock === 0"
                             :class="[
-                                'w-8 h-8 rounded-full border-2',
+                                'w-12 h-12 rounded-md border-2 overflow-hidden',
                                 selectedVariant && selectedVariant.id === image.id ? 'border-indigo-500 ring-2 ring-indigo-500' : 'border-gray-300',
                                 image.stock === 0 ? 'opacity-50 cursor-not-allowed' : '',
-                                'focus:outline-none'
+                                'focus:outline-none transition-all duration-200'
                             ]"
-                            :style="{ backgroundColor: getHexColor(image.color) }"
                             :title="`${image.color} - Stok: ${image.stock}`"
-                        ></button>
+                        >
+                            <img :src="image.path" :alt="image.color" class="w-full h-full object-cover">
+                        </button>
                     </div>
                 </div>
             </div>
@@ -81,21 +82,6 @@ const selectVariant = (image) => {
     }
 };
 
-const colorMap = {
-    'biru': '#3490dc',
-    'putih': '#ffffff',
-    'hitam': '#000000',
-    'merah': '#e3342f',
-    'hijau': '#38c172',
-    'kuning': '#ffed4a',
-    'abu-abu': '#ced4da',
-    'ungu': '#9561e2',
-    'coklat': '#6f42c1',
-};
-
-const getHexColor = (colorName) => {
-    return colorMap[colorName.toLowerCase()] || colorName;
-};
 
 const availableColors = computed(() => {
     if (props.product && props.product.images) {
@@ -108,9 +94,7 @@ watch(() => props.show, (newVal) => {
     if (newVal) {
         quantity.value = 1;
         if (props.product && props.product.images && props.product.images.length > 0) {
-            // Pilih varian pertama yang memiliki stok
-            const firstAvailableVariant = props.product.images.find(img => img.stock > 0);
-            selectedVariant.value = firstAvailableVariant || null;
+            selectVariant(props.product.images[0]);
         } else {
             selectedVariant.value = null;
         }
