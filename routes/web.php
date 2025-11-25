@@ -54,6 +54,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/recommendations/user', [ProductController::class, 'getUserRecommendations'])->name('recommendations.user');
 
     // Wishlist
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
     Route::post('/wishlist', [WishlistController::class, 'store'])->name('wishlist.store');
     Route::delete('/wishlist/{product}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
 

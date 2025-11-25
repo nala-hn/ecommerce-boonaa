@@ -16,8 +16,22 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import ProductCard from '@/Components/UI/ProductCard.vue';
+import axios from 'axios';
 
-const wishlistItems = ref([]); // This will be populated with actual wishlist data from the backend
+const wishlistItems = ref([]);
+
+const fetchWishlist = async () => {
+    try {
+        const response = await axios.get(route('wishlist.index'));
+        wishlistItems.value = response.data;
+    } catch (error) {
+        console.error('Failed to fetch wishlist:', error);
+    }
+};
+
+onMounted(() => {
+    fetchWishlist();
+});
 </script>

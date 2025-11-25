@@ -14,7 +14,7 @@ class WishlistController extends Controller
      */
     public function index()
     {
-        $wishlists = Auth::user()->wishlists()->with('product')->get();
+        $wishlists = Auth::user()->wishlists()->with('product.images')->get();
         return response()->json($wishlists);
     }
 
