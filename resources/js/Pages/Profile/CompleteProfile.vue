@@ -119,24 +119,22 @@
                             </div>
                         </div>
 
-                        <!-- Wizard Navigation -->
                         <div class="mt-8 flex justify-between">
                             <SecondaryButton @click="prevStep" v-if="currentStep > 1">
                                 Kembali
                             </SecondaryButton>
-                            <div v-else></div> 
+                            <div v-else></div>
 
                             <PrimaryButton @click="nextStep" v-if="currentStep < totalSteps">
                                 Berikutnya
                             </PrimaryButton>
+
+                            <PrimaryButton v-if="currentStep === totalSteps"
+                                :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                                Simpan Profil & Lanjutkan
+                            </PrimaryButton>
                         </div>
                     </section>
-
-                    <div class="mt-10 flex justify-end" v-if="currentStep === totalSteps">
-                        <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                            Simpan Profil & Lanjutkan
-                        </PrimaryButton>
-                    </div>
                 </form>
             </div>
         </div>
