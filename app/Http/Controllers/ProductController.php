@@ -45,8 +45,8 @@ class ProductController extends Controller
     {
         $query = Product::with('category', 'images', 'discounts');
 
-        if ($request->has('category_id') && $request->category_id !== null) {
-            $query->where('category_id', $request->category_id);
+        if ($request->has('category') && $request->category !== null) {
+            $query->where('category_id', $request->category);
         }
 
         if ($request->boolean('on_sale')) {
