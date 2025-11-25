@@ -1,7 +1,7 @@
 <template>
     <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
         <div
-            class="bg-white rounded-lg shadow-xl w-full max-w-screen-lg min-h-[calc(100vh-4rem)] mx-auto p-6 relative flex flex-col px-16 mx-20">
+            class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl mx-auto p-6 relative flex flex-col">
             <button @click="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -10,11 +10,13 @@
 
             <h3 class="text-xl font-semibold mb-4">Tambah Ke Keranjang</h3>
 
-            <div class="flex flex-col flex-grow items-center justify-center mb-6">
-                <div v-if="product" class="flex items-center mb-4">
-                    <img ref="mainImageRef" @load="updatePickerSize" :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'"
-                        :alt="product.name" class="w-100 h-100 object-cover rounded-md mr-4">
-                    <div>
+            <div class="flex flex-col flex-grow items-center justify-center">
+                <div v-if="product" class="flex flex-row items-start w-full gap-x-8">
+                    <div class="w-2/5">
+                        <img ref="mainImageRef" @load="updatePickerSize" :src="selectedVariant ? selectedVariant.path : 'https://via.placeholder.com/300'"
+                            :alt="product.name" class="w-full h-auto object-cover rounded-md">
+                    </div>
+                    <div class="w-3/5 flex flex-col">
                         <p class="font-semibold text-xxl">{{ product.name }}</p>
                         <div class="mt-1">
                             <span v-if="product.active_discount" class="text-gray-500 line-through mr-2">{{
@@ -39,8 +41,8 @@
                     </div>
                 </div>
 
-                <div v-if="product && product.images && product.images.length > 1" class="mb-12 mt-12">
-                    <div class="flex flex-wrap gap-2">
+                <div v-if="product && product.images && product.images.length > 1" class="my-4 md:my-6 w-full">
+                    <div class="flex flex-wrap gap-2 items-center justify-center">
                         <div v-for="image in product.images" :key="image.id" class="text-center">
                             <button @click="selectVariant(image)" :disabled="image.stock === 0" :style="pickerSize" :class="[
                                 'rounded-md border-2 overflow-hidden',
