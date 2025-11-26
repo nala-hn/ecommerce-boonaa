@@ -40,15 +40,20 @@
         </div>
       </div>
       <div class="flex justify-end mt-6">
-        <button @click="next" class="px-6 py-2 bg-pink-800 text-white rounded-md hover:bg-pink-900">Selanjutnya</button>
+        <button v-if="currentStep < totalSteps" @click="next" class="px-6 py-2 bg-pink-800 text-white rounded-md hover:bg-pink-900">Selanjutnya</button>
       </div>
     </div>
 </template>
 
 <script setup>
-import { reactive, defineEmits } from 'vue';
+import { reactive, defineEmits, defineProps } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
 import customerInfoImage from '../../assets/images/cust-information.png';
+
+const props = defineProps({
+    currentStep: Number,
+    totalSteps: Number,
+});
 
 const checkoutStore = useCheckoutStore();
 const emit = defineEmits(['next']);

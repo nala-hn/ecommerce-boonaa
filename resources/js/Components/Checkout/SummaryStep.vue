@@ -46,18 +46,23 @@
             </div>
         </div>
 
-        <button @click="submitOrder" :disabled="!isFormValid" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-pink-900 transition duration-300 disabled:bg-gray-400">
+        <button v-if="currentStep === totalSteps" @click="submitOrder" :disabled="!isFormValid" class="w-full bg-pink-800 text-white py-3 rounded-md hover:bg-pink-900 transition duration-300 disabled:bg-gray-400">
             Buat Pesanan
         </button>
     </div>
 </template>
 
 <script setup>
-import { reactive, computed, defineEmits } from 'vue';
+import { reactive, computed, defineEmits, defineProps } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
 import { useCartStore } from '@/Stores/cart';
 import orderSummaryImage from '../../assets/images/orders-summary.svg';
 import additionalNotesImage from '../../assets/images/additional-notes.png';
+
+const props = defineProps({
+    currentStep: Number,
+    totalSteps: Number,
+});
 
 const checkoutStore = useCheckoutStore();
 const cartStore = useCartStore();

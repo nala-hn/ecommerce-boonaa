@@ -8,15 +8,15 @@
                     <div class="mb-8">
                         <WizardStepper :steps="steps" :current-step="checkoutStore.step" />
                     </div>
-                    <CustomerInformationStep v-if="checkoutStore.step === 1" @next="checkoutStore.nextStep" />
-                    <ShippingAddressStep v-if="checkoutStore.step === 2" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" />
-                    <ShippingMethodStep v-if="checkoutStore.step === 3" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" />
-                    <PaymentMethodStep v-if="checkoutStore.step === 4" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" />
+                    <CustomerInformationStep v-if="checkoutStore.step === 1" @next="checkoutStore.nextStep" :current-step="checkoutStore.step" :total-steps="steps.length" />
+                    <ShippingAddressStep v-if="checkoutStore.step === 2" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" :current-step="checkoutStore.step" :total-steps="steps.length" />
+                    <ShippingMethodStep v-if="checkoutStore.step === 3" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" :current-step="checkoutStore.step" :total-steps="steps.length" />
+                    <PaymentMethodStep v-if="checkoutStore.step === 4" @next="checkoutStore.nextStep" @prev="checkoutStore.prevStep" :current-step="checkoutStore.step" :total-steps="steps.length" />
                 </div>
 
                 <div class="lg:col-span-1">
                     <div class="sticky top-24">
-                        <SummaryStep @submit="submitOrder" />
+                        <SummaryStep @submit="submitOrder" :current-step="checkoutStore.step" :total-steps="steps.length" />
                     </div>
                 </div>
             </div>
