@@ -53,7 +53,7 @@
 </template>
 
 <script setup>
-import { reactive, computed, defineEmits, defineProps } from 'vue';
+import { reactive, computed } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
 import { useCartStore } from '@/Stores/cart';
 import orderSummaryImage from '../../assets/images/orders-summary.svg';

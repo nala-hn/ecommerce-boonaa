@@ -48,7 +48,7 @@
 </template>
 
 <script setup>
-import { ref, watch, defineProps, defineEmits, computed } from 'vue';
+import { ref, watch, computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import Slider from '@vueform/slider';
 import debounce from 'lodash.debounce';

@@ -1,6 +1,6 @@
 <script setup>
 import Modal from '@/Components/Modal.vue';
-import { defineProps, defineEmits } from 'vue';
+import { } from 'vue';
 
 const props = defineProps({
   show: Boolean,

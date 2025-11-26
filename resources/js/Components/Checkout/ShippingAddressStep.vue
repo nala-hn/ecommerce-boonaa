@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-import { reactive, defineEmits, defineProps } from 'vue';
+import { reactive } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
 import shippingAddressImage from '../../assets/images/receiver-address.svg';
 

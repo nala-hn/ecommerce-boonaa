@@ -4,7 +4,7 @@
         <img :src="customerInfoImage" alt="Customer Information" class="w-16 h-16 mr-4">
         <h2 class="text-xl font-semibold">Informasi Pelanggan</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 gap-4">
         <div>
           <label for="name" class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
           <input
@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-import { reactive, defineEmits, defineProps } from 'vue';
+import { reactive } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
 import customerInfoImage from '../../assets/images/cust-information.png';
 

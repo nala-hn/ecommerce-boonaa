@@ -18,7 +18,7 @@
 </template>
 
 <script setup>
-import { reactive, defineEmits, defineProps } from 'vue';
+import { reactive } from 'vue';
 import { useCheckoutStore } from '@/Stores/checkout';
 import paymentMethodImage from '../../assets/images/payment-method.svg';
 
