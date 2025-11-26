@@ -1,6 +1,6 @@
 <template>
     <MainLayout>
-        <div class="container mx-auto px-4 py-12">
+        <div class="container mx-auto px-4">
             <div class="max-w-3xl mx-auto bg-white p-8 pt-16 rounded-lg shadow-lg">
                 <div
                     class="p-8 bg-pink-100 mb-8 rounded-2xl flex flex-col md:flex-row items-center text-center md:text-left">
