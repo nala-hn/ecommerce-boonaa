@@ -8,7 +8,7 @@
                 </svg>
             </button>
 
-            <h3 class="text-xl font-semibold mb-4">Tambah Ke Keranjang</h3>
+            <h3 class="text-xl font-semibold mb-8">Tambah Ke Keranjang</h3>
 
             <div class="flex flex-col flex-grow items-center justify-center">
                 <div v-if="product" class="flex flex-row items-start w-full gap-x-8">
@@ -57,7 +57,7 @@
                 </div>
 
                 <button @click="addToCart" :disabled="!selectedVariant || selectedVariant.stock === 0"
-                    class="w-full bg-pink-800 text-white py-2 px-4 my-4 rounded-md hover:bg-pink-900 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="w-full bg-pink-800 text-white py-2 px-4 mb-4 mt-8 rounded-md hover:bg-pink-900 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                     {{ (selectedVariant && selectedVariant.stock > 0) ? 'Tambah Ke Keranjang' : 'Stok Habis' }}
                 </button>
             </div>
