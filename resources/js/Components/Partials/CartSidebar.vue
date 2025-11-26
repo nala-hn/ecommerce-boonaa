@@ -19,10 +19,17 @@
                     <div class="flex-grow">
                         <p class="font-semibold">{{ item.product.name }}</p>
                         <p class="text-gray-600 text-sm">Warna: {{ item.variant.color }}</p>
-                        <p class="text-gray-600 text-sm">Jumlah: {{ item.quantity }} x {{ formatCurrency(item.price) }}</p>
-                        <p class="font-bold text-gray-900">{{ formatCurrency(item.price * item.quantity) }}</p>
+                        <div class="flex items-center text-sm text-gray-600">
+                            Jumlah:
+                            <button @click="updateQuantity(item.product.id, item.quantity - 1)" :disabled="item.quantity <= 1" class="px-2 py-1 border rounded-md ml-2">-</button>
+                            <span class="px-3">{{ item.quantity }}</span>
+                            <button @click="updateQuantity(item.product.id, item.quantity + 1)" class="px-2 py-1 border rounded-md">+</button>
+                        </div>
+                        <p class="font-bold text-gray-900 mt-2">{{ formatCurrency(item.price * item.quantity) }}</p>
                     </div>
-                    <button @click="removeItem(item.product.id)" class="text-red-500 hover:text-red-700 text-sm">Hapus</button>
+                    <div class="flex flex-col items-end">
+                        <button @click="removeItem(item.product.id)" class="text-red-500 hover:text-red-700 text-sm mb-4">Hapus</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -66,6 +73,12 @@ const formatCurrency = (value) => {
 
 const removeItem = (productId) => {
     cartStore.removeItem(productId);
+};
+
+const updateQuantity = (productId, newQuantity) => {
+    if (newQuantity > 0) {
+        cartStore.updateQuantity(productId, newQuantity);
+    }
 };
 
 const closeSidebar = () => {
