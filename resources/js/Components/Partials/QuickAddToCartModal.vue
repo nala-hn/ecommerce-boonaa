@@ -1,14 +1,9 @@
 <template>
-    <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-        <div
+    <div v-if="show" @click="closeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+        <div @click.stop
             class="bg-white rounded-lg shadow-xl w-11/12 max-w-4xl mx-auto p-6 px-12 relative flex flex-col">
-            <button @click="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
 
-            <h3 class="text-xl font-semibold mb-8">Tambah Ke Keranjang</h3>
+            <h3 class="text-xl text-center font-semibold mb-8">Tambah Ke Keranjang</h3>
 
             <div class="flex flex-col flex-grow items-center justify-center">
                 <div v-if="product" class="flex flex-row items-start w-full gap-x-8">
