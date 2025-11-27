@@ -144,16 +144,6 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        $categories = Category::all();
-        return \Inertia\Inertia::render('Admin/Products/Create', [
-            'categories' => $categories,
-        ]);
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -222,20 +212,6 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-
-    public function edit(Product $product)
-    {
-        $product->load('images');
-        $categories = Category::all();
-        return \Inertia\Inertia::render('Admin/Products/Edit', [
-            'product' => $product,
-            'categories' => $categories,
-        ]);
-    }
- 
     /**
      * Update the specified resource in storage.
      */
