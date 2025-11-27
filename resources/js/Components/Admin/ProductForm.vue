@@ -6,6 +6,7 @@ import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
+import ConfirmationModal from '@/Components/ConfirmationModal.vue';
 
 const props = defineProps({
     product: {
@@ -31,6 +32,26 @@ const form = useForm({
 });
 
 
+const showDeleteImageModal = ref(false);
+const imageToDeleteIndex = ref(null);
+
+const openDeleteImageConfirmation = (index) => {
+    imageToDeleteIndex.value = index;
+    showDeleteImageModal.value = true;
+};
+
+const closeDeleteImageModal = () => {
+    imageToDeleteIndex.value = null;
+    showDeleteImageModal.value = false;
+};
+
+const confirmImageDeletion = () => {
+    if (imageToDeleteIndex.value !== null) {
+        form.existing_images[imageToDeleteIndex.value]._destroy = true;
+        closeDeleteImageModal();
+    }
+};
+
 const handleNewImageUpload = (event) => {
     for (const file of event.target.files) {
         form.new_images.push({ file: file, color: '', stock: 0 });
@@ -39,10 +60,6 @@ const handleNewImageUpload = (event) => {
 
 const removeNewImage = (index) => {
     form.new_images.splice(index, 1);
-};
-
-const removeExistingImage = (index) => {
-    form.existing_images[index]._destroy = true;
 };
 
 const submitForm = () => {
@@ -171,7 +188,7 @@ const createImagePreviewUrl = (file) => {
         <div v-if="Array.isArray(form.existing_images) && form.existing_images.length > 0" class="mb-4">
             <h4 class="text-md font-medium text-gray-700 mb-2">Gambar Tersedia:</h4>
             <template v-for="(image, index) in form.existing_images" :key="image ? image.id : index">
-                <div v-if="image" class="flex items-center space-x-4 mb-2">
+                <div v-if="image && !image._destroy" class="flex items-center space-x-4 mb-2">
                     <img :src="image.path" class="w-20 h-20 object-cover rounded-md" />
                     <TextInput
                         type="text"
@@ -185,7 +202,7 @@ const createImagePreviewUrl = (file) => {
                         placeholder="Stok"
                         class="w-1/4"
                     />
-                    <button type="button" @click="removeExistingImage(index)" class="text-red-600 hover:text-red-900">Hapus</button>
+                    <button type="button" @click="openDeleteImageConfirmation(index)" class="text-red-600 hover:text-red-900">Hapus</button>
                 </div>
             </template>
         </div>
@@ -197,4 +214,12 @@ const createImagePreviewUrl = (file) => {
             </PrimaryButton>
         </div>
     </form>
+
+    <ConfirmationModal
+        :show="showDeleteImageModal"
+        title="Hapus Gambar"
+        message="Apakah Anda yakin ingin menghapus gambar ini? Tindakan ini akan menghapus gambar secara permanen saat produk diupdate."
+        @close="closeDeleteImageModal"
+        @confirm="confirmImageDeletion"
+    />
 </template>
