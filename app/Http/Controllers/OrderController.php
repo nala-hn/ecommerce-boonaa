@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use App\Models\Category;
 
 class OrderController extends Controller
 {
@@ -330,5 +331,15 @@ class OrderController extends Controller
                 }
             }
         }
+    }
+    public function account()
+    {
+        $user = auth()->user();
+        $orders = Order::where('user_id', $user->id)->with('products')->get();
+
+        return Inertia::render('Account', [
+            'categories' => Category::all(),
+            'orders' => $orders,
+        ]);
     }
 }

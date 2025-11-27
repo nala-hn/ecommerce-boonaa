@@ -42,7 +42,7 @@
                     </div>
 
                     <div v-if="activeTab === 'orders'">
-                        <OrderList />
+                        <OrderList :orders="orders" />
                     </div>
                     <div v-else-if="activeTab === 'wishlist'">
                         <WishlistTab />
@@ -73,6 +73,7 @@ import RecommendedForYou from '@/Components/Partials/RecommendedForYou.vue';
 
 const props = defineProps({
     categories: Array,
+    orders: Array,
 });
 
 const page = usePage();
