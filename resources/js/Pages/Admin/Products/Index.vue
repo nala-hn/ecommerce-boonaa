@@ -32,15 +32,11 @@ const columns = [
 ];
 
 const openCreateProductModal = () => {
-    isEditMode.value = false;
-    productToEdit.value = null;
-    showProductModal.value = true;
+    router.get(route('admin.products.create'));
 };
 
 const openEditProductModal = (product) => {
-    isEditMode.value = true;
-    productToEdit.value = product;
-    showProductModal.value = true;
+    router.get(route('admin.products.edit', product.id));
 };
 
 const closeModal = () => {
@@ -145,15 +141,6 @@ const refresh = () => {
         </div>
     </AdminLayout>
 
-    <Modal :show="showProductModal" @close="closeModal">
-        <div class="p-6">
-            <h2 class="text-lg font-medium text-gray-900 mb-4">
-                {{ isEditMode ? 'Edit Produk' : 'Tambah Produk Baru' }}
-            </h2>
-            <ProductForm :product="productToEdit" :categories="categories" @submit="handleFormSubmission"
-                @cancel="closeModal" />
-        </div>
-    </Modal>
 
     <ConfirmationModal :show="showDeleteModal" title="Hapus Produk"
         :message="'Apakah Anda yakin ingin menghapus produk \'' + (productToDelete ? productToDelete.name : '') + '\'? Tindakan ini tidak dapat dibatalkan.'"

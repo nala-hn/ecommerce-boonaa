@@ -226,6 +226,16 @@ class ProductController extends Controller
      * Show the form for editing the specified resource.
      */
 
+    public function edit(Product $product)
+    {
+        $product->load('images');
+        $categories = Category::all();
+        return \Inertia\Inertia::render('Admin/Products/Edit', [
+            'product' => $product,
+            'categories' => $categories,
+        ]);
+    }
+ 
     /**
      * Update the specified resource in storage.
      */
