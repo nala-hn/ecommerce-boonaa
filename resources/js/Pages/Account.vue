@@ -33,11 +33,11 @@
 
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-lg font-semibold">Order Saya (0)</h3>
-                        <select class="border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm text-sm">
+                        <select v-model="selectedStatus" class="border-gray-300 focus:border-pink-800 focus:ring-pink-800 rounded-md shadow-sm text-sm">
                             <option>Semua status</option>
-                            <option>Pending</option>
-                            <option>Completed</option>
-                            <option>Cancelled</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
                         </select>
                     </div>
 
@@ -62,8 +62,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import { Head, usePage } from '@inertiajs/vue3';
+import { ref, onMounted, watch } from 'vue';
+import { Head, usePage, router } from '@inertiajs/vue3';
 import MainLayout from '@/Components/Layout/MainLayout.vue';
 import LoginModal from '@/Components/Partials/LoginModal.vue';
 import RegisterModal from '@/Components/Partials/RegisterModal.vue';
@@ -76,7 +76,9 @@ import OrderDetailModal from '@/Components/Partials/OrderDetailModal.vue';
 const props = defineProps({
     categories: Array,
     orders: Array,
+    filters: Object,
 });
+
 
 const page = usePage();
 const showPreferenceModal = ref(false);
@@ -99,6 +101,15 @@ const openOrderDetailModal = (order) => {
     selectedOrder.value = order;
     showOrderDetailModal.value = true;
 };
+
+const selectedStatus = ref(props.filters.status || 'Semua status');
+
+watch(selectedStatus, (newValue) => {
+    router.get(route('account'), { status: newValue }, {
+        preserveState: true,
+        replace: true,
+    });
+});
 </script>
 
 <style scoped>
