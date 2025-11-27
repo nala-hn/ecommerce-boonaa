@@ -8,7 +8,7 @@
             <p class="mt-2 text-gray-500">Silakan buat pesanan untuk melihatnya disini.</p>
         </div>
         <div v-else>
-            <div v-for="order in props.orders" :key="order.id" class="border rounded-lg p-4 mb-4">
+            <div v-for="order in props.orders" :key="order.id" class="border rounded-lg p-4 mb-4 cursor-pointer hover:bg-gray-50" @click="$emit('view-order', order)">
                 <div class="flex justify-between items-center mb-2">
                     <h3 class="font-semibold">Order #{{ order.id }}</h3>
                     <span :class="['px-2 py-1 text-xs font-semibold rounded-full', getStatusClass(order.status)]">{{ order.status }}</span>
@@ -34,6 +34,8 @@ import { ref } from 'vue';
 const props = defineProps({
     orders: Array,
 });
+
+const emit = defineEmits(['view-order']);
 
 const getStatusClass = (status) => {
     switch (status) {

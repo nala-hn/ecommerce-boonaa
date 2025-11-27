@@ -42,7 +42,7 @@
                     </div>
 
                     <div v-if="activeTab === 'orders'">
-                        <OrderList :orders="orders" />
+                        <OrderList :orders="orders" @view-order="openOrderDetailModal" />
                     </div>
                     <div v-else-if="activeTab === 'wishlist'">
                         <WishlistTab />
@@ -57,6 +57,7 @@
         <LoginModal :show="showLoginModal" @close="showLoginModal = false" @show-register="showRegisterModal = true; showLoginModal = false" />
         <RegisterModal :show="showRegisterModal" @close="showRegisterModal = false" @show-login="showLoginModal = true; showRegisterModal = false" />
         <PreferenceModal :show="showPreferenceModal" :categories="categories" @close="showPreferenceModal = false" />
+        <OrderDetailModal :show="showOrderDetailModal" :order="selectedOrder" @close="showOrderDetailModal = false" />
     </MainLayout>
 </template>
 
@@ -70,6 +71,7 @@ import OrderList from '@/Components/Partials/OrderList.vue';
 import WishlistTab from '@/Components/Partials/WishlistTab.vue';
 import PreferenceModal from '@/Components/Partials/PreferenceModal.vue';
 import RecommendedForYou from '@/Components/Partials/RecommendedForYou.vue';
+import OrderDetailModal from '@/Components/Partials/OrderDetailModal.vue';
 
 const props = defineProps({
     categories: Array,
@@ -89,6 +91,14 @@ onMounted(() => {
 const activeTab = ref('orders');
 const showLoginModal = ref(false);
 const showRegisterModal = ref(false);
+
+const showOrderDetailModal = ref(false);
+const selectedOrder = ref(null);
+
+const openOrderDetailModal = (order) => {
+    selectedOrder.value = order;
+    showOrderDetailModal.value = true;
+};
 </script>
 
 <style scoped>
