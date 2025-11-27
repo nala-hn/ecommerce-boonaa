@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, router } from '@inertiajs/vue3';
 import TextInput from '@/Components/TextInput.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
@@ -47,7 +47,12 @@ const removeExistingImage = (index) => {
 
 const submitForm = () => {
     if (props.product) {
-        form.put(route('admin.products.update', props.product.id), {
+        const data = {
+            ...form.data(),
+            _method: 'put',
+        };
+
+        router.post(route('admin.products.update', props.product.id), data, {
             onSuccess: () => {
                 form.reset();
                 emit('submit');
