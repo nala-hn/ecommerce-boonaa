@@ -1,12 +1,14 @@
 <template>
     <MainLayout>
-        <!-- Hero Section with Carousel -->
-        <section class="hero-section mb-12">
+        <section class="hero-section mb-8">
             <Carousel :images="carouselImages" />
         </section>
 
+        <div class="bg-pink-900 mb-24">
+            <img :src="header" alt="header" />
+        </div>
+
         <div class="container mx-auto px-4">
-            <!-- New Drop Section -->
             <section id="new-arrivals" class="new-drop-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">New Drop</h2>
                 <ProductCarousel>
@@ -14,7 +16,6 @@
                 </ProductCarousel>
             </section>
 
-            <!-- Best Sellers Section -->
             <section id="best-sellers" class="best-sellers-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">Best Sellers</h2>
                 <ProductCarousel>
@@ -22,7 +23,6 @@
                 </ProductCarousel>
             </section>
 
-            <!-- Shop by Category Section -->
             <section class="shop-by-category-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">Shop by Category</h2>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
@@ -30,7 +30,6 @@
                 </div>
             </section>
 
-            <!-- All Products Section -->
             <section class="all-products-section mb-12">
                 <h2 class="text-3xl font-bold text-center mb-8">All Products</h2>
                 <ProductCarousel>
@@ -57,6 +56,7 @@ import { usePage } from '@inertiajs/vue3';
 import hero1 from '@/assets/images/hero1.jpg';
 import hero2 from '@/assets/images/hero2.jpg';
 import hero3 from '@/assets/images/hero3.jpg';
+import header from '@/assets/images/OUR.jpg'
 
 const page = usePage();
 const categories = computed(() => page.props.categories);
