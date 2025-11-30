@@ -18,7 +18,7 @@ class OrderController extends Controller
      */
     public function index(Request $request)
     {
-        $orders = Order::with('user', 'orderProducts.product')->paginate(10);
+        $orders = Order::with('user', 'products')->paginate(10);
 
         if ($request->routeIs('admin.orders.index')) {
             return \Inertia\Inertia::render('Admin/Orders/Index', [
@@ -116,7 +116,7 @@ class OrderController extends Controller
      */
     public function show(Order $order)
     {
-        $order->load('user', 'orderProducts.product'); // Load related data
+        $order->load('user', 'products'); // Load related data
         return response()->json($order);
     }
 

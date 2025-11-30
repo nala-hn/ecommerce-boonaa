@@ -98,18 +98,18 @@ const close = () => {
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
-                <tr v-for="item in order.order_products" :key="item.id">
+                <tr v-for="item in order.products" :key="item.id">
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="text-sm font-medium text-gray-900">{{ item.product.name }}</div>
+                        <div class="text-sm font-medium text-gray-900">{{ item.name }}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="text-sm text-gray-900">{{ item.quantity }}</div>
+                        <div class="text-sm text-gray-900">{{ item.pivot.quantity }}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="text-sm text-gray-900">{{ item.price }}</div>
+                        <div class="text-sm text-gray-900">{{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.pivot.price) }}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="text-sm text-gray-900">{{ item.quantity * item.price }}</div>
+                        <div class="text-sm text-gray-900">{{ new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.pivot.quantity * item.pivot.price) }}</div>
                     </td>
                 </tr>
             </tbody>
