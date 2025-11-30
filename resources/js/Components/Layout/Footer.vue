@@ -7,7 +7,7 @@
                 <p>Stores</p>
                 <p>Let's Visit Our Offline Store</p>
                 <p>Store Open Everyday</p>
-                <p>Store Bandung 10.00-20.00 | Store Tangerang 10.00-20.00</p>
+                <p>Store Tasiklamaya 10.00-20.00</p>
             </div>
             <div>
                 <h3 class="font-bold text-lg mb-4">About</h3>
@@ -26,7 +26,7 @@
             <div>
                 <h3 class="font-bold text-lg mb-4">Follow Us</h3>
                 <ul>
-                    <li><a href="#" class="hover:underline">Instagram</a></li>
+                    <li><a href="https://www.instagram.com/boonaachic?igsh=MW5ydHR3ZGIwdmtvcg==" class="hover:underline">Instagram</a></li>
                     <li><a href="#" class="hover:underline">TikTok</a></li>
                 </ul>
             </div>
