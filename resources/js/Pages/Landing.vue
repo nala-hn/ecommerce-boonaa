@@ -1,5 +1,6 @@
 <template>
     <MainLayout>
+         <Head title="Boonaa.id fashion creator" />
         <section class="hero-section mb-8">
             <Carousel :images="carouselImages" />
         </section>
@@ -36,7 +37,7 @@
                     <ProductCard v-for="product in allProducts" :key="product.id" :product="product" class="w-72 flex-shrink-0" />
                 </ProductCarousel>
                 <div class="text-center mt-8">
-                    <button class="bg-gray-200 text-gray-800 py-2 px-6 rounded-md hover:bg-gray-300 transition duration-300">
+                    <button :href="route('products.index')" class="bg-gray-200 text-gray-800 py-2 px-6 rounded-md hover:bg-gray-300 transition duration-300">
                         Tampilkan Semua
                     </button>
                 </div>
@@ -52,7 +53,7 @@ import ProductCard from '@/Components/UI/ProductCard.vue';
 import ProductCarousel from '@/Components/UI/ProductCarousel.vue';
 import CategoryCard from '@/Components/UI/CategoryCard.vue';
 import { ref, computed } from 'vue';
-import { usePage } from '@inertiajs/vue3';
+import { Head, usePage } from '@inertiajs/vue3';
 import hero1 from '@/assets/images/hero1.jpg';
 import hero2 from '@/assets/images/hero2.jpg';
 import hero3 from '@/assets/images/hero3.jpg';
