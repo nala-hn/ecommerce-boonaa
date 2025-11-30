@@ -34,7 +34,7 @@ Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/account', [OrderController::class, 'account'])->middleware(['auth'])->name('account');
+Route::get('/account', [OrderController::class, 'account'])->name('account');
 
 Route::middleware('auth')->group(function () {
     // Customer specific routes

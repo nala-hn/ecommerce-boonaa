@@ -335,14 +335,17 @@ class OrderController extends Controller
     public function account(Request $request)
     {
         $user = auth()->user();
-        
-        $query = Order::where('user_id', $user->id)->with('products');
+        $orders = [];
 
-        if ($request->has('status') && $request->status !== 'Semua status') {
-            $query->where('status', $request->status);
+        if ($user) {
+            $query = Order::where('user_id', $user->id)->with('products');
+
+            if ($request->has('status') && $request->status !== 'Semua status') {
+                $query->where('status', $request->status);
+            }
+
+            $orders = $query->get();
         }
-
-        $orders = $query->get();
 
         return Inertia::render('Account', [
             'categories' => Category::all(),
