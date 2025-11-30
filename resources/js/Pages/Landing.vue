@@ -1,6 +1,6 @@
 <template>
     <MainLayout>
-         <Head title="Boonaa.id fashion creator" />
+         <Head title="Boonaa.id fashion center number 1" />
         <section class="hero-section mb-8">
             <Carousel :images="carouselImages" />
         </section>
